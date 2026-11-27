@@ -50,7 +50,7 @@ This entry is in the repo as a draft so the templates can be tested. It never ap
 
 The site is a static build on GitHub Pages, deployed by `.github/workflows/deploy.yml`:
 
-1. **The Wire's "Add to website" action** commits the file to `main` in `guy7700/agentic-finance` through the GitHub contents API (`PUT /repos/guy7700/agentic-finance/contents/src/content/daily/<file>.json`), using a fine-grained token that can only write this repository's contents.
+1. **The daily news job** (below) commits each file to `main` in `guy7700/agentic-finance` through the GitHub contents API (`PUT /repos/guy7700/agentic-finance/contents/src/content/daily/<file>.json`), signed in to the `gh` CLI as `guy7700`.
 2. **The push triggers a deploy.** The site rebuilds and publishes in about two to three minutes.
 3. **A scheduled build runs every day at 04:00 UTC.** It publishes entries whose date has arrived and drops entries more than 14 days old from the home page block.
 
@@ -69,6 +69,14 @@ The Wire (claude.ai artifact "Agentic Finance Wire") scores the day's stories an
 
 Never publish a Wire article's `angle` field: it holds internal outreach notes. Use the Wire's `summary` (our own words) and write `whyItMatters`; keep `title` our own headline.
 
-**Automating it, without a daily AI cost on the site:** the site is a static export rebuilt every day by GitHub Actions, so it only needs the files to appear in `src/content/daily/`. The lightest route is one extra step at the end of the Wire's own 07:00 run: write that day's top 1 to 3 stories as JSON files in this format and commit them to the repo (a GitHub token with write access to `guy7700/agentic-finance` is the only credential needed). The alternative is a public, read-only table or view in Supabase that the build reads; that needs a small migration and a row-level-security policy. Either way the website itself makes no AI calls, so `scripts/latest-article.mjs` and its ANTHROPIC_API_KEY can be retired.
+**Automatic publishing (since 27 Nov 2026, approved by Guy).** A scheduled task in the Claude desktop app on Guy's Mac, "Agentic Finance: daily news from the Wire → website" (`agentic-finance-daily-news`, prompt in `~/.claude/scheduled-tasks/agentic-finance-daily-news/SKILL.md`), runs every day at about 08:30 Israel time, after the Wire's 07:00 run. It:
+
+1. reads that day's brief from the Wire's database (read-only) and its first 1 to 3 `top` articles;
+2. skips a story whose link is already on the site, and never reuses a slug;
+3. writes one post per story: our own headline, the Wire's `summary`, a one-sentence `whyItMatters` drawn only from the summary and the brief, the publication name, the link, two tags from a fixed list, and `rank` from the brief's order. Never the `angle` field;
+4. checks each file against the build's rules, then commits it straight to `main` through the GitHub API (it never touches a local checkout);
+5. waits for the deploy, deletes its own post if the build fails, and checks the post answers on `/live/news/<slug>/` and the rank-1 title shows on the home page.
+
+With no brief for the day, it publishes nothing. It runs while the Claude app is open (a missed run starts when the app next opens), in Auto mode. To pause it, turn it off under Scheduled in the app's sidebar; to change what it writes, edit the task there. The website itself makes no AI calls, so the old `scripts/latest-article.mjs` and its ANTHROPIC_API_KEY secret are gone for good.
 
 **Media partners (BeInCrypto, CoinDesk and others):** reproducing their articles or images needs their permission. What to ask each partner for: an RSS feed or API of headlines, summaries and links that may be shown on agentic-finance.live, written permission to show their article images (or an image feed), and the attribution format they require. Until then, posts show our own summary and link to the original.

@@ -76,7 +76,7 @@ export function PlannedEdition({ edition }: { edition: Edition }) {
             <div>
               <p className="mono-label">The six questions</p>
               <p className="mt-3 text-muted">The decisions every edition is built around.</p>
-              <TextLink href="/about/themes#questions" className="mt-4">
+              <TextLink href="/about/concept#questions" className="mt-4">
                 Read the six questions
               </TextLink>
             </div>

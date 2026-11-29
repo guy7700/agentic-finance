@@ -78,7 +78,7 @@ export function LogoMarquee({ items }: { items: LogoItem[] }) {
   const row = [...items, ...items];
   return (
     <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-      <ul className="flex w-max items-center gap-16 py-2 motion-safe:animate-[af-marquee_60s_linear_infinite] group-hover:[animation-play-state:paused]">
+      <ul className="af-marquee-row flex w-max items-center gap-16 py-2 [--marquee-dur:60s] animate-[af-marquee_60s_linear_infinite] group-hover:[animation-play-state:paused]">
         {row.map((o, i) => (
           <li key={`${o.id}-${i}`} aria-hidden={i >= items.length} className="relative h-9 w-32 shrink-0">
             {o.logo ? <Img src={o.logo} alt={i >= items.length ? '' : o.name} fill sizes="128px" className="object-contain opacity-70" /> : null}
@@ -92,8 +92,8 @@ export function LogoMarquee({ items }: { items: LogoItem[] }) {
 /**
  * Two rows of logos moving in opposite directions (Tal's review, 26 Nov 2026), for the strip
  * under the home hero, the event pages and the partnership page. Fixed-size slots, so nothing
- * shifts while logos load; it pauses on hover and keeps still for visitors who ask for less
- * motion, where each row scrolls by hand instead. A logo with an `href` opens its company page.
+ * shifts while logos load. The rows always move on their own and cannot be dragged or scrolled by
+ * hand (Tal, 29 Nov 2026); they pause on hover. A logo with an `href` opens its company page.
  */
 export function LogoMarqueeRows({ items, speed = 70, className }: { items: LogoItem[]; speed?: number; className?: string }) {
   const withLogo = items.filter((o) => o.logo);
@@ -106,11 +106,11 @@ export function LogoMarqueeRows({ items, speed = 70, className }: { items: LogoI
         return (
           <div
             key={r}
-            className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] motion-reduce:overflow-x-auto"
+            className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
           >
             <ul
               className="af-marquee-row flex w-max items-center gap-10 py-1 group-hover:[animation-play-state:paused] sm:gap-14"
-              style={{ animation: `${r === 0 ? 'af-marquee' : 'af-marquee-reverse'} ${speed + r * 8}s linear infinite` }}
+              style={{ animation: `${r === 0 ? 'af-marquee' : 'af-marquee-reverse'} ${speed + r * 8}s linear infinite`, ['--marquee-dur' as string]: `${speed + r * 8}s` }}
             >
               {row.map((o, i) => {
                 const hidden = i >= items.length;

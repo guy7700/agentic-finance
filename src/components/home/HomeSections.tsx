@@ -9,6 +9,7 @@ import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { companyHref } from '@/lib/companies';
 import { formatPostDate, getPosts } from '@/lib/daily';
 import { getSpeaker } from '@/lib/content';
+import { pressForEvent } from '@/lib/press';
 import { toSpeakerCard } from '@/lib/speaker-cards';
 import { liveSchedule } from '@/data/live';
 import { NetworkGraphic } from '../network/NetworkGraphic';
@@ -162,10 +163,12 @@ export function PastEditions({ events }: { events: PastEvent[] }) {
   );
 }
 
-/** A past edition: photo, name, verified figures and a link to its archive page. */
+/** A past edition: photo, name, verified figures, the sites that wrote about it, and a link to its page. */
 export function PastEventCard({ event: e }: { event: PastEvent }) {
+  const press = pressForEvent(e.id);
+  const shown = press.slice(0, 5);
   return (
-    <Link href={e.href} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-card transition-colors duration-500 hover:border-gold/60">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink-card transition-colors duration-500 hover:border-gold/60">
       <div className="relative aspect-[16/10] overflow-hidden">
         <Img
           src={e.image.src}
@@ -180,7 +183,11 @@ export function PastEventCard({ event: e }: { event: PastEvent }) {
         <p className="mono-label">
           {e.city} · {e.date}
         </p>
-        <h3 className="mt-2 text-lg font-semibold leading-snug transition-colors group-hover:text-gold">{e.name}</h3>
+        <h3 className="mt-2 text-lg font-semibold leading-snug transition-colors group-hover:text-gold">
+          <Link href={e.href} className="after:absolute after:inset-0 after:rounded-2xl">
+            {e.name}
+          </Link>
+        </h3>
         <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4">
           {e.facts.map((f) => (
             <div key={f.label} className="flex flex-col-reverse">
@@ -189,11 +196,38 @@ export function PastEventCard({ event: e }: { event: PastEvent }) {
             </div>
           ))}
         </dl>
-        <span className="mt-auto flex items-center gap-1.5 pt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper/80 group-hover:text-gold">
+        {shown.length ? (
+          <div className="relative z-10 mt-4 border-t border-line pt-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">In the press</p>
+            <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
+              {shown.map((p) => (
+                <li key={p.url}>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-bright underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold hover:decoration-gold"
+                  >
+                    {p.outlet}
+                    <span className="sr-only"> article on {e.name} (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+              {press.length > shown.length ? (
+                <li>
+                  <Link href="/about/press" className="text-muted underline decoration-line-strong underline-offset-4 hover:text-gold">
+                    +{press.length - shown.length} more
+                  </Link>
+                </li>
+              ) : null}
+            </ul>
+          </div>
+        ) : null}
+        <span aria-hidden className="mt-auto flex items-center gap-1.5 pt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-paper/80 group-hover:text-gold">
           The event <Icon name="arrow-right" size={14} className="transition-transform group-hover:translate-x-1" />
         </span>
       </div>
-    </Link>
+    </article>
   );
 }
 
@@ -469,7 +503,7 @@ export function HomeLive() {
             <div className="rounded-2xl border border-line bg-ink-card p-6">
               <p className="mono-label flex items-center gap-2">
                 <Icon name="mic" size={14} className="text-gold" />
-                Upcoming X Spaces · Provisional
+                Upcoming X Spaces
               </p>
               <ul className="mt-4 flex flex-col gap-3">
                 {spaces.map((s) => (
@@ -485,17 +519,17 @@ export function HomeLive() {
                   </li>
                 ))}
               </ul>
-              <Link href="/live/spaces" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold hover:text-gold-bright">
-                X Spaces <Icon name="arrow-right" size={14} />
+              <Link href="/live/virtual-events" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold hover:text-gold-bright">
+                Virtual Events <Icon name="arrow-right" size={14} />
               </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              <Link href="/live/webinars" className="group rounded-2xl border border-line bg-ink-card p-6 transition-colors hover:border-gold/60">
+              <Link href="/live/virtual-events" className="group rounded-2xl border border-line bg-ink-card p-6 transition-colors hover:border-gold/60">
                 <p className="mono-label flex items-center gap-2">
                   <Icon name="play" size={14} className="text-gold" />
-                  Webinars
+                  Virtual Events
                 </p>
-                <p className="mt-3 font-semibold leading-snug group-hover:text-gold">Sessions with practitioners, and our stage recordings.</p>
+                <p className="mt-3 font-semibold leading-snug group-hover:text-gold">X Spaces and webinars with the people putting agents to work.</p>
               </Link>
               <Link href="/live/newsletter" className="group rounded-2xl border border-gold/40 bg-gold/[0.06] p-6 transition-colors hover:border-gold">
                 <p className="mono-label flex items-center gap-2">

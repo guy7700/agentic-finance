@@ -35,7 +35,7 @@ export default function NominatePage() {
             <aside className="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
               <div className="rounded-2xl border border-gold/40 bg-gold/[0.05] p-6">
                 <p className="eyebrow">Prefer to talk?</p>
-                <p className="mt-3 text-lg font-semibold">A {booking.speaker.minutes}-minute introductory call</p>
+                <p className="mt-3 text-lg font-semibold">An introductory call</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   For speakers who would rather walk the programme team through their perspective directly.
                 </p>

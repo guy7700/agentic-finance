@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { cn } from '@/lib/cn';
 import { notFound } from 'next/navigation';
+import { CommunityLogoWall, type CommunityLogo } from '@/components/network/CommunityLogoWall';
 import { NetworkForm } from '@/components/network/NetworkForm';
 import { NetworkGraphic } from '@/components/network/NetworkGraphic';
-import { LogoWall } from '@/components/partners/LogoWall';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
-import { primaryActions } from '@/config/site';
 import { getNetworkPage, networkPages, startupCompetition, vcAfterJoin } from '@/data/network';
 import { organizations } from '@/data/partners';
 import { companyHref } from '@/lib/companies';
@@ -33,11 +32,25 @@ export async function generateMetadata({ params }: PageProps<'/network/[audience
  * is free and holds the form (name, email, company); then logos, what we bring to this group,
  * and the supporting detail. Paid tiers are not part of this journey.
  */
+/** Logos from the site's own company records for this group, added to the logo pack's (Tal, 29 Nov 2026: logos only, no name lists). */
+function extraLogos(group: string): CommunityLogo[] {
+  return organizations
+    .filter((o) => o.group === group && o.logo)
+    .map((o) => ({ company: o.name, id: o.id, group, website: o.url ?? companyHref(o.id) ?? '', file: o.logo!, display: o.invertLogo ? 'card' : 'plain', generatedWhite: false, symbolOnly: false }));
+}
+
+/** Grid spans so a 2-column (tablet) and 3-column (desktop, 6 tracks) grid never leaves an empty cell. */
+function cellSpan(i: number, n: number) {
+  const tablet = n % 2 === 1 && i === n - 1 ? 'sm:col-span-2' : '';
+  const rest = n % 3;
+  const desktop = rest === 1 && i === n - 1 ? 'lg:col-span-6' : rest === 2 && i >= n - 2 ? 'lg:col-span-3' : 'lg:col-span-2';
+  return `${tablet} ${desktop}`;
+}
+
 export default async function NetworkAudiencePage({ params }: PageProps<'/network/[audience]'>) {
   const { audience } = await params;
   const p = getNetworkPage(audience);
   if (!p) notFound();
-  const logos = organizations.filter((o) => o.group === p.audience).map((o) => ({ ...o, href: companyHref(o.id) }));
 
   return (
     <>
@@ -95,16 +108,10 @@ export default async function NetworkAudiencePage({ params }: PageProps<'/networ
       {/* 3. Logos and social proof */}
       <Section bordered className="!py-16">
         <Container>
-          <SectionHeader title={p.logos.label} size="md" lede="Organisations that took part in our events. Each logo opens its company page." />
-          <LogoWall items={logos} className="mt-10" />
-          <dl className="mt-10 flex flex-col gap-6">
-            {p.whoIsIn.map((w) => (
-              <div key={w.label}>
-                <dt className="mono-label">{w.label}</dt>
-                <dd className="mt-2 text-[17px] leading-relaxed text-paper/85">{w.names}</dd>
-              </div>
-            ))}
-          </dl>
+          <SectionHeader title={p.logos.label} size="md" lede="Members of the Agentic Finance Network. Each logo opens the company's site." />
+          <div className="mt-10">
+            <CommunityLogoWall group={p.audience} extra={extraLogos(p.audience)} />
+          </div>
         </Container>
       </Section>
 
@@ -112,9 +119,10 @@ export default async function NetworkAudiencePage({ params }: PageProps<'/networ
       <Section bordered tone="raised">
         <Container>
           <SectionHeader eyebrow="Free membership" title={p.benefitsTitle} lede={p.benefitsLede} />
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {p.benefits.map((b) => (
-              <li key={b.title} className="flex flex-col gap-3 bg-ink-raised p-6">
+          {/* No empty cell on the last row (Tomer, 29 Nov 2026): the last items widen to fill it. */}
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-6">
+            {p.benefits.map((b, i) => (
+              <li key={b.title} className={cn('flex flex-col gap-3 bg-ink-raised p-6', cellSpan(i, p.benefits.length))}>
                 <span className="text-lg font-semibold leading-snug">{b.title}</span>
                 <span className="leading-relaxed text-muted">{b.body}</span>
               </li>
@@ -163,32 +171,6 @@ export default async function NetworkAudiencePage({ params }: PageProps<'/networ
         </Section>
       ) : null}
 
-      <Section bordered className="!py-14">
-        <Container>
-          <div className="flex flex-col gap-6 rounded-2xl border border-line bg-ink-card/60 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
-            <div>
-              <p className="text-lg font-semibold">Joining as someone else?</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {networkPages
-                  .filter((x) => x.slug !== p.slug)
-                  .map((x) => (
-                    <li key={x.slug}>
-                      <Link href={`/network/${x.slug}#apply`} className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-4 text-sm hover:border-gold hover:text-gold">
-                        {x.card.title}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-            <div className="sm:text-right">
-              <p className="text-sm text-muted">Looking for exposure at our events?</p>
-              <Link href={primaryActions.partner.href} className="mt-1 inline-flex min-h-11 items-center gap-2 font-semibold text-gold hover:text-gold-bright">
-                Partner with us <Icon name="arrow-right" size={16} />
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </Section>
     </>
   );
 }

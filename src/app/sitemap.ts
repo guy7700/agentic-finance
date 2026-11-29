@@ -3,6 +3,7 @@ import { navigation } from '@/config/site';
 import { editions } from '@/data/editions';
 import { upcoming2027 } from '@/data/upcoming-2027';
 import { organizations } from '@/data/partners';
+import { team } from '@/data/about';
 import { pastArchives } from '@/data/past-archives';
 import { companySlug } from '@/lib/companies';
 import { profiledSpeakers } from '@/lib/content';
@@ -18,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const href of navigation.flatMap((g) => [g.href, ...g.items.map((i) => i.href)])) {
     if (!href.includes('#')) staticPaths.add(href);
   }
-  for (const p of ['/about/press', '/about/brand', '/about/more-and-more', '/about/program', '/about/themes', '/live']) staticPaths.add(p);
+  for (const p of ['/about/press', '/about/brand', '/about/more-and-more', '/about/concept', '/live']) staticPaths.add(p);
 
   // Past editions with their sub-pages. 2027 editions are listed below from their own schedule;
   // cancelled ones (Abu Dhabi 2026) are not pages any more.
@@ -38,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...profiledSpeakers().map((s) => `/speakers/${s.slug}`),
     ...organizations.map((o) => `/partners/${companySlug(o.id)}`),
     ...pastArchives.map((a) => a.path),
+    ...team.map((m) => `/about/team/${m.slug}`),
     ...Array.from({ length: blogPageCount() - 1 }, (_, i) => `/live/news/page/${i + 2}`),
     ...getPosts().map((p) => `/live/news/${p.slug}`),
   ];

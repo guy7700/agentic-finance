@@ -196,8 +196,7 @@ function staticCards(): OgCard[] {
       subtitle: trackRecord.map((m) => `${m.value} ${m.label.toLowerCase()}`).join(' · '),
       image: `${MNM}/about-mnm.jpg`,
     },
-    { path: '/about/program', eyebrow: 'About · Program', title: 'What happens', accent: 'at our events.', image: `${SG}/networking-floor.webp` },
-    { path: '/about/themes', eyebrow: 'About · Themes', title: 'The questions', accent: 'shaping finance.', image: `${SG}/agentic-trading-panel.webp` },
+    { path: '/about/concept', eyebrow: 'About · Concept', title: 'Three series,', accent: 'one standard.', image: `${SG}/agentic-trading-panel.webp` },
     ...pastArchives.map((a) => ({
       path: a.path,
       eyebrow: `Past edition · ${a.city} · ${a.date}`,

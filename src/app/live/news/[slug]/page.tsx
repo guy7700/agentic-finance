@@ -8,7 +8,7 @@ import { Container, Section } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
 import { primaryActions, site } from '@/config/site';
 import { nextEvent } from '@/data/events';
-import { formatPostDate, getPost, getPosts, relatedPosts } from '@/lib/daily';
+import { formatPostDate, getPost, getPosts, postImage, relatedPosts } from '@/lib/daily';
 import { absoluteUrl } from '@/lib/paths';
 import { pageMetadata } from '@/lib/seo';
 
@@ -37,6 +37,7 @@ export default async function PostPage({ params }: PageProps<'/live/news/[slug]'
   const p = getPost(slug);
   if (!p) notFound();
   const related = relatedPosts(p);
+  const img = postImage(p);
 
   return (
     <>
@@ -54,14 +55,12 @@ export default async function PostPage({ params }: PageProps<'/live/news/[slug]'
       <Section className="!pt-14 sm:!pt-16">
         <Container>
           <article className="max-w-3xl">
-            {p.image ? (
-              <figure className="mb-10">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line">
-                  <Img src={p.image.src} alt={p.image.alt} fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
-                </div>
-                {p.image.credit ? <figcaption className="mt-2 text-sm text-subtle">{p.image.credit}</figcaption> : null}
-              </figure>
-            ) : null}
+            <figure className="mb-10">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line">
+                <Img src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 48rem, 100vw" position={img.position} className="object-cover" />
+              </div>
+              {img.credit ? <figcaption className="mt-2 text-sm text-subtle">{img.credit}</figcaption> : null}
+            </figure>
             <p className="text-xl leading-relaxed text-paper/90">{p.summary}</p>
             <h2 className="eyebrow mt-10">Why it matters</h2>
             <p className="mt-3 text-lg leading-relaxed text-paper/90">{p.whyItMatters}</p>
@@ -114,7 +113,7 @@ export default async function PostPage({ params }: PageProps<'/live/news/[slug]'
           dateModified: p.date,
           url: absoluteUrl(`/live/news/${p.slug}`),
           mainEntityOfPage: absoluteUrl(`/live/news/${p.slug}`),
-          ...(p.image ? { image: [absoluteUrl(p.image.src)] } : {}),
+          image: [absoluteUrl(img.src)],
           keywords: p.tags.join(', '),
           author: { '@type': 'Organization', name: site.name, url: absoluteUrl('/') },
           publisher: { '@id': `${absoluteUrl('/')}#organization` },

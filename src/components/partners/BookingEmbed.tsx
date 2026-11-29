@@ -9,7 +9,7 @@ import { Icon } from '../ui/Icon';
  * 26 Nov 2026) the calendar shows at once, lazy-loaded as it scrolls into view; otherwise the
  * frame loads only when the visitor chooses to book.
  */
-export function BookingEmbed({ url, minutes, title, open = false }: { url: string; minutes: number; title: string; open?: boolean }) {
+export function BookingEmbed({ url, title, open = false }: { url: string; title: string; open?: boolean }) {
   const [show, setShow] = useState(open);
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-ink-card/60">
@@ -21,7 +21,7 @@ export function BookingEmbed({ url, minutes, title, open = false }: { url: strin
           <div>
             <p className="text-xl font-semibold">{title}</p>
             <p className="mt-1 text-sm text-muted">
-              {minutes} minutes with the partnerships team · choose a time that suits you
+              An introductory call with the partnerships team · choose a time that suits you
             </p>
           </div>
         </div>

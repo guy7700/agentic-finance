@@ -87,7 +87,7 @@ export default async function EditionPartnersPage({ params }: PageProps<'/events
               action={
                 <>
                   <ButtonLink href="/partners/book-a-call">{booking.partnership.label}</ButtonLink>
-                  <ButtonLink href="/about/themes" variant="outline">Partnership categories</ButtonLink>
+                  <ButtonLink href="/about/concept#areas" variant="outline">Partnership categories</ButtonLink>
                 </>
               }
             />
@@ -165,7 +165,7 @@ export default async function EditionPartnersPage({ params }: PageProps<'/events
       {offer ? (
         <CtaBand
           title={`${WORDS[offer] ?? offer} positions. One conversation each.`}
-          body={`Talk to the partnerships team about the category your company should own in ${e.city}. Positions for ${e.city} are limited to ${(WORDS[offer] ?? String(offer)).toLowerCase()}. Start with a ${booking.partnership.minutes}-minute call.`}
+          body={`Talk to the partnerships team about the category your company should own in ${e.city}. Positions for ${e.city} are limited to ${(WORDS[offer] ?? String(offer)).toLowerCase()}. Start with an introductory call.`}
           actions={
             <>
               <ButtonLink href="/partners/book-a-call" size="lg">

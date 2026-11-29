@@ -17,7 +17,7 @@ const AGENDA = [
 ];
 
 const PROCESS = [
-  { title: 'A 30-minute call', body: 'Tell us what your company wants to lead and who it needs to meet. We tell you honestly whether the room is right.' },
+  { title: 'An introductory call', body: 'Tell us what your company wants to lead and who it needs to meet. We tell you honestly whether the room is right.' },
   { title: 'A proposal built around you', body: 'Category, stage, introductions, activation and the Gala, shaped around your objectives rather than a rate card.' },
   { title: 'Introductions before you land', body: 'We arrange the meetings with the decision-makers you name, ahead of the event.' },
   { title: 'Proof after the room', body: 'Photography, video, PR and social coverage of your presence, as Singapore partners received.' },
@@ -30,10 +30,10 @@ export function PartnershipCall() {
         <SectionHeader
           eyebrow="Partnerships"
           title="Book a partnership call."
-          lede={`${booking.partnership.minutes} minutes with the partnerships team. No price list, no deck to wade through: a conversation about what your company should own.`}
+          lede={`An introductory call with the partnerships team. No price list, no deck to wade through: a conversation about what your company should own.`}
         />
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <BookingEmbed url={booking.partnership.url} minutes={booking.partnership.minutes} title={`A ${booking.partnership.minutes}-minute partnership call`} />
+          <BookingEmbed url={booking.partnership.url} title="An introductory partnership call" />
           <div className="rounded-2xl border border-line p-6 sm:p-8">
             <p className="mono-label">What we will cover</p>
             <ul className="mt-4 flex flex-col gap-3">

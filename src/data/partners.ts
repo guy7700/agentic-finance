@@ -433,6 +433,21 @@ export const organizations: Organization[] = [
   { id: 'sumsub', name: 'Sumsub', logo: '/images/logos/sumsub.png', group: 'company' },
   { id: 'kalshi', name: 'Kalshi', logo: '/images/logos/kalshi.png', group: 'company' },
   { id: 'aws', name: 'AWS', logo: '/images/logos/aws.png', group: 'company' },
+  // Speakers' companies at The Odds, Paris 2026 and Web2 to Web3, Abu Dhabi 2025 (speaker records; Tal, 29 Nov 2026).
+  { id: 'gate', name: 'Gate', logo: '/images/logos/gate.svg', url: 'https://www.gate.com' },
+  { id: 'consensys', name: 'Consensys', logo: '/images/logos/consensys.svg', url: 'https://consensys.io' },
+  { id: 'coinbase', name: 'Coinbase', logo: '/images/logos/coinbase.svg', url: 'https://www.coinbase.com', group: 'company' },
+  { id: 'alphaton-capital', name: 'AlphaTon Capital', logo: '/images/logos/alphaton-capital.png', group: 'company' },
+  { id: 'lki-consulting', name: 'LKI Consulting', logo: '/images/logos/lki-consulting.png' },
+  { id: 'marketacross', name: 'MarketAcross', logo: '/images/logos/marketacross.svg', url: 'https://marketacross.com' },
+  { id: 'kingston-chase', name: 'Kingston Chase Consulting', logo: '/images/logos/kingston-chase.png' },
+  { id: 'lubit', name: 'Lubit', logo: '/images/logos/lubit.png' },
+  { id: 'galactic-markets', name: 'Galactic Markets', logo: '/images/logos/galactic.png' },
+  { id: 'the-block', name: 'The Block', logo: '/images/logos/theblock.png', url: 'https://www.theblock.co', group: 'ecosystem' },
+  { id: 'france-cryptos', name: 'France Cryptos', logo: '/images/logos/france-cryptos.png', group: 'ecosystem' },
+  { id: 'ultramarkets', name: 'Ultramarkets', logo: '/images/logos/ultramarkets.png' },
+  { id: 'kreo', name: 'Kreo' },
+  { id: 'cryptolaw-partners', name: 'CryptoLaw Partners' },
 ];
 
 export function getOrganization(id: string) {
@@ -473,8 +488,15 @@ export const editionOrganizations: EditionOrganization[] = [
   })),
   // Agoric spoke in Singapore (Dean Tribble, Agentic Capital panel; user, 26 Nov 2026).
   { org: 'agoric', edition: 'singapore-2026', relationship: 'on-stage' },
-  // On stage at The Odds (user, 26 Nov 2026).
-  ...['n-exchange', 'sumsub'].map((org) => ({ org, edition: 'the-odds-paris-2026', relationship: 'on-stage' as const })),
+  // The Odds, Paris 2026: sponsors and partners as named in our release "The Odds Conference Marks Strong
+  // Debut at Paris Blockchain Week" (27 Apr 2026), then every speaker's company (speaker records).
+  ...['ultramarkets', 'n-exchange', 'dlt-law'].map((org) => ({ org, edition: 'the-odds-paris-2026', relationship: 'partner' as const })),
+  ...[
+    'etoro', 'crypto-com', 'coinbase', 'consensys', 'gate', 'trm-labs', 'lava', 'the-block', 'france-cryptos', 'alphaton-capital',
+    'marketacross', 'lki-consulting', 'kingston-chase', 'lubit', 'galactic-markets', 'kreo', 'sumsub',
+  ].map((org) => ({ org, edition: 'the-odds-paris-2026', relationship: 'on-stage' as const })),
+  // Web2 to Web3, Abu Dhabi 2025: a speaker's company not listed above.
+  { org: 'cryptolaw-partners', edition: 'web2toweb3-abu-dhabi-2025', relationship: 'on-stage' },
 ];
 
 /** Every organisation on an event's wall (all but teams that only attended), in record order. */

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { primaryActions } from '@/config/site';
 import { getEdition } from '@/data/editions';
 import { eventDate, nextEdition2027 } from '@/data/upcoming-2027';
-import { HERO_NEWS_FRESH_MS, formatPostDate, getHeroNews, postTime } from '@/lib/daily';
+import { HERO_NEWS_FRESH_MS, formatPostDate, getHeroNews, postTime, postImage } from '@/lib/daily';
 import { ApplyButton } from '../events/ApplyButton';
 import { AmbientVideo } from '../media/VideoPlayer';
 import { ButtonLink } from '../ui/Button';
@@ -29,6 +29,7 @@ export function HomeHero() {
   const film = getEdition('singapore-2026')?.heroVideo;
   // The latest story while it is under 7 days old (checked at build time, and again in the browser by FreshOnly).
   const [fresh] = getHeroNews();
+  const heroImg = fresh ? postImage(fresh) : null;
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
@@ -41,13 +42,9 @@ export function HomeHero() {
       <Container wide className="pb-12 pt-[calc(var(--header-h)+40px)] sm:pb-14">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-14">
           <div className="max-w-[760px]">
-            <p className="eyebrow">Agentic Finance · by More &amp; More</p>
-            <h1 id="hero-title" className="display-hero mt-5 text-[clamp(2.1rem,1.3rem+2.7vw,3.75rem)] [text-shadow:0_2px_18px_rgb(0_0_0/0.6)]">
-              Agentic Finance, <span className="serif-accent">where the leaders of AI and the financial world meet.</span>
+            <h1 id="hero-title" className="display-hero text-[clamp(2.6rem,1.6rem+3.4vw,4.75rem)] [text-shadow:0_2px_18px_rgb(0_0_0/0.6)]">
+              Agentic Finance
             </h1>
-            <p className="lede mt-5 max-w-xl text-paper/85">
-              Invitation-only summits worldwide for financial institutions, investors and the companies building AI for finance.
-            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ApplyButton event={next}>{`Apply to attend ${next.city}`}</ApplyButton>
               <ButtonLink href={primaryActions.partner.href} variant="outline" size="lg">
@@ -99,37 +96,33 @@ export function HomeHero() {
         {/* The featured story, from the Agentic Finance Wire: an editorial feature, not a blog card */}
         {fresh ? (
           <FreshOnly publishedAt={new Date(postTime(fresh)).toISOString()} maxAgeMs={HERO_NEWS_FRESH_MS}>
-            <article aria-labelledby="hero-story" className="mt-10 grid overflow-hidden rounded-2xl border border-line-strong bg-ink-deep/80 backdrop-blur-md sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)_auto]">
-              <div className="relative flex min-h-28 flex-col justify-between bg-[radial-gradient(ellipse_120%_90%_at_0%_0%,rgb(209_182_121/0.3),transparent_70%)] p-5">
-                <span className="mono-label text-gold">Agentic Finance Wire</span>
-                <span className="font-serif text-[15px] italic text-paper/85">
+            <Link
+              href={`/live/news/${fresh.slug}`}
+              aria-labelledby="hero-story"
+              className="group mt-10 grid overflow-hidden rounded-2xl border border-line-strong bg-ink-deep/80 backdrop-blur-md transition-colors duration-300 hover:border-gold/60 sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]"
+            >
+              {/* Tal, 29 Nov 2026: a picture here. One of our own event photos unless the story has its own. */}
+              <span className="relative block min-h-40 overflow-hidden sm:min-h-0">
+                <Img
+                  src={heroImg!.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 240px, (min-width: 640px) 200px, 100vw"
+                  position={heroImg!.position}
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink-deep/85 via-ink-deep/10 to-transparent" />
+                <span className="absolute bottom-3 left-4 font-serif text-[15px] italic text-paper">
                   <time dateTime={fresh.date}>{formatPostDate(fresh)}</time>
                 </span>
-              </div>
-              <div className="p-5 sm:p-6">
-                <p className="mono-label">Featured story · {fresh.sourceName.split(' (')[0]}</p>
-                <h2 id="hero-story" className="display-tight mt-2 text-[clamp(1.25rem,1.05rem+0.8vw,1.75rem)]">
-                  <Link href={`/live/news/${fresh.slug}`} className="hover:text-gold">
-                    {fresh.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-muted">{fresh.whyItMatters}</p>
-              </div>
-              <div className="flex items-center gap-4 border-t border-line px-5 py-4 sm:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0 lg:px-6">
-                <Link href={`/live/news/${fresh.slug}`} className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-gold hover:text-gold-bright">
-                  Read the story <Icon name="arrow-right" size={14} />
-                </Link>
-                <a
-                  href={fresh.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-paper/70 hover:text-paper"
-                >
-                  Original <Icon name="arrow-up-right" size={12} />
-                  <span className="sr-only"> at {fresh.sourceName} (opens in a new tab)</span>
-                </a>
-              </div>
-            </article>
+              </span>
+              <span className="block p-5 sm:p-6">
+                <span id="hero-story" className="display-tight block text-[clamp(1.25rem,1.05rem+0.8vw,1.75rem)] transition-colors group-hover:text-gold">
+                  {fresh.title}
+                </span>
+                <span className="mt-2 line-clamp-2 block text-[15px] leading-relaxed text-muted">{fresh.whyItMatters}</span>
+              </span>
+            </Link>
           </FreshOnly>
         ) : null}
       </Container>

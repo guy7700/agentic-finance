@@ -74,11 +74,11 @@ export function ThanksContent() {
           front of in each city, and how we’d set up the meetings.
         </p>
         <p className="mt-5 text-[17px] font-light leading-relaxed text-paper/90">
-          Want to move faster? Book 30 minutes with our founder, Tal Mor.
+          Want to move faster? Book an introductory call with our founder, Tal Mor.
         </p>
         <div className="mt-5">
           <ButtonLink href={questionnaire2027.bookingUrl} size="lg">
-            Book 30 minutes with Tal
+            Book a call with Tal
           </ButtonLink>
         </div>
         <p className="mt-5 text-[13.5px] text-subtle">

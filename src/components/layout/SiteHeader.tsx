@@ -35,7 +35,7 @@ export function SiteHeader() {
     partners: {
       kicker: 'Partner with us',
       title: 'Book a partnership call',
-      text: 'Thirty minutes with the team: your goals, the rooms that serve them, and who you want to meet.',
+      text: 'An introductory call with the team: your goals, the rooms that serve them, and who you want to meet.',
       href: primaryActions.partner.href,
       image: { src: '/images/singapore-2026/etoro-f1-simulator.webp', alt: 'A guest racing on eToro’s F1 simulator in Singapore', position: '45% 55%' },
     },

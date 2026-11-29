@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PostCard } from '@/components/blog/PostCard';
-import { LiveEntry, LiveNav } from '@/components/live/LiveNav';
+import { LiveNav } from '@/components/live/LiveNav';
 import { NewsletterForm } from '@/components/live/NewsletterForm';
+import { VirtualEventCard } from '@/components/live/VirtualEventCard';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
@@ -12,15 +13,18 @@ import { formatPostDate, getPosts } from '@/lib/daily';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Live: agentic finance news, X Spaces, webinars and newsletter',
-  description: 'Agentic Finance between events: the day’s news on AI agents in finance, X Spaces, webinars and a monthly newsletter.',
+  title: 'Live: agentic finance news, Virtual Events and newsletter',
+  description: 'Agentic Finance between events: the day’s news on AI agents in finance, Virtual Events (X Spaces and webinars) and a monthly newsletter.',
   path: '/live',
 });
 
-/** Live as a media desk (Tal's review, 26 Nov 2026): the lead story, the latest news, the next X Spaces, webinars and the newsletter. */
+/** Live as a media desk (Tal's review, 26 Nov 2026): the lead story, the latest news, the next Virtual Events and the newsletter. */
 export default function LivePage() {
   const [lead, ...latest] = getPosts();
-  const spaces = liveSchedule.spaces.filter((s) => s.status === 'upcoming');
+  const upcoming = [
+    ...liveSchedule.spaces.filter((s) => s.status === 'upcoming').map((item) => ({ item, kind: 'space' as const })),
+    ...liveSchedule.webinars.filter((w) => w.status === 'upcoming').map((item) => ({ item, kind: 'webinar' as const })),
+  ];
   return (
     <>
       <PageHero
@@ -28,7 +32,7 @@ export default function LivePage() {
         crumbs={[{ label: 'Live' }]}
         eyebrow="Live"
         title="Agentic finance, as it happens."
-        lede="The day’s news on AI agents in finance, live conversations on X, webinars and a monthly newsletter."
+        lede="The day’s news on AI agents in finance, Virtual Events on X and online, and a monthly newsletter."
         footer={<LiveNav current="overview" />}
       />
 
@@ -89,27 +93,29 @@ export default function LivePage() {
         </Container>
       </Section>
 
-      <Section bordered tone="raised">
-        <Container>
-          <SectionHeader
-            eyebrow="X Spaces"
-            title="Live conversations on X."
-            lede="Upcoming dates are provisional and confirmed here first."
-            action={
-              <ButtonLink href="/live/spaces" variant="outline">
-                X Spaces
-              </ButtonLink>
-            }
-          />
-          <ul className="mt-10 grid gap-4 md:grid-cols-2">
-            {spaces.map((s) => (
-              <li key={s.id}>
-                <LiveEntry item={s} />
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
+      {upcoming.length ? (
+        <Section bordered tone="raised">
+          <Container>
+            <SectionHeader
+              eyebrow="Virtual Events"
+              title="X Spaces and webinars."
+              lede="Each date is confirmed on X before the session."
+              action={
+                <ButtonLink href="/live/virtual-events" variant="outline">
+                  Virtual Events
+                </ButtonLink>
+              }
+            />
+            <ul className="mt-10 grid gap-4 md:grid-cols-2">
+              {upcoming.map(({ item, kind }) => (
+                <li key={item.id}>
+                  <VirtualEventCard item={item} kind={kind} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      ) : null}
 
       <Section bordered>
         <Container>
@@ -132,28 +138,6 @@ export default function LivePage() {
         </Container>
       </Section>
 
-      <Section bordered tone="raised">
-        <Container>
-          <div className="grid gap-6 md:grid-cols-2">
-            <Link href="/live/webinars" className="group rounded-2xl border border-line bg-ink-card p-7 transition-colors hover:border-gold/60">
-              <p className="mono-label flex items-center gap-2">
-                <Icon name="play" size={14} className="text-gold" />
-                Webinars
-              </p>
-              <p className="mt-3 text-xl font-semibold group-hover:text-gold">Sessions with the people putting agents to work in finance.</p>
-              <p className="mt-2 text-muted">New sessions are announced here and in the monthly newsletter.</p>
-            </Link>
-            <Link href="/about/brand#videos" className="group rounded-2xl border border-line bg-ink-card p-7 transition-colors hover:border-gold/60">
-              <p className="mono-label flex items-center gap-2">
-                <Icon name="play" size={14} className="text-gold" />
-                From our stages
-              </p>
-              <p className="mt-3 text-xl font-semibold group-hover:text-gold">Recaps and films from Singapore, Paris and Abu Dhabi.</p>
-              <p className="mt-2 text-muted">Watch the editions in the video library.</p>
-            </Link>
-          </div>
-        </Container>
-      </Section>
     </>
   );
 }

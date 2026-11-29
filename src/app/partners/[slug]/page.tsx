@@ -232,7 +232,7 @@ export default async function CompanyPage({ params }: PageProps<'/partners/[slug
                   const c = categories.find((x) => x.id === id);
                   return c ? (
                     <li key={id}>
-                      <Link href="/about/themes" className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-4 text-sm hover:border-gold hover:text-gold">
+                      <Link href="/about/concept#areas" className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-4 text-sm hover:border-gold hover:text-gold">
                         {c.name}
                       </Link>
                     </li>
@@ -337,7 +337,7 @@ export default async function CompanyPage({ params }: PageProps<'/partners/[slug
 
       <CtaBand
         title="Want your company in the room?"
-        body="Stage, curated meetings and visibility at our next editions. Start with a 30-minute call."
+        body="Stage, curated meetings and visibility at our next editions. Start with an introductory call."
         actions={
           <>
             <ButtonLink href={primaryActions.partner.href} size="lg">

@@ -18,6 +18,7 @@ export type AgendaSession = {
   summary: string;
   note?: string;
   linkTo?: string;
+  youtubeId?: string;
   people: AgendaPerson[];
 };
 
@@ -152,6 +153,18 @@ export function AgendaBrowser({ sessions, stages, timezone }: AgendaBrowserProps
                   {s.linkTo ? (
                     <a href={`#${s.linkTo}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-gold-bright">
                       Go to the session <Icon name="arrow-right" size={14} />
+                    </a>
+                  ) : null}
+                  {s.youtubeId ? (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${s.youtubeId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/50 px-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-gold transition-colors hover:border-gold hover:bg-gold/10"
+                    >
+                      <Icon name="play" size={13} />
+                      Watch on YouTube
+                      <span className="sr-only"> ({s.title}, opens in a new tab)</span>
                     </a>
                   ) : null}
                 </div>

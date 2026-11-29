@@ -11,17 +11,64 @@ export const producerMetrics: Metric[] = [
 /** More & More's track record (not Tal's personal one): the four figures Tal approved on 26 Nov 2026, worded as published on mnm.live. */
 export const trackRecord = producerMetrics;
 
+export type TeamMember = {
+  slug: string;
+  name: string;
+  role: string;
+  photo: string;
+  /** Short bio, from public sources only (Guy's team pack, 27 Nov 2026). */
+  bio: string[];
+  location?: string;
+  links: { linkedin?: string; x?: string; website?: string };
+};
+
 /**
- * The team (Tal, 26 Nov 2026: Tal, Guy, Tomer and Mia, with photos and roles). A member shows on
- * /about/more-and-more once both a photo and a verified role are filled in. Tal's own block is the
- * founder section above the grid. Names, roles and photos from Guy, 27 Nov 2026: cut-outs of their
- * public portraits on one background (public/images/team/).
+ * The team (Tal, 26 Nov 2026: Tal, Guy, Tomer and Mia, with photos and roles). Tal leads the founder
+ * section; the others are always shown (Tal, 29 Nov 2026: "why hide the team?") and each has a page at
+ * /about/team/<slug>. Bios are Guy's team pack (27 Nov 2026), from public sources; education is left
+ * out until confirmed.
  */
-export const team: { name: string; role?: string; photo?: string }[] = [
-  { name: 'Guy Kaufman', role: 'Head of Partnerships', photo: '/images/team/guy-kaufman.webp' },
-  { name: 'Tomer Friedman', role: 'Chief Marketing Officer', photo: '/images/team/tomer-friedman.webp' },
-  { name: 'Mia Milasevic', role: 'Head of Customer Success', photo: '/images/team/mia-milasevic.webp' },
+export const team: TeamMember[] = [
+  {
+    slug: 'guy-kaufman',
+    name: 'Guy Kaufman',
+    role: 'Head of Partnerships',
+    photo: '/images/team/guy-kaufman.webp',
+    location: 'Israel',
+    bio: [
+      'Guy Kaufman is Head of Partnerships at More & More, where he leads business development, sponsorships and strategic relationships across AI, Web3 and finance.',
+      'He helps convene founders, investors and senior decision-makers at the company’s invitation-only events, including the Agentic Finance summit series.',
+      'Before moving into business development, he worked in cybersecurity consulting and cloud security at BDO Israel, Questrade Financial Group and TrustNet.',
+    ],
+    links: { linkedin: 'https://www.linkedin.com/in/guy-kaufman', x: 'https://x.com/kaufweb3', website: 'https://kaufweb3.xyz/' },
+  },
+  {
+    slug: 'tomer-friedman',
+    name: 'Tomer Friedman',
+    role: 'Chief Marketing Officer',
+    photo: '/images/team/tomer-friedman.webp',
+    location: 'Tel Aviv',
+    bio: [
+      'Tomer Friedman is Chief Marketing Officer at More & More, where he leads marketing for the company’s global events and business-development programmes, including the Agentic Finance summit series.',
+      'A marketing and digital executive with more than 15 years of experience, he previously served as Chief Marketing Officer at CryptoJungle and the Blockchain and Digital Currency College (BDCC), where he led branding, go-to-market and growth, and earlier was CEO of 42 Studio.',
+    ],
+    links: { linkedin: 'https://www.linkedin.com/in/tomer-friedman' },
+  },
+  {
+    slug: 'mia-milasevic',
+    name: 'Mia Milasevic',
+    role: 'Head of Customer Success',
+    photo: '/images/team/mia-milasevic.webp',
+    location: 'Washington, D.C.',
+    bio: [
+      'Mia Milasevic is Head of Customer Success at More & More, where she works with partners and clients around the company’s events and business-development programmes.',
+      'A former conference manager at Party Action People, she has also worked independently with Web3, tech and B2B brands on event strategy, speaker and sponsor coordination, and LinkedIn marketing, including side events during the Ethereum Foundation’s Devconnect week.',
+    ],
+    links: { linkedin: 'https://www.linkedin.com/in/miamilasevic' },
+  },
 ];
+
+export const getTeamMember = (slug: string) => team.find((m) => m.slug === slug);
 
 /** Kept for reference; "Four ways into the room" left the site (Tal, 26 Nov 2026). */
 export const producerServices = [
@@ -62,6 +109,9 @@ export type SeriesBrand = {
   youtube?: { id: string; title: string; duration: string };
   href?: string;
   linkLabel?: string;
+  /** The series' topics and the questions its rooms take on (Concept page, Tal 29 Nov 2026). */
+  topics: string[];
+  questions: string[];
 };
 
 /** The More & More event ecosystem. Related brands, not interchangeable ones. */
@@ -77,6 +127,8 @@ export const seriesBrands: SeriesBrand[] = [
     image: { src: '/images/singapore-2026/agentic-capital-panel.webp', alt: 'The five-strong Agentic Capital panel on the Singapore stage' },
     href: '/events',
     linkLabel: 'See every edition',
+    topics: ['Agentic payments', 'Agentic trading', 'Agentic banking', 'Wallets and custody', 'Identity and compliance', 'Agentic capital'],
+    questions: [], // the six questions in src/data/program.ts
   },
   {
     id: 'the-odds',
@@ -91,6 +143,9 @@ export const seriesBrands: SeriesBrand[] = [
     youtube: { id: 'O8voyGJqDLE', title: 'The Odds: Prediction Markets Live (2026, Paris, The Louvre)', duration: '1:39' },
     href: 'https://mnm.live/theodds/t2049singapore',
     linkLabel: 'Visit The Odds',
+    // From The Odds' sessions in Paris and Singapore (src/data/sessions.ts).
+    topics: ['Prediction markets', 'Sports markets', 'Regulation', 'Liquidity and market making', 'Wallets and custody', 'Oracles and resolution'],
+    questions: ['Prediction markets: what are we actually regulating?', 'Thin books, big money: who brings the liquidity?', 'The market says yes: who says it is true?'],
   },
   {
     id: 'web2-to-web3',
@@ -105,6 +160,9 @@ export const seriesBrands: SeriesBrand[] = [
     youtube: { id: 'K7Bu0Pml6-8', title: 'Web2 to Web3 Conference: Official Recap (UAE)', duration: '0:56' },
     href: 'https://mnm.live/case-studies#web2-to-web3',
     linkLabel: 'Read the case study',
+    // From our Chainwire releases of 1 Dec 2025 and 5 Jan 2026.
+    topics: ['Institutional onboarding', 'Custody', 'Security', 'Trust', 'MENA adoption'],
+    questions: ['What are the institutional rails to blockchain adoption across MENA?', 'Who secures custody and trust for institutional capital?'],
   },
 ];
 
@@ -120,7 +178,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: 'Can anyone register?',
         a: 'No. Agentic Finance is invitation-only and there are no tickets. Every guest is selected. You can apply to attend, and each application is reviewed by the team. Submitting a request does not guarantee admission.',
-        links: [{ label: 'How selection works', href: '/about/program#who-its-for' }],
+        links: [{ label: 'How selection works', href: '/apply' }],
       },
       {
         q: 'How do I apply to attend Abu Dhabi?',
@@ -194,7 +252,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: 'What does owning a category mean?',
         a: 'Each part of the agentic finance ecosystem, from trading and payments to wallets, compliance and capital, is a conversation we lead on stage. A category partner becomes the company associated with one of them: its session, its branding and the introductions around it. There are twelve categories but no more than eight positions, so not every category will have a partner.',
-        links: [{ label: 'Partnership categories', href: '/about/themes' }],
+        links: [{ label: 'Partnership categories', href: '/about/concept#areas' }],
       },
       {
         q: 'What did partners receive in Singapore?',

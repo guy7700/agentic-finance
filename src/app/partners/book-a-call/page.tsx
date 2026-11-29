@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { PartnershipInquiryForm } from '@/components/forms/PartnershipInquiryForm';
 import { BookingEmbed } from '@/components/partners/BookingEmbed';
+import { socialIcon } from '@/components/layout/SiteFooter';
 import { LogoMarqueeRows } from '@/components/partners/LogoWall';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Container, Section } from '@/components/ui/Layout';
-import { booking, contacts } from '@/config/site';
+import { booking, contacts, social } from '@/config/site';
 import { trackRecord } from '@/data/about';
 import { organizations } from '@/data/partners';
 import { upcoming2027 } from '@/data/upcoming-2027';
@@ -16,7 +17,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Partner with us: book a partnership call',
   description:
-    'Put your company in front of the leaders of finance and AI at Agentic Finance. Request partnership information or book a 30-minute call with the team.',
+    'Put your company in front of the leaders of finance and AI at Agentic Finance. Request partnership information or book an introductory call with the team.',
   path: '/partners/book-a-call',
 });
 
@@ -53,6 +54,25 @@ export default function BookPartnershipCallPage() {
                   Request partnership information
                 </ButtonLink>
               </div>
+              <div className="mt-8">
+                <p className="mono-label">Follow us</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {social.map((x) => (
+                    <li key={x.href}>
+                      <a
+                        href={x.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/40 px-4 text-[13px] font-semibold text-paper transition-colors hover:border-gold hover:bg-gold/10 hover:text-gold"
+                      >
+                        <Icon name={socialIcon[x.short]} size={16} className="text-gold" />
+                        {x.short}
+                        <span className="sr-only"> ({x.label}, opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
               {trackRecord.map((m) => (
@@ -84,7 +104,7 @@ export default function BookPartnershipCallPage() {
               </div>
             </div>
             <div id="book" className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[calc(var(--header-h)+24px)]">
-              <BookingEmbed open url={booking.partnership.url} minutes={booking.partnership.minutes} title="Book a partnership meeting" />
+              <BookingEmbed open url={booking.partnership.url} title="Book a partnership meeting" />
               <p className="flex items-center gap-2 px-1 text-sm text-muted">
                 <Icon name="mail" size={16} className="text-gold" />
                 Prefer email?{' '}

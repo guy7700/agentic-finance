@@ -89,7 +89,7 @@ export default function PartnersPage() {
 
       <CtaBand
         title="Want your company in the room?"
-        body="Start with a 30-minute call with the team."
+        body="Start with an introductory call with the team."
         actions={
           <>
             <ButtonLink href={primaryActions.partner.href} size="lg">

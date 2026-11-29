@@ -11,7 +11,6 @@ import { Container, Eyebrow, Section, SectionHeader } from '@/components/ui/Layo
 import { SmartLink } from '@/components/ui/SmartLink';
 import { externalLinks } from '@/config/site';
 import { faqGroups, producerMetrics, producerTimeline, seriesBrands, team } from '@/data/about';
-import { TeamReveal } from './TeamReveal';
 import { categories } from '@/data/partners';
 import { audience, formats, strategicQuestions, topics } from '@/data/program';
 import { getSession, getSpeaker } from '@/lib/content';
@@ -26,10 +25,8 @@ import { getSession, getSpeaker } from '@/lib/content';
 /** The About overview's index: its two sections, then the About pages (Tal's review, 26 Nov 2026). */
 export const aboutSections = [
   { id: 'who-we-are', label: 'More & More', href: '#who-we-are' },
-  { id: 'event-series', label: 'Event series and track record', href: '#event-series' },
   { id: 'about-us', label: 'About us and team', href: '/about/more-and-more' },
-  { id: 'program', label: 'Program', href: '/about/program' },
-  { id: 'themes', label: 'Themes', href: '/about/themes' },
+  { id: 'concept', label: 'Concept', href: '/about/concept' },
   { id: 'brand', label: 'Brand', href: '/about/brand' },
   { id: 'press', label: 'Press', href: '/about/press' },
   { id: 'contact', label: 'Contact', href: '/about/contact' },
@@ -294,7 +291,7 @@ export function ProgramSection() {
                   const t = topics.find((x) => x.slug === slug);
                   return t ? (
                     <li key={slug}>
-                      <Link href={`/about/themes#${slug}`} className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-4 text-sm hover:border-gold hover:text-gold">
+                      <Link href={`/about/concept#${slug}`} className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-4 text-sm hover:border-gold hover:text-gold">
                         {t.name}
                       </Link>
                     </li>
@@ -506,9 +503,25 @@ export function TeamSection() {
             </div>
           </div>
         ) : null}
-        {team.filter((m) => m.photo && m.role).length ? (
-          <TeamReveal members={team.filter((m) => m.photo && m.role).map((m) => ({ name: m.name, role: m.role!, photo: m.photo! }))} />
-        ) : null}
+        <ul className="mx-auto mt-14 flex max-w-[22rem] flex-wrap justify-center gap-4 sm:max-w-3xl sm:gap-6">
+          {team.map((m) => (
+            <li key={m.slug} className="w-[calc(50%-0.5rem)] sm:w-[calc((100%-3rem)/3)]">
+              <Link href={`/about/team/${m.slug}`} className="group block text-center">
+                <span className="relative block aspect-square overflow-hidden rounded-2xl border border-line transition-colors group-hover:border-gold/60">
+                  <Img
+                    src={m.photo}
+                    alt={`${m.name}, ${m.role} at More & More`}
+                    fill
+                    sizes="(min-width: 640px) 240px, 170px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </span>
+                <span className="mt-4 block font-semibold group-hover:text-gold">{m.name}</span>
+                <span className="block text-sm text-muted">{m.role}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

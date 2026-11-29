@@ -46,6 +46,7 @@ export default async function AgendaPage({ params }: PageProps<'/events/2026/[ci
     summary: s.summary,
     note: s.note,
     linkTo: s.linkTo,
+    youtubeId: s.youtubeId,
     people: s.speakers
       .map((slugId) => {
         const p = getSpeaker(slugId);

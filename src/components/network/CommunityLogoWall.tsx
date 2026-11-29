@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import communityLogos from '@/data/community-logos.json';
 import { cn } from '@/lib/cn';
 
-type CommunityLogo = {
+export type CommunityLogo = {
   company: string;
   id: string;
   group: string;
@@ -20,6 +20,7 @@ type CommunityLogo = {
 };
 
 const logos = communityLogos as CommunityLogo[];
+const norm = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 const TABS = [
   ['all', 'All'],
   ['startup', 'Startups'],
@@ -56,16 +57,23 @@ function Logo({ l }: { l: CommunityLogo }) {
 /**
  * "Companies in our community" on /network: the logo pack's companies (src/data/community-logos.json,
  * built by scripts/community-logos.mjs), filterable by group, alphabetical within each group.
+ * With `group`, only that group's members and no filter tabs (the /network/<group> pages); `extra`
+ * adds logos from the site's own company records that the pack does not have.
  */
-export function CommunityLogoWall() {
+export function CommunityLogoWall({ group, extra = [] }: { group?: string; extra?: CommunityLogo[] }) {
   const [tab, setTab] = useState<(typeof TABS)[number][0]>('all');
   const [open, setOpen] = useState(false);
-  const shown = useMemo(() => (tab === 'all' ? logos : logos.filter((l) => l.group === tab)), [tab]);
+  const key = group ?? tab;
+  const shown = useMemo(() => {
+    const own = key === 'all' ? logos : logos.filter((l) => l.group === key);
+    const seen = new Set(own.map((l) => norm(l.company)));
+    return [...own, ...extra.filter((l) => !seen.has(norm(l.company)))].sort((a, b) => a.company.localeCompare(b.company));
+  }, [key, extra]);
   const visible = open ? shown : shown.slice(0, FIRST);
 
   return (
     <div>
-      <div role="tablist" aria-label="Filter companies" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Filter companies" className={cn('flex flex-wrap gap-2', group && 'hidden')}>
         {TABS.map(([key, label]) => {
           const n = key === 'all' ? logos.length : logos.filter((l) => l.group === key).length;
           const on = tab === key;
@@ -91,7 +99,7 @@ export function CommunityLogoWall() {
         })}
       </div>
 
-      <ul className="mt-8 grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <ul className={cn('grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6', !group && 'mt-8')}>
         {visible.map((l, i) => (
           // Collapsed on a phone: six rows of two, the rest behind "Show all".
           <li key={l.id} className={cn('border-b border-r border-line', !open && i >= FIRST / 2 && 'max-sm:hidden')}>

@@ -115,6 +115,8 @@ export type Session = {
   summary: string;
   note?: string;
   linkTo?: string;
+  /** The session's own recording on More & More's YouTube channel (@moreandmorebd). */
+  youtubeId?: string;
   moderator?: string;
   topics: string[];
   speakers: string[];

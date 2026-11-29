@@ -142,3 +142,30 @@ export function blogPageCount(): number {
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const formatPostDate = (p: DailyPost) => dateFormat.format(new Date(postTime(p)));
+
+/**
+ * A photo for a post with no image of its own (Tal, 29 Nov 2026: news needs pictures). Always one of
+ * our own Singapore 2026 stage photos, chosen by the post's tags, and captioned as ours so it never
+ * reads as a picture from the story.
+ */
+const TOPIC_PHOTOS: { tags: string[]; id: string; alt: string; position?: string }[] = [
+  { tags: ['payments', 'agentic-payments', 'agentic-commerce', 'stablecoins', 'wallets'], id: 'agentic-payments-panel', alt: 'The Agentic Payments panel on stage in Singapore' },
+  { tags: ['banking', 'identity', 'regulation', 'compliance'], id: 'agentic-banking-panel', alt: 'The Agentic Banking panel on stage in Singapore', position: '30% 50%' },
+  { tags: ['trading', 'markets', 'tokenisation', 'prediction-markets'], id: 'agentic-trading-panel', alt: 'The Agentic Trading panel on stage in Singapore' },
+  { tags: ['capital', 'investment', 'venture'], id: 'agentic-capital-panel', alt: 'The Agentic Capital panel on the Singapore stage', position: '50% 46%' },
+];
+const DEFAULT_PHOTO = { id: 'opening-keynote', alt: 'The Agentic Finance stage in Singapore', position: '62% 35%' };
+
+export type PostImage = { src: string; alt: string; credit?: string; position?: string; ours?: boolean };
+
+export function postImage(post: DailyPost): PostImage {
+  if (post.image) return post.image;
+  const match = TOPIC_PHOTOS.find((t) => post.tags.some((tag) => t.tags.includes(tag))) ?? DEFAULT_PHOTO;
+  return {
+    src: `/images/singapore-2026/${match.id}.webp`,
+    alt: match.alt,
+    credit: 'Photo: Agentic Finance Singapore 2026',
+    position: match.position,
+    ours: true,
+  };
+}

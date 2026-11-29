@@ -46,7 +46,7 @@ export const booking = {
   speaker: {
     url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2zWBN4qAjLZHmAPekDSY8oGVtQhMd5aSu7h0lhOGREZB26jPcYsNkdTEZQepVr_g1j6EYFOJ7d?gv=true',
     minutes: 15,
-    label: 'Book a 15-minute introductory call',
+    label: 'Book an introductory call',
   },
 } as const;
 
@@ -104,7 +104,7 @@ export const navigation: NavGroup[] = [
     items: [
       ...nextTwo.map((p) => ({ label: p.name, description: menuDate(p), href: p.path })),
       { label: 'Past events', description: 'Singapore, The Odds Paris, Web2 to Web3 Abu Dhabi', href: '/events#past' },
-      { label: 'Partner at our events', description: 'Book a partnership call', href: '/partners/book-a-call', cta: true },
+      { label: 'Partners', description: 'Companies at our events and their case studies', href: '/partners' },
     ],
   },
   {
@@ -128,7 +128,7 @@ export const navigation: NavGroup[] = [
     items: [
       { label: 'All partners', description: 'Every company, by group and by event', href: '/partners' },
       { label: 'Achievements of our partners', description: 'Launches, deals and milestones', href: '/partners#achievements' },
-      { label: 'Book a partnership call', description: 'A 30-minute call with the team', href: '/partners/book-a-call', cta: true },
+      { label: 'Book a partnership call', description: 'An introductory call with the team', href: '/partners/book-a-call', cta: true },
     ],
   },
   {
@@ -138,18 +138,17 @@ export const navigation: NavGroup[] = [
     href: '/speakers',
     items: [
       { label: 'All speakers', description: 'Every event', href: '/speakers' },
-      { label: 'Nominate a speaker', description: 'Form or 15-minute call', href: '/speakers/nominate', cta: true },
+      { label: 'Nominate a speaker', description: 'Form or an introductory call', href: '/speakers/nominate', cta: true },
     ],
   },
   {
     id: 'live',
     label: 'Live',
-    job: 'News, X Spaces, webinars and the monthly newsletter.',
+    job: 'News, Virtual Events and the monthly newsletter.',
     href: '/live',
     items: [
       { label: 'News', description: 'Agentic finance, every day', href: '/live/news' },
-      { label: 'X Spaces', description: 'Live conversations on X', href: '/live/spaces' },
-      { label: 'Webinars', description: 'Sessions with practitioners', href: '/live/webinars' },
+      { label: 'Virtual Events', description: 'X Spaces and webinars', href: '/live/virtual-events' },
       { label: 'Newsletter', description: 'The month in agentic finance', href: '/live/newsletter' },
     ],
   },
@@ -172,9 +171,7 @@ export const navigation: NavGroup[] = [
     href: '/about',
     items: [
       { label: 'About us', description: 'More & More, track record and team', href: '/about/more-and-more' },
-      { label: 'Event series', description: 'Web2 to Web3, The Odds, Agentic Finance', href: '/about#event-series' },
-      { label: 'Program', description: 'What happens at our events', href: '/about/program' },
-      { label: 'Themes', description: 'The questions shaping finance', href: '/about/themes' },
+      { label: 'Concept', description: 'Our series, their topics and questions', href: '/about/concept' },
       { label: 'Brand', description: 'Videos, photos and brand kit', href: '/about/brand' },
       { label: 'Press', description: 'Coverage of our events', href: '/about/press' },
       { label: 'Contact', description: 'Talk to the team', href: '/about/contact' },

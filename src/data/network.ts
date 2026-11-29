@@ -97,7 +97,7 @@ export const networkPages: NetworkPage[] = [
       { label: 'Startups and builders from our community and past events', names: 'Agoric · Limitless · Vulsight · LibertAI · AEON · Zama · Kalshi · Nethermind · Monarq · Parfin · BoomFi' },
       { label: 'Investors already in the room', names: 'Pantera Capital · OKX Ventures · B Capital · Collider VC · Atlas Capital' },
     ],
-    logos: { label: 'Startups and builders at our events' },
+    logos: { label: 'Startups in our Network' },
     form: {
       eyebrow: 'Free to join',
       title: 'Join the Network as a startup',
@@ -128,7 +128,6 @@ export const networkPages: NetworkPage[] = [
     primaryCta: 'Join Our Network for Free',
     stats: [
       { value: 'Free', label: 'to join' },
-      { value: '650+', label: 'attendees at Singapore 2026' },
       { value: '140+', label: 'investor firms registered for our events' },
     ],
     benefitsTitle: 'What we bring to venture capital',
@@ -151,7 +150,7 @@ export const networkPages: NetworkPage[] = [
           'Pantera Capital · Coinbase Ventures · Galaxy · Jump Crypto · Fidelity Investments · ADIA · B Capital · Bitwise · OKX Ventures · HashKey Capital · Draper Dragon · Matrixport · QCP · CMCC Global · Sky9 Capital · HTX Ventures · Cypher Capital · Morningstar Ventures · CertiK Ventures · L2 Iterative Ventures · Collider VC · Atlas Capital · Mezen Capital · Polymorphic Capital · 5c(c) Capital',
       },
     ],
-    logos: { label: 'Investors at our events' },
+    logos: { label: 'Investors in our Network' },
     form: {
       eyebrow: 'Free to join',
       title: 'Join the Network as an investor',
@@ -208,7 +207,7 @@ export const networkPages: NetworkPage[] = [
         names: 'eToro (Title Partner, Singapore) · Fireblocks · Alpaca · Limitless · Agoric · Vulsight · Atlas Capital · AEON · n.exchange · Sumsub · Kalshi · LibertAI · AWS · Nethermind · Liquid',
       },
     ],
-    logos: { label: 'Companies at our events' },
+    logos: { label: 'Companies in our Network' },
     form: {
       eyebrow: 'Free to join',
       title: 'Join the Network as a company',
@@ -251,7 +250,7 @@ export const networkPages: NetworkPage[] = [
     whoIsIn: [
       { label: 'Institutions and market infrastructure from our summits', names: 'LSEG · eToro · Alpaca · Liquid · Kalshi · n.exchange · Fireblocks · Sumsub · Parfin · Bank Frick' },
     ],
-    logos: { label: 'Institutions and market infrastructure at our events' },
+    logos: { label: 'Institutions in our Network' },
     form: {
       eyebrow: 'Free to join',
       title: 'Join the Network as an institution',
@@ -300,7 +299,7 @@ export const networkPages: NetworkPage[] = [
       { label: 'Media', names: 'CNBC Asia · StrataMedia · Cointelegraph · i24NEWS · Calcalist · Globes · Geektime · Ynet · TheMarker · Blockmedia' },
       { label: 'Event organisers', names: 'Proof of Talk · Abu Dhabi Finance Week · GISEC Global · Blockchain Life' },
     ],
-    logos: { label: 'Public sector and media at our events' },
+    logos: { label: 'Ecosystem members of our Network' },
     form: {
       eyebrow: 'Free to join',
       title: 'Join the Network as an ecosystem organisation',

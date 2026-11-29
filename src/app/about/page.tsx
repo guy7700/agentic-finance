@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AboutIndex, EventSeriesSection, WhoWeAreSection } from '@/components/about/AboutSections';
+import { AboutIndex, WhoWeAreSection } from '@/components/about/AboutSections';
 import { Icon } from '@/components/ui/Icon';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMetadata({
 
 const PAGES = [
   { href: '/about/more-and-more', title: 'About us', text: 'More & More, our track record and the team.' },
-  { href: '/about/program', title: 'Program', text: 'What happens at our events: formats and experiences.' },
-  { href: '/about/themes', title: 'Themes', text: 'The questions and topics shaping finance.' },
+  { href: '/about/concept', title: 'Concept', text: 'Our event series, their topics and questions, and how a room works.' },
   { href: '/about/brand', title: 'Brand', text: 'Videos, photos and the brand kit.' },
   { href: '/about/press', title: 'Press', text: 'Coverage of our events.' },
   { href: '/about/contact', title: 'Contact', text: 'Talk to the team.' },
@@ -38,7 +37,6 @@ export default function AboutPage() {
         footer={<AboutIndex />}
       />
       <WhoWeAreSection />
-      <EventSeriesSection />
       <Section bordered tone="raised">
         <Container>
           <SectionHeader title="More about us" size="md" />

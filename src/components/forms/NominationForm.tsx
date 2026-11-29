@@ -24,11 +24,13 @@ const initial = {
 
 /**
  * Speaker nomination, field-for-field compatible with the earlier Abu Dhabi form so submissions
- * land in the same sheet. The event comes first (Tal's review, 26 Nov 2026).
+ * land in the same sheet. The event comes first (Tal's review, 26 Nov 2026). Telegram and the speaker's
+ * website were dropped (Tal, 29 Nov 2026); their sheet columns stay, sent empty. With one event open,
+ * it comes preselected.
  */
 export function NominationForm({ events, defaultEvent = '' }: { events: string[]; defaultEvent?: string }) {
   const [v, setV] = useState(initial);
-  const [edition, setEdition] = useState(defaultEvent);
+  const [edition, setEdition] = useState(defaultEvent || (events.length === 1 ? events[0] : ''));
   const [self, setSelf] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const { state, errors, submit, reset, touch, honeypot, setHoneypot } = useEnquiry('speaker-nomination');
@@ -63,7 +65,7 @@ export function NominationForm({ events, defaultEvent = '' }: { events: string[]
         onReset={() => {
           setV(initial);
           setSelf(false);
-          setEdition(defaultEvent);
+          setEdition(defaultEvent || (events.length === 1 ? events[0] : ''));
           reset();
         }}
         resetLabel="Nominate someone else"
@@ -109,12 +111,12 @@ export function NominationForm({ events, defaultEvent = '' }: { events: string[]
           label="Your company"
           name="nominatorCompany"
           required
+          className="sm:col-span-2"
           autoComplete="organization"
           value={v.nominatorCompany}
           onChange={set('nominatorCompany')}
           error={errors.nominatorCompany}
         />
-        <TextField label="Telegram" name="nominatorTelegram" placeholder="@handle" value={v.nominatorTelegram} onChange={set('nominatorTelegram')} />
         <CheckboxField
           className="sm:col-span-2"
           label="I’m nominating myself"
@@ -146,16 +148,6 @@ export function NominationForm({ events, defaultEvent = '' }: { events: string[]
           error={errors.speakerLinkedin}
         />
         <TextField label="X (Twitter)" name="speakerX" placeholder="@handle or URL" value={v.speakerX} onChange={set('speakerX')} />
-        <TextField
-          label="Website"
-          name="speakerWebsite"
-          type="url"
-          placeholder="https://"
-          className="sm:col-span-2"
-          value={v.speakerWebsite}
-          onChange={set('speakerWebsite')}
-          error={errors.speakerWebsite}
-        />
       </FormSection>
 
       <FormSection title="The session" hint="None of this is required, but it is what makes a nomination land.">

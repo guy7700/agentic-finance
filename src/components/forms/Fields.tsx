@@ -132,12 +132,15 @@ export function SelectField({
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
-          className={cn(control, 'h-12 appearance-none pr-10', error ? 'border-danger/70' : 'border-line-strong')}
+          className={cn(control, 'h-12 appearance-none pr-10 [color-scheme:dark]', error ? 'border-danger/70' : 'border-line-strong')}
           {...rest}
         >
-          <option value="">{placeholder}</option>
+          {/* The open list is drawn by the browser; dark colours keep it from opening white on Windows. */}
+          <option value="" className="bg-ink-card text-muted">
+            {placeholder}
+          </option>
           {options.map((o) => (
-            <option key={o.value} value={o.value}>
+            <option key={o.value} value={o.value} className="bg-ink-card text-paper">
               {o.label}
             </option>
           ))}

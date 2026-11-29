@@ -168,8 +168,8 @@ export function UpcomingEdition({ edition }: { edition: Edition }) {
             lede={`Agenda to be announced. The programme is built around six decisions and ${topics.length} areas, from agentic trading to tokenised capital markets.`}
             action={
               <>
-                <ButtonLink href="/about/themes" variant="outline">All {topics.length} topics</ButtonLink>
-                <ButtonLink href="/about/themes#questions" variant="ghost">The six questions</ButtonLink>
+                <ButtonLink href="/about/concept#topics" variant="outline">All {topics.length} topics</ButtonLink>
+                <ButtonLink href="/about/concept#questions" variant="ghost">The six questions</ButtonLink>
               </>
             }
           />
@@ -241,7 +241,7 @@ export function UpcomingEdition({ edition }: { edition: Edition }) {
             action={
               <>
                 <ButtonLink href="/partners/book-a-call">{booking.partnership.label}</ButtonLink>
-                <ButtonLink href="/about/themes" variant="outline">Partnership categories</ButtonLink>
+                <ButtonLink href="/about/concept#areas" variant="outline">Partnership categories</ButtonLink>
               </>
             }
           />

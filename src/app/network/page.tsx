@@ -2,14 +2,11 @@ import type { Metadata } from 'next';
 import { CommunityLogoWall } from '@/components/network/CommunityLogoWall';
 import { NetworkGraphic } from '@/components/network/NetworkGraphic';
 import { NetworkGroups } from '@/components/network/NetworkGroups';
-import { LogoMarqueeRows } from '@/components/partners/LogoWall';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { networkOverview as o, networkPages } from '@/data/network';
-import { organizations } from '@/data/partners';
-import { companyHref } from '@/lib/companies';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -22,7 +19,6 @@ const benefitIcon: IconName[] = ['handshake', 'chart', 'mail', 'card', 'target',
 
 /** /network/: what the Network is, what members get, and "Who are you?" to the five free forms. */
 export default function NetworkPage() {
-  const logos = organizations.filter((o) => o.logo).map((x) => ({ ...x, href: companyHref(x.id) }));
   return (
     <>
       <header className="relative isolate overflow-hidden border-b border-line">
@@ -85,15 +81,6 @@ export default function NetworkPage() {
               </li>
             ))}
           </ul>
-        </Container>
-      </Section>
-
-      <Section bordered className="!py-16">
-        <Container>
-          <SectionHeader title="At our events" lede="Organisations that took part in our events. Each logo opens its company page." size="md" />
-        </Container>
-        <Container wide className="mt-10">
-          <LogoMarqueeRows items={logos} />
         </Container>
       </Section>
 

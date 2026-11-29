@@ -35,7 +35,7 @@ export const redirects = [
   { from: '/partners/past-partners', to: '/partners' },
   // The partnership categories are industry themes, not partnership types (Tal, 26 Nov 2026).
   // /partners/book-a-call is a real page again: the partnership booking page sits under Partners.
-  { from: '/partners/categories', to: '/about/themes' },
+  { from: '/partners/categories', to: '/about/concept#areas' },
 
   // Events: /editions/<city>-<year> → /events/<year>/<city>, sub-pages included.
   { from: '/editions', to: '/events' },
@@ -79,12 +79,12 @@ export const redirects = [
   // pages and the About sub-pages land on their section of it.
   // About (Tal's review, 26 Nov 2026): Program, Themes, More & More (with the team), Brand and
   // Press are pages of their own; the event series and track record are a section of /about.
-  { from: '/program', to: '/about/program' },
-  { from: '/program/questions', to: '/about/themes#questions' },
-  { from: '/program/topics', to: '/about/themes' },
-  { from: '/program/formats', to: '/about/program' },
-  { from: '/program/who-gets-in', to: '/about/program#who-its-for' },
-  { from: '/about/event-series', to: '/about#event-series' },
+  { from: '/program', to: '/about/concept' },
+  { from: '/program/questions', to: '/about/concept#questions' },
+  { from: '/program/topics', to: '/about/concept#topics' },
+  { from: '/program/formats', to: '/about/concept#program' },
+  { from: '/program/who-gets-in', to: '/about/concept#program' },
+  { from: '/about/event-series', to: '/about/concept' },
   { from: '/about/faq', to: '/about' },
 
   // Media: photos, video and press live under About (Tal's feedback, 24 Nov 2026); the
@@ -101,6 +101,12 @@ export const redirects = [
 
   // Live: the blog is the news of Live (Tal's site structure). Its posts move with it.
   { from: '/blog', to: '/live/news' },
+  // Event series, Program and Themes are one Concept page (Tal, 29 Nov 2026).
+  { from: '/about/program', to: '/about/concept#program' },
+  { from: '/about/themes', to: '/about/concept' },
+  // X Spaces and webinars are one Virtual Events page (Tal, 29 Nov 2026).
+  { from: '/live/spaces', to: '/live/virtual-events' },
+  { from: '/live/webinars', to: '/live/virtual-events' },
 
   // Apply to attend (Tal's site structure: /apply/).
   { from: '/invitation', to: '/apply' },

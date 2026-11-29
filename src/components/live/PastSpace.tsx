@@ -1,7 +1,7 @@
 import type { LiveItem } from '@/data/live';
 import { Img } from '../ui/Img';
 
-/** A past X Space with its artwork and headline figures, for /live/spaces/. */
+/** A past X Space with its artwork and headline figures, for /live/virtual-events/. */
 export function PastSpace({ item }: { item: LiveItem }) {
   return (
     <article className="grid gap-8 overflow-hidden rounded-2xl border border-line bg-ink-card p-5 sm:p-6 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:p-8">

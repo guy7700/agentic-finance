@@ -4,7 +4,7 @@ import { GoogleTag } from '@/components/analytics/GoogleTag';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { JsonLd } from '@/components/ui/JsonLd';
-import { contacts, site, social } from '@/config/site';
+import { contacts, site, social, moreAndMoreSocial } from '@/config/site';
 import { getOgCard } from '@/lib/og/cards';
 import { absoluteUrl } from '@/lib/paths';
 import { ogImage } from '@/lib/seo';
@@ -83,12 +83,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               { '@type': 'ContactPoint', contactType: 'partnerships', email: contacts.partnerships },
               { '@type': 'ContactPoint', contactType: 'general enquiries', email: contacts.general },
             ],
-            // The social profiles are More & More's (the producer), so they sit on the parent organisation.
+            sameAs: social.filter((x) => x.short === 'LinkedIn' || x.short === 'X').map((x) => x.href),
+            // More & More (the producer) with its own profiles.
             parentOrganization: {
               '@type': 'Organization',
               name: 'More & More',
               url: 'https://mnm.live',
-              sameAs: social.filter((x) => x.short !== 'Telegram' && x.short !== 'Website').map((x) => x.href),
+              sameAs: moreAndMoreSocial,
             },
           }}
         />

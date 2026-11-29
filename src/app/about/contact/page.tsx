@@ -82,7 +82,7 @@ export default function ContactPage() {
                 </ul>
               </div>
               <div className="rounded-2xl border border-line p-6">
-                <p className="mono-label">Follow More &amp; More</p>
+                <p className="mono-label">Follow us</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {social.map((s) => (
                     <li key={s.href}>

@@ -78,5 +78,5 @@ export const liveSchedule: { spaces: LiveItem[]; webinars: LiveItem[] } = {
 
 /** Where to follow the live programme. */
 export const liveChannels = {
-  x: 'https://x.com/moreandmorebd',
+  x: 'https://x.com/afinancesummit',
 };

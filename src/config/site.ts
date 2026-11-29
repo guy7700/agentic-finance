@@ -58,16 +58,20 @@ export const contacts = {
 } as const;
 
 /**
- * Social icons in the footer and on Contact. Destinations as linked from mnm.live. Telegram is
- * The Odds' channel, More & More's prediction-markets community: no More & More channel was found.
+ * Social icons in the footer, on Contact and on book-a-call. LinkedIn and X are Agentic Finance's own
+ * (Tal, 29 Nov 2026; links from Guy). Telegram is The Odds' channel, Instagram and the website are
+ * More & More's.
  */
 export const social = [
-  { label: 'More & More on LinkedIn', short: 'LinkedIn', href: 'https://www.linkedin.com/company/moreandmore-bd/' },
-  { label: 'More & More on X', short: 'X', href: 'https://x.com/moreandmorebd' },
+  { label: 'Agentic Finance on LinkedIn', short: 'LinkedIn', href: 'https://www.linkedin.com/company/the-agentic-finance-summit/' },
+  { label: 'Agentic Finance on X', short: 'X', href: 'https://x.com/afinancesummit' },
   { label: 'The Odds by More & More on Telegram', short: 'Telegram', href: 'https://t.me/theoddspredict' },
   { label: 'More & More on Instagram', short: 'Instagram', href: 'https://www.instagram.com/moreandmorebd' },
   { label: 'More & More website, mnm.live', short: 'Website', href: 'https://mnm.live/' },
 ] as const;
+
+/** More & More's own profiles, for its organisation data. */
+export const moreAndMoreSocial = ['https://www.linkedin.com/company/moreandmore-bd/', 'https://x.com/moreandmorebd', 'https://www.instagram.com/moreandmorebd'];
 
 export type NavItem = {
   label: string;

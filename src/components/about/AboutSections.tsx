@@ -11,6 +11,7 @@ import { Container, Eyebrow, Section, SectionHeader } from '@/components/ui/Layo
 import { SmartLink } from '@/components/ui/SmartLink';
 import { externalLinks } from '@/config/site';
 import { faqGroups, producerMetrics, producerTimeline, seriesBrands, team } from '@/data/about';
+import { TeamReveal } from './TeamReveal';
 import { categories } from '@/data/partners';
 import { audience, formats, strategicQuestions, topics } from '@/data/program';
 import { getSession, getSpeaker } from '@/lib/content';
@@ -506,19 +507,7 @@ export function TeamSection() {
           </div>
         ) : null}
         {team.filter((m) => m.photo && m.role).length ? (
-          <ul className="mx-auto mt-14 flex max-w-[22rem] flex-wrap justify-center gap-4 sm:max-w-2xl sm:gap-6">
-            {team
-              .filter((m) => m.photo && m.role)
-              .map((m) => (
-                <li key={m.name} className="w-[calc(50%-0.5rem)] text-center sm:w-[calc((100%-3rem)/3)]">
-                  <div className="relative aspect-square overflow-hidden rounded-2xl border border-line">
-                    <Img src={m.photo!} alt={`${m.name}, ${m.role} at More & More`} fill sizes="(min-width: 640px) 210px, 170px" className="object-cover" />
-                  </div>
-                  <p className="mt-4 font-semibold">{m.name}</p>
-                  <p className="text-sm text-muted">{m.role}</p>
-                </li>
-              ))}
-          </ul>
+          <TeamReveal members={team.filter((m) => m.photo && m.role).map((m) => ({ name: m.name, role: m.role!, photo: m.photo! }))} />
         ) : null}
       </Container>
     </Section>

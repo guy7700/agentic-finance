@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<'/speakers/[slug]'>
   const where = speakerAppearances(s).map((a) => a.label).join(', ');
   return pageMetadata({
     title: `${s.name}, ${s.organization}`,
-    description: `${s.name}, ${s.title} at ${s.organization}.${s.bio ? ` ${s.bio.split('. ')[0]}.` : where ? ` Speaker at ${where}.` : ''}`,
+    description: `${s.name}, ${s.title} at ${s.organization}.${s.bio ? ` ${s.bio.split('. ')[0]}.` : where ? ` Speaker at ${where}.` : ''}${s.bio ? '' : ' Speaker profile on Agentic Finance, the summit series on AI agents in finance.'}`,
     path: `/speakers/${s.slug}`,
     type: 'profile',
   });

@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: PageProps<'/live/news/page/[p
     title: `AI agents in finance: daily news, page ${page}`,
     description: `Page ${page} of our daily posts on AI agents in finance: our summary, why it matters, and a link to the source.`,
     path: blogPageHref(Number(page)),
+    // The placeholder page a static export needs before the blog has a second page stays out of search.
+    noindex: Number(page) > blogPageCount(),
   });
 }
 

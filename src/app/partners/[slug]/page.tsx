@@ -48,7 +48,9 @@ export async function generateMetadata({ params }: PageProps<'/partners/[slug]'>
   const events = [...new Set(editionOrganizations.filter((x) => x.org === org.id && x.relationship !== 'attended').map((x) => eventLabel(x.edition)))];
   return pageMetadata({
     title: u ? `${org.name}: company page and case study` : `${org.name} at Agentic Finance`,
-    description: u ? `${u.positioning}. ${u.summary}` : `${org.about ? `${org.about} ` : ''}${org.name} at our events: ${events.join(', ')}.`,
+    description: u
+      ? `${u.positioning}. ${u.summary}`
+      : `${org.about ? `${org.about} ` : ''}${org.name} at Agentic Finance and More & More events${events.length ? `: ${events.join(', ')}` : ''}. Company page with its editions and links.`,
     path: `/partners/${slug}`,
   });
 }

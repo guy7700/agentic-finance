@@ -4,7 +4,7 @@ import { GoogleTag } from '@/components/analytics/GoogleTag';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { JsonLd } from '@/components/ui/JsonLd';
-import { contacts, site } from '@/config/site';
+import { contacts, site, social } from '@/config/site';
 import { getOgCard } from '@/lib/og/cards';
 import { absoluteUrl } from '@/lib/paths';
 import { ogImage } from '@/lib/seo';
@@ -77,8 +77,19 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             url: absoluteUrl('/'),
             description: site.description,
             email: contacts.general,
-            logo: absoluteUrl('/brand/agentic-finance-logo-blue.svg'),
-            parentOrganization: { '@type': 'Organization', name: 'More & More', url: 'https://mnm.live' },
+            logo: { '@type': 'ImageObject', url: absoluteUrl('/brand/agentic-finance-logo-square.png'), width: 512, height: 512 },
+            image: absoluteUrl('/brand/agentic-finance-logo-square.png'),
+            contactPoint: [
+              { '@type': 'ContactPoint', contactType: 'partnerships', email: contacts.partnerships },
+              { '@type': 'ContactPoint', contactType: 'customer support', email: contacts.general },
+            ],
+            // The social profiles are More & More's (the producer), so they sit on the parent organisation.
+            parentOrganization: {
+              '@type': 'Organization',
+              name: 'More & More',
+              url: 'https://mnm.live',
+              sameAs: social.filter((x) => x.short !== 'Telegram' && x.short !== 'Website').map((x) => x.href),
+            },
           }}
         />
         <GoogleTag />

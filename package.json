@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/write-redirects.mjs",
+    "build": "node scripts/fetch-headlines.mjs && next build && node scripts/write-redirects.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

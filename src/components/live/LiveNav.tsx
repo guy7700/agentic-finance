@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { cn } from '@/lib/cn';
 
-export type LiveSection = 'overview' | 'news' | 'virtual' | 'newsletter';
+export type LiveSection = 'overview' | 'news' | 'headlines' | 'virtual' | 'newsletter';
 
 /** The Live pages (Tal's site structure, 23 Nov 2026; X Spaces and webinars merged 29 Nov): one overview, then one page per type. */
 export const liveSections: { id: LiveSection; label: string; href: string }[] = [
   { id: 'overview', label: 'All', href: '/live' },
   { id: 'news', label: 'News', href: '/live/news' },
+  { id: 'headlines', label: 'Headlines', href: '/live/headlines' },
   { id: 'virtual', label: 'Virtual Events', href: '/live/virtual-events' },
   { id: 'newsletter', label: 'Newsletter', href: '/live/newsletter' },
 ];

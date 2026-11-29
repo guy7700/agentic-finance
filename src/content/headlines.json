@@ -1,0 +1,576 @@
+{
+ "updatedAt": "2026-11-29T14:56:31.988Z",
+ "sources": [
+  {
+   "id": "coindesk",
+   "name": "CoinDesk",
+   "site": "https://www.coindesk.com",
+   "ok": true,
+   "lastOk": "2026-11-29T14:56:31.988Z"
+  },
+  {
+   "id": "cointelegraph",
+   "name": "Cointelegraph",
+   "site": "https://cointelegraph.com",
+   "ok": true,
+   "lastOk": "2026-11-29T14:56:31.988Z"
+  },
+  {
+   "id": "decrypt",
+   "name": "Decrypt",
+   "site": "https://decrypt.co",
+   "ok": true,
+   "lastOk": "2026-11-29T14:56:31.988Z"
+  },
+  {
+   "id": "bitcoin-magazine",
+   "name": "Bitcoin Magazine",
+   "site": "https://bitcoinmagazine.com",
+   "ok": true,
+   "lastOk": "2026-11-29T14:56:31.988Z"
+  },
+  {
+   "id": "the-block",
+   "name": "The Block",
+   "site": "https://www.theblock.co",
+   "ok": true,
+   "lastOk": "2026-11-29T14:56:31.988Z"
+  },
+  {
+   "id": "cryptoslate",
+   "name": "CryptoSlate",
+   "site": "https://cryptoslate.com",
+   "ok": true,
+   "lastOk": "2026-11-29T14:56:31.988Z"
+  },
+  {
+   "id": "techcrunch-ai",
+   "name": "TechCrunch",
+   "site": "https://techcrunch.com",
+   "ok": true,
+   "lastOk": "2026-11-29T14:56:31.988Z"
+  }
+ ],
+ "items": [
+  {
+   "title": "A mirrored tabletop left two AI robot controllers unable to stack blocks",
+   "link": "https://cryptoslate.com/a-mirrored-tabletop-left-two-ai-robot-controllers-unable-to-stack-blocks/",
+   "date": "2026-11-29T14:10:41.000Z",
+   "excerpt": "Two AI controllers each stacked blocks eight times in ten attempts without a mirror. Both went zero for ten on the mirrored surface.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+   "date": "2026-11-29T13:22:00.000Z",
+   "excerpt": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Bitcoin Lightning fix targets funds routing nodes could lose after a crash",
+   "link": "https://cryptoslate.com/bitcoin-lightning-fix-targets-funds-routing-nodes-could-lose-after-a-crash/",
+   "date": "2026-11-29T13:20:06.000Z",
+   "excerpt": "The LDK patch changes how affected routing nodes save recovery data, and operators can check the library in the build they run.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report",
+   "link": "https://cointelegraph.com/news/crypto-atm-kiosks-face-potential-january-deadline-in-massachusetts",
+   "date": "2026-11-29T13:18:00.000Z",
+   "excerpt": "States and municipalities have been cracking down on crypto ATM operators in response to incidents of residents being conned into sending funds to scammers.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’",
+   "link": "https://www.coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
+   "date": "2026-11-29T12:43:57.000Z",
+   "excerpt": "In an interview during Binance Blockchain Week in Bangkok, former Binance CEO Changpeng Zhao said he was shocked by clips of the Netflix show running on X.",
+   "source": "coindesk",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "The SEC’s custody proposal could leave some client crypto unstaked",
+   "link": "https://cryptoslate.com/the-secs-custody-proposal-could-leave-some-client-crypto-unstaked/",
+   "date": "2026-11-29T12:20:52.000Z",
+   "excerpt": "The draft would reserve adviser self-custody for covered assets no qualified custodian will maintain, while the SEC asks how staking and lending affect control.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "AI agents can already move money, who is accountable when they get it wrong?",
+   "link": "https://cointelegraph.com/opinion/ai-agents-can-already-move-money-who-is-accountable-when-they-get-it-wrong",
+   "date": "2026-11-29T11:30:00.000Z",
+   "excerpt": "As AI agents take on more financial decisions, firms need safeguards to ensure humans remain accountable for their actions and the risks they create.",
+   "source": "cointelegraph",
+   "topics": [
+    "agentic",
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "Why Bitcoin Core users need a fresh backup after first-time wallet encryption",
+   "link": "https://cryptoslate.com/why-bitcoin-core-users-need-a-fresh-backup-after-first-time-wallet-encryption/",
+   "date": "2026-11-29T11:20:25.000Z",
+   "excerpt": "The development-branch change highlights why wallets encrypted after creation need a fresh backup to recover funds at newly derived addresses.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Pots Money IBS exploit drains $5.71M in USDT on BNB Chain",
+   "link": "https://cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain",
+   "date": "2026-11-29T10:38:00.000Z",
+   "excerpt": "PeckShieldAlert said the stolen funds remained in an identified wallet while IBS had dropped 100%.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Staking Ethereum ETFs can earn investors extra income but getting out could come at a hidden cost",
+   "link": "https://cryptoslate.com/grayscale-ethereum-etf-cash-redemptions-staked-ether/",
+   "date": "2026-11-29T08:30:14.000Z",
+   "excerpt": "When you sell a share in a staking Ethereum ETF, the buyer pays for it even if some of the ETH backing the fund is still committed to validating transactions on the network. You can leave the…",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
+   "link": "https://cointelegraph.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex",
+   "date": "2026-11-29T07:55:00.000Z",
+   "excerpt": "Demand has ​increased with the growth of AI companies, spurring massive investment in data centers.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "Tether burned 4 billion USDT. Global circulation fell by 491 million that day",
+   "link": "https://cryptoslate.com/tether-burned-4-billion-usdt-global-circulation-fell-by-491-million-that-day/",
+   "date": "2026-11-29T00:30:10.000Z",
+   "excerpt": "DefiLlama counted 8.16 billion fewer circulating USDT across all chains in the 30 days through Nov. 26. A separate treasury burn shows how much the two measures can differ.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Ukraine passes crypto tax bill, leaving a question for stablecoin recipients",
+   "link": "https://cryptoslate.com/ukraine-passes-crypto-tax-bill-leaving-a-question-for-stablecoin-recipients/",
+   "date": "2026-11-28T23:30:29.000Z",
+   "excerpt": "The bill would tax annual crypto gains and bring providers under oversight, with the exact rules for stablecoin recipients still unclear.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "New York bans AI toys that form emotional relationships with children",
+   "link": "https://cryptoslate.com/new-york-bans-ai-toys-that-form-emotional-relationships-with-children/",
+   "date": "2026-11-28T22:30:17.000Z",
+   "excerpt": "The moratorium begins Feb. 22, 2027, and covers toys for children age 12 or younger with an embedded or integrated AI companion.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "Russian venture capitalist revealed as multibillion-dollar stakeholder in Tether: FT",
+   "link": "https://www.theblock.co/news/business/2026-11-28-russian-venture-capitalist-revealed-as-multibillion-dollar-stakeholder-in-tether-ft-447607",
+   "date": "2026-11-28T22:09:15.000Z",
+   "excerpt": "Bezrodnykh invested in Tether around 2017 and was previously an executive and minority shareholder at Russian cybersecurity firm Kaspersky Lab.",
+   "source": "the-block",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Teaching an AI to translate into Lao broke its Thai translations",
+   "link": "https://cryptoslate.com/teaching-an-ai-to-translate-into-lao-broke-its-thai-translations/",
+   "date": "2026-11-28T21:30:09.000Z",
+   "excerpt": "Together AI’s mixed training run used mostly Lao script on all 1,012 Lao test sentences and scored slightly above the base model on Thai.",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
+   "link": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+   "date": "2026-11-28T20:45:00.000Z",
+   "excerpt": "Anthropic has been trying to address accusations that the company’s chatbot Claude is sabotaging certain types of work.",
+   "source": "techcrunch-ai",
+   "topics": [
+    "ai"
+   ]
+  },
+  {
+   "title": "WLFI plunges to record low as Trump-backed project props up loan on protocol co-founded by its CTO",
+   "link": "https://www.theblock.co/news/defi/2026-11-28-wlfi-plunges-to-record-low-as-trump-backed-project-props-up-loan-on-protocol-co-founded-by-its-cto-447602",
+   "date": "2026-11-28T20:33:47.000Z",
+   "excerpt": "Hours after World Liberty defended the loan, massive sales on Binance pushed WLFI to record lows, and its USD1 stablecoin briefly depegged.",
+   "source": "the-block",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Trump Media’s Bitcoin counts for just 53 cents on the dollar under its debt agreement",
+   "link": "https://cryptoslate.com/trump-media-bitcoin-collateral-bond-repayment/",
+   "date": "2026-11-28T20:30:43.000Z",
+   "excerpt": "Trump Media & Technology Group reported over $2.3 billion in financial assets at the end of September, well over twice the $883.5 million of bond principal it later said was outstanding. Its…",
+   "source": "cryptoslate",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
+   "link": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
+   "date": "2026-11-28T19:06:11.000Z",
+   "excerpt": "Latvia's FIU backed a 10% crypto tax declaration window even as it raised crypto firms' risk rating to medium-high.",
+   "source": "coindesk",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "AI Usage Is Soaring But Spending Has Stalled. Here's What It Means",
+   "link": "https://decrypt.co/384204/ai-usage-soaring-spending-stalled-openrouter",
+   "date": "2026-11-28T18:01:02.000Z",
+   "excerpt": "Paid AI token usage on OpenRouter has soared this year as prices plunged, but spending has barely grown since October, challenging a key assumption behind the AI infrastructure investment boom.",
+   "source": "decrypt",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+   "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+   "date": "2026-11-28T17:46:47.000Z",
+   "excerpt": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+   "source": "techcrunch-ai",
+   "topics": [
+    "ai"
+   ]
+  },
+  {
+   "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
+   "link": "https://decrypt.co/384221/bank-of-japan-stablecoins-tokenized-finance-banking",
+   "date": "2026-11-28T17:01:02.000Z",
+   "excerpt": "Japan’s central bank is exploring how blockchain-based money could work with conventional payment systems, as officials weigh the risks of stablecoins and the potential benefits of faster settlement…",
+   "source": "decrypt",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Tether adds $10 million in Bitdeer stock after holding through an 87% drop",
+   "link": "https://www.coindesk.com/business/2026/11/28/tether-adds-usd10-million-in-bitdeer-stock-after-holding-through-an-87-drop",
+   "date": "2026-11-28T16:01:54.000Z",
+   "excerpt": "The purchase increased Tether's total holdings by nearly 10% to 41.45 million shares, while its Class A voting stake dropped to 17.9% due to share dilution.",
+   "source": "coindesk",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "CZ says Netflix’s ‘The Altruists’ is ‘basically defamation,’ says he is talking to lawyers",
+   "link": "https://www.theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599",
+   "date": "2026-11-28T15:16:48.000Z",
+   "excerpt": "Zhao said the show may be trying to shift public perception ahead of a possible pardon push for convicted FTX founder Sam Bankman-Fried.",
+   "source": "the-block",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Inside Bhutan’s Bitcoin Strategy w/ 3iQ’s Tommaso Mancuso",
+   "link": "https://bitcoinmagazine.com/videos/inside-bhutans-bitcoin-strategy-w-3iqs-tommaso-mancuso",
+   "date": "2026-11-28T15:00:12.000Z",
+   "excerpt": "▶ Bitcoin Magazine Inside Bhutan’s Bitcoin Strategy w/ 3iQ’s Tommaso Mancuso Tommaso Mancuso, President & CIO of 3iQ, joins Spencer Nichols on the Bitcoin Magazine Podcast to explain how Bhutan…",
+   "source": "bitcoin-magazine",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Russia Is Turning Pigeons Into Cyborg Drones, and You Can Now Hire Them",
+   "link": "https://decrypt.co/384126/russia-pigeons-icyborg-drones-you-can-now-hire-them",
+   "date": "2026-11-28T14:01:02.000Z",
+   "excerpt": "A Russian neurotechnology company is taking commercial orders for brain-implanted pigeons that it says can follow remote commands and fly for more than 10 hours.",
+   "source": "decrypt",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
+   "link": "https://www.coindesk.com/business/2026/11/28/bybit-s-usd1-4-billion-hack-postmortem-is-ready-you-won-t-get-to-see-it",
+   "date": "2026-11-28T14:00:00.000Z",
+   "excerpt": "Bybit’s public account still rests on preliminary 2025 forensic reports. Chief Technology Officer Rockman Zhang said more detail could help attackers like those who hit Binance.",
+   "source": "coindesk",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Sakana AI’s CEO says its homegrown models are about more than Japan’s national security",
+   "link": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
+   "date": "2026-11-28T14:00:00.000Z",
+   "excerpt": "Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.",
+   "source": "techcrunch-ai",
+   "topics": [
+    "ai"
+   ]
+  },
+  {
+   "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
+   "link": "https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted",
+   "date": "2026-11-28T13:28:00.000Z",
+   "excerpt": "Sun also urged exchanges to issue warnings, restrict deposits and require disclosure of where funds had gone.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
+   "link": "https://www.coindesk.com/markets/2026/11/28/bitcoin-not-delivering-the-bear-market-has-digital-asset-veteran-questioning-btc-s-value",
+   "date": "2026-11-28T13:02:18.000Z",
+   "excerpt": "There's rock bottom, and then there's something many layers below that, and that's where bitcoin sentiment is right now.",
+   "source": "coindesk",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
+   "link": "https://cointelegraph.com/news/asean3-agrees-on-initiative-to-explore-crypto-payments-cooperation",
+   "date": "2026-11-28T10:31:00.000Z",
+   "excerpt": "A working group will examine enhancing connectivity between domestic digital payment networks and bringing their regulations into more alignment.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
+   "link": "https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50",
+   "date": "2026-11-28T09:32:51.000Z",
+   "excerpt": "As prices tanked, blockchain trackers flagged a large outflow of ether from a wallet linked to World Liberty Financial.",
+   "source": "coindesk",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Binance plans Asia hub in Bhutan, receives preliminary approval",
+   "link": "https://cointelegraph.com/news/binance-receives-in-principle-approval-plans-asia-hub-in-bhutan",
+   "date": "2026-11-28T07:43:00.000Z",
+   "excerpt": "The agreement is a milestone in Binance’s effort to expand its presence in Bhutan since launching a national crypto-powered tourism payment system in 2025.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Bitcoin recovery needs USDT supply growth: CryptoQuant, K33 weighs AI threat to Bitcoin, and more",
+   "link": "https://www.theblock.co/newsletters/the-daily/2026-11-27-bitcoin-recovery-usdt-supply-ai-threat-bitcoin-more-crypto-news-447571",
+   "date": "2026-11-28T04:11:00.000Z",
+   "excerpt": "In today's newsletter, CryptoQuant says bitcoin price recovery needs USDT supply growth; K33 assesses AI's growing threat to Bitcoin security; and more.",
+   "source": "the-block",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "OpenAI Turns the Tables on Apple With Its Own Trade-Secret Theft Claims",
+   "link": "https://decrypt.co/384222/openai-countersuit-apple-trade-secret-theft-claims",
+   "date": "2026-11-27T21:46:03.000Z",
+   "excerpt": "The ChatGPT maker’s counterclaims flip the script on a dispute Apple started in July, alleging the iPhone maker took its trade secrets and pressured shared hardware suppliers to freeze it out of the…",
+   "source": "decrypt",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "Franklin Templeton makes room for HYPE in crypto index ETF",
+   "link": "https://cointelegraph.com/news/franklin-templeton-hype-crypto-index-etf",
+   "date": "2026-11-27T21:15:29.000Z",
+   "excerpt": "The addition comes as US spot investment products tracking Hyperliquid’s native token reach $266.5 million in assets under management.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
+   "link": "https://decrypt.co/384218/could-ai-break-bitcoin-not-yet-research-firm-k33-says",
+   "date": "2026-11-27T20:46:02.000Z",
+   "excerpt": "A draft AI-assisted proof of the Riemann Hypothesis renewed worries about the math securing Bitcoin, but K33 says no cryptographic compromise has been demonstrated.",
+   "source": "decrypt",
+   "topics": [
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different",
+   "link": "https://decrypt.co/384177/bitcoin-4-scary-charts-crypto-winter-bear-market",
+   "date": "2026-11-27T19:46:02.000Z",
+   "excerpt": "Bitcoin is trading below several of its most popular long-term price models, breaking historical support levels that previously helped investors anticipate the cryptocurrency's eventual recovery…",
+   "source": "decrypt",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Bitcoin whales pile into BTC despite shrinking profit cushion",
+   "link": "https://cointelegraph.com/markets/bitcoin-whales-pile-btc-despite-shrinking-profit-cushion",
+   "date": "2026-11-27T19:23:00.000Z",
+   "excerpt": "CryptoQuant data shows Bitcoin whales are breaking with historical fourth-quarter selling patterns despite a market downturn.",
+   "source": "cointelegraph",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "$7 Billion in Bitcoin Options Just Expired: Here’s What It Means",
+   "link": "https://decrypt.co/384154/7-billion-bitcoin-options-just-expired-what-it-means",
+   "date": "2026-11-27T18:16:03.000Z",
+   "excerpt": "Bitcoin’s largest options expiry this month comes as traders increasingly seek protection against further losses, with some hedging against a potential drop to $40,000 before the end of the year.",
+   "source": "decrypt",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "CryptoQuant says bitcoin price recovery needs USDT supply growth",
+   "link": "https://www.theblock.co/news/markets/2026-11-27-cryptoquant-bitcoin-price-recovery-usdt-supply-growth-447560",
+   "date": "2026-11-27T18:13:45.000Z",
+   "excerpt": "Bitcoin needs USDT supply to start growing again for a sustained price recovery, according to CryptoQuant.",
+   "source": "the-block",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "Binance Fully Lifts Withdrawal Suspension a Month After $6.3 Billion Hack",
+   "link": "https://bitcoinmagazine.com/news/binance-lifts-withdrawal-suspension-hack",
+   "date": "2026-11-27T18:00:00.000Z",
+   "excerpt": "Bitcoin Magazine Binance Fully Lifts Withdrawal Suspension a Month After $6.3 Billion Hack Binance said its withdrawal recovery work is complete and the suspension tied to the Oct. 29 hack has been…",
+   "source": "bitcoin-magazine",
+   "topics": [
+    "crypto"
+   ]
+  },
+  {
+   "title": "AI is driving a flood of crypto bug reports. Now it’s helping sort them",
+   "link": "https://cointelegraph.com/news/ai-driving-flood-of-crypto-bug-reports-now-helping-sort-them",
+   "date": "2026-11-27T01:47:38.000Z",
+   "excerpt": "Bug bounty platform HackerOne said it’s increasing its triage throughput with AI agents after a record quarter of reports in the third quarter.",
+   "source": "cointelegraph",
+   "topics": [
+    "agentic",
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "The Agentic Economy Is WAY Bigger Than You Think | Xen Baynham-Herd",
+   "link": "https://bitcoinmagazine.com/videos/the-agentic-economy-is-way-bigger-than-you-think-xen-baynham-herd",
+   "date": "2026-11-26T16:30:12.000Z",
+   "excerpt": "▶ Bitcoin Magazine The Agentic Economy Is WAY Bigger Than You Think | Xen Baynham-Herd Tokenized stocks on Base grabbed about a third of weekly spot trading in their market just months after launch…",
+   "source": "bitcoin-magazine",
+   "topics": [
+    "agentic",
+    "crypto"
+   ]
+  },
+  {
+   "title": "Cournot Raises $5M to Build AI-Native Oracle for Verifiable Intelligence",
+   "link": "https://decrypt.co/384036/cournot-raises-5m-to-build-ai-native-oracle-for-verifiable-intelligence",
+   "date": "2026-11-26T14:26:22.000Z",
+   "excerpt": "The startup uses AI to interpret real-world events for onchain apps and agents, recording evidence and reasoning so outcomes can be audited.",
+   "source": "decrypt",
+   "topics": [
+    "agentic",
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "What Is Artex? The AI Hacking Tool Linked to the US Spy Agency Breach",
+   "link": "https://decrypt.co/383997/what-is-artex-ai-hacking-tool-us-spy-agency-breach",
+   "date": "2026-11-25T20:06:03.000Z",
+   "excerpt": "Microsoft says state-backed hackers and cybercriminals are using Artex to automate attacks with AI agents, exploiting familiar security flaws at speeds that leave defenders little time to respond or…",
+   "source": "decrypt",
+   "topics": [
+    "agentic",
+    "crypto",
+    "ai"
+   ]
+  },
+  {
+   "title": "Amazon and Meta reportedly in talks to lift blockade on AI agent Muse",
+   "link": "https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/",
+   "date": "2026-11-25T14:10:18.000Z",
+   "excerpt": "Amazon and Meta are discussing a potential deal that would end a two-month-long blockade of Muse.",
+   "source": "techcrunch-ai",
+   "topics": [
+    "agentic",
+    "ai"
+   ]
+  },
+  {
+   "title": "Even the best AI agents struggle with everyday life",
+   "link": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/",
+   "date": "2026-11-24T21:33:29.000Z",
+   "excerpt": "As millions embrace personal AI assistants, a new benchmark reveals that even the most advanced AI models struggle to complete everyday tasks reliably and safely without introducing potential new…",
+   "source": "techcrunch-ai",
+   "topics": [
+    "agentic",
+    "ai"
+   ]
+  },
+  {
+   "title": "Walmart teams up with Meta to bring Black Friday deals to AI agent Muse",
+   "link": "https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/",
+   "date": "2026-11-24T21:32:38.000Z",
+   "excerpt": "Walmart now lets customers shop Black Friday deals through Muse, Meta’s AI agent.",
+   "source": "techcrunch-ai",
+   "topics": [
+    "agentic",
+    "ai"
+   ]
+  }
+ ]
+}

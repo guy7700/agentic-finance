@@ -144,10 +144,11 @@ export const navigation: NavGroup[] = [
   {
     id: 'live',
     label: 'Live',
-    job: 'News, Virtual Events and the monthly newsletter.',
+    job: 'News, headlines, Virtual Events and the monthly newsletter.',
     href: '/live',
     items: [
       { label: 'News', description: 'Agentic finance, every day', href: '/live/news' },
+      { label: 'Headlines', description: 'Crypto, AI and agentic finance, from the publishers', href: '/live/headlines' },
       { label: 'Virtual Events', description: 'X Spaces and webinars', href: '/live/virtual-events' },
       { label: 'Newsletter', description: 'The month in agentic finance', href: '/live/newsletter' },
     ],

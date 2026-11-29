@@ -34,6 +34,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Headlines (/live/headlines): each feed's last good items survive a feed being down.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/headlines.json
+          key: headlines-${{ github.run_id }}
+          restore-keys: headlines-
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

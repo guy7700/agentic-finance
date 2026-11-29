@@ -44,3 +44,6 @@ qa/output/
 # local tooling
 /.claude/
 
+
+# Headlines feed cache (scripts/fetch-headlines.mjs)
+/.cache/

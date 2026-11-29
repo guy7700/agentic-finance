@@ -52,7 +52,7 @@ export const booking = {
 
 /** Partnership enquiries go to Guy (Tal's review, 26 Nov 2026). */
 export const contacts = {
-  general: 'tal@mnm.live',
+  general: 'social@mnm.live',
   partnerships: 'guy@mnm.live',
   press: 'tal@mnm.live',
 } as const;

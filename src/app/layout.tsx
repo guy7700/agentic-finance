@@ -81,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             image: absoluteUrl('/brand/agentic-finance-logo-square.png'),
             contactPoint: [
               { '@type': 'ContactPoint', contactType: 'partnerships', email: contacts.partnerships },
-              { '@type': 'ContactPoint', contactType: 'customer support', email: contacts.general },
+              { '@type': 'ContactPoint', contactType: 'general enquiries', email: contacts.general },
             ],
             // The social profiles are More & More's (the producer), so they sit on the parent organisation.
             parentOrganization: {

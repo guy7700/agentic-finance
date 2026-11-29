@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { CommunityLogoWall } from '@/components/network/CommunityLogoWall';
 import { NetworkGraphic } from '@/components/network/NetworkGraphic';
 import { NetworkGroups } from '@/components/network/NetworkGroups';
 import { LogoMarqueeRows } from '@/components/partners/LogoWall';
@@ -93,6 +94,15 @@ export default function NetworkPage() {
         </Container>
         <Container wide className="mt-10">
           <LogoMarqueeRows items={logos} />
+        </Container>
+      </Section>
+
+      <Section bordered className="!py-16">
+        <Container>
+          <SectionHeader title="Companies in our community" lede="Companies from across the Agentic Finance and More & More community." size="md" />
+          <div className="mt-10">
+            <CommunityLogoWall />
+          </div>
         </Container>
       </Section>
 

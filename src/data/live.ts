@@ -1,7 +1,8 @@
 /**
  * Live programming (Tal's review, 26 Nov 2026). The two January 2027 X Spaces are provisional
  * dates picked for the site only: they are not scheduled or published on X. Past episodes and
- * webinars are listed only once they have happened; none are invented.
+ * webinars are listed only once they have happened; none are invented. The Block Space of 13 April
+ * 2026 is More & More's own case study (mnm.live), with its figures as published there.
  */
 export type LiveItem = {
   id: string;
@@ -16,6 +17,12 @@ export type LiveItem = {
   provisional?: boolean;
   /** Recording or listing, once it exists. */
   href?: string;
+  /** Artwork for a past episode (4:5). */
+  image?: { src: string; alt: string; width: number; height: number };
+  /** Headline figures for a past episode. */
+  stats?: { value: string; label: string }[];
+  /** Co-host, with a link to its X profile. */
+  cohost?: { name: string; handle: string; href: string };
 };
 
 export const liveSchedule: { spaces: LiveItem[]; webinars: LiveItem[] } = {
@@ -41,6 +48,29 @@ export const liveSchedule: { spaces: LiveItem[]; webinars: LiveItem[] } = {
       summary: 'Who is accountable when an agent moves money? A conversation ahead of Agentic Finance Hong Kong and Consensus Hong Kong.',
       status: 'upcoming',
       provisional: true,
+    },
+    {
+      id: 'spaces-2026-04-13-the-block',
+      title: 'Prediction Markets Live, with The Block',
+      date: 'Monday 13 April 2026',
+      day: '13',
+      month: 'Apr',
+      time: '1h 8m · on X',
+      summary:
+        "More & More's first X Space, hosted with The Block: a live conversation on prediction markets for a global crypto audience, two days before The Odds at Paris Blockchain Week.",
+      status: 'past',
+      image: {
+        src: '/images/live/x-space-the-block.webp',
+        alt: 'Prediction Markets Live, an X Space hosted by The Block on 13 April 2026: 1h 8m, 42K tuned in',
+        width: 1122,
+        height: 1402,
+      },
+      stats: [
+        { value: '42K', label: 'Tuned in' },
+        { value: '1h 8m', label: 'Live on X' },
+        { value: 'The Block', label: 'Co-host' },
+      ],
+      cohost: { name: 'The Block', handle: '@theblockglobal', href: 'https://x.com/theblockglobal' },
     },
   ],
   webinars: [],

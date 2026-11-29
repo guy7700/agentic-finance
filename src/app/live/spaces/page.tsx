@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { LiveEntry, LiveNav } from '@/components/live/LiveNav';
 import { NewsletterForm } from '@/components/live/NewsletterForm';
+import { PastSpace } from '@/components/live/PastSpace';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
@@ -9,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'X Spaces: live conversations on agentic finance',
-  description: 'Agentic Finance X Spaces: live conversations with the people putting AI agents to work in finance. Upcoming dates for January 2027.',
+  description: 'Agentic Finance X Spaces: live conversations with the people putting AI agents to work in finance. Upcoming dates for January 2027, and past episodes.',
   path: '/live/spaces',
 });
 
@@ -46,11 +47,9 @@ export default function LiveXSpacesPage() {
           {past.length ? (
             <>
               <SectionHeader eyebrow="Archive" title="Past episodes." size="md" className="mt-16" />
-              <ul className="mt-8 grid gap-4 md:grid-cols-2">
+              <ul className="mt-8 grid gap-6">
                 {past.map((s) => (
-                  <li key={s.id}>
-                    <LiveEntry item={s} />
-                  </li>
+                  <li key={s.id}>{s.image ? <PastSpace item={s} /> : <LiveEntry item={s} />}</li>
                 ))}
               </ul>
             </>

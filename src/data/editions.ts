@@ -14,7 +14,7 @@ function editionFrom2027(p: Upcoming2027): Edition {
     country: p.country,
     year: 2027,
     status: p === nextEdition2027() ? 'upcoming' : 'planned',
-    dateLabel: d.provisional ? `${d.medium} (provisional)` : d.medium,
+    dateLabel: d.medium,
     startDate: p.startsAt,
     endDate: p.endsAt,
     context: p.context,

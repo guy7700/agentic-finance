@@ -91,7 +91,7 @@ const next = nextEdition2027();
 const nextTwo = upcoming2027.slice(upcoming2027.indexOf(next), upcoming2027.indexOf(next) + 2);
 const menuDate = (p: (typeof upcoming2027)[number]) => {
   const d = eventDate(p);
-  return `${d.medium}${d.provisional ? ', provisional' : ''} · During ${p.context}`;
+  return `${d.medium} · During ${p.context}`;
 };
 
 /** The top-level groups, in the order of Tal's site structure: Events, Network, Partners, Speakers, Live, Index, About. */

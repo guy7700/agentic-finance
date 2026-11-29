@@ -93,7 +93,7 @@ export function NextEditions() {
                     <span className="absolute left-3 top-3 rounded-full bg-gold px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">Next event</span>
                   ) : null}
                   <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-gold-bright">
-                    {d.short} 2027{d.provisional ? ' · Provisional' : ''}
+                    {d.short} 2027
                   </span>
                   <span className="mt-1 text-xl font-semibold leading-tight">{e.city}</span>
                   <span className="mt-1 text-[12.5px] leading-snug text-paper/75">During {e.context}</span>

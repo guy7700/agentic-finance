@@ -67,7 +67,7 @@ export default function EventsPage() {
         <SectionHeader
           eyebrow="2027 Global Exposure"
           title="Our next editions."
-          lede="Each edition runs alongside a major industry week. A date marked provisional is confirmed here first."
+          lede="Each edition runs alongside a major industry week."
           action={
             <ButtonLink href="/events/2027" variant="outline">
               Where are we heading in 2027?
@@ -85,7 +85,7 @@ export default function EventsPage() {
                   <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-gold-bright">
                     {ed.medium}
-                    {ed.provisional ? ' · Provisional' : ''}
+                    
                   </span>
                   <span className="mt-1 text-2xl font-semibold">{e.city}</span>
                   <span className="mt-1 text-sm text-paper/80">During {e.context}</span>

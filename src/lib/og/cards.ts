@@ -320,7 +320,7 @@ function upcoming2027Cards(): OgCard[] {
     const d = eventDate(p);
     return {
       path: p.path,
-      eyebrow: `${d.medium}${d.provisional ? ' · Provisional' : ''} · During ${p.context}`,
+      eyebrow: `${d.medium} · During ${p.context}`,
       title: 'Agentic Finance',
       accent: p.city,
       subtitle: p.subtitle,

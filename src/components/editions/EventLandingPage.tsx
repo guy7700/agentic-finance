@@ -60,7 +60,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
   const speakers = landingSpeakerSlugs.map((s) => getSpeaker(s)).filter((s) => s !== undefined);
   const week = isHk ? hkWeekEvents.filter((e) => e.date) : [];
   const keyFacts = [
-    { value: d.short, label: `${d.weekday}${d.provisional ? ' · Provisional' : ''}` },
+    { value: d.short, label: d.weekday },
     { value: d.start, label: `To ${d.end} ${event.tz}` },
     event.attendees ? { value: String(event.attendees), label: 'Curated attendees, at most' } : { value: 'Invite', label: 'Only. No tickets' },
   ];
@@ -97,7 +97,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                   <dd className="text-lg font-semibold leading-tight">{d.long}</dd>
                   <dd className="text-sm text-paper/75">
                     {d.time}
-                    {d.provisional ? ' · Provisional date' : ''}
+                    
                   </dd>
                 </div>
               </div>
@@ -508,7 +508,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
       {/* 11 Closing */}
       <CtaBand
         centered
-        eyebrow={`${event.name} · ${d.medium}${d.provisional ? ' · Provisional' : ''}`}
+        eyebrow={`${event.name} · ${d.medium}`}
         title="The people in the room are the point."
         body={`Every guest is selected. Every invitation is personal.${event.attendees ? ` Up to ${event.attendees} curated attendees.` : ''}`}
         actions={

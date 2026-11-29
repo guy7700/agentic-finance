@@ -116,7 +116,7 @@ export function landingFaqs(e: Upcoming2027): LandingFaq[] {
     {
       id: 'where',
       q: 'Where and when?',
-      a: `${d.long}, ${d.time}, in ${e.city}, during ${e.context}${anchorDates ? ` (${anchorDates})` : ''}.${d.provisional ? ' The date is provisional and is confirmed here first.' : ''} The venue is shared with registered guests.`,
+      a: `${d.long}, ${d.time}, in ${e.city}, during ${e.context}${anchorDates ? ` (${anchorDates})` : ''}. The venue is shared with registered guests.`,
     },
     {
       id: 'format',

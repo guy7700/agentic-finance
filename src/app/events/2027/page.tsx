@@ -35,7 +35,7 @@ function ourEditions(): CalendarEvent[] {
       start: day,
       end: day,
       month: e.startsAt.slice(0, 7) as CalendarEvent['month'],
-      dateLabel: d.provisional ? `${d.medium} (provisional)` : d.long,
+      dateLabel: d.long,
       year: 2027,
       time: d.time,
       city: e.city,
@@ -46,7 +46,7 @@ function ourEditions(): CalendarEvent[] {
       cta: 'Event page',
       image: e.image,
       status: 'planned',
-      badge: d.provisional ? 'Provisional' : undefined,
+      badge: undefined,
       featured: false,
     };
   });
@@ -81,7 +81,7 @@ export default function Year2027Page() {
 
       <Section className="!pt-14">
         <Container>
-          <SectionHeader eyebrow="Our editions" title="Six rooms, one year." lede="A date marked provisional is confirmed on the event’s page first." size="md" />
+          <SectionHeader eyebrow="Our editions" title="Six rooms, one year." size="md" />
           <ol className="mt-10 flex flex-col border-t border-line">
             {upcoming2027.map((e, i) => {
               const d = eventDate(e);
@@ -103,7 +103,7 @@ export default function Year2027Page() {
                     <span className="flex items-center gap-3 sm:justify-end">
                       <span className="text-right">
                         <span className="block font-mono text-[12px] uppercase tracking-[0.08em] text-paper/90">{d.medium}</span>
-                        {d.provisional ? <span className="block font-mono text-[10.5px] uppercase tracking-[0.1em] text-gold">Provisional</span> : null}
+                        
                       </span>
                       <Icon name="arrow-right" size={18} className="text-gold transition-transform group-hover:translate-x-1" />
                     </span>

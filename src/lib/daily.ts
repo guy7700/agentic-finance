@@ -144,28 +144,62 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'lo
 export const formatPostDate = (p: DailyPost) => dateFormat.format(new Date(postTime(p)));
 
 /**
- * A photo for a post with no image of its own (Tal, 29 Nov 2026: news needs pictures). Always one of
- * our own Singapore 2026 stage photos, chosen by the post's tags, and captioned as ours so it never
- * reads as a picture from the story.
+ * A photo for a post with no image of its own (Tal, 29 Nov 2026: news needs pictures; Guy: more
+ * variety). Always one of our own event photos, captioned with its event so it never reads as a
+ * picture from the story. Each topic has a pool; posts are assigned newest first, taking the least
+ * used photo of their pool, and no photo repeats within four posts in a row.
  */
-const TOPIC_PHOTOS: { tags: string[]; id: string; alt: string; position?: string }[] = [
-  { tags: ['payments', 'agentic-payments', 'agentic-commerce', 'stablecoins', 'wallets'], id: 'agentic-payments-panel', alt: 'The Agentic Payments panel on stage in Singapore' },
-  { tags: ['banking', 'identity', 'regulation', 'compliance'], id: 'agentic-banking-panel', alt: 'The Agentic Banking panel on stage in Singapore', position: '30% 50%' },
-  { tags: ['trading', 'markets', 'tokenisation', 'prediction-markets'], id: 'agentic-trading-panel', alt: 'The Agentic Trading panel on stage in Singapore' },
-  { tags: ['capital', 'investment', 'venture'], id: 'agentic-capital-panel', alt: 'The Agentic Capital panel on the Singapore stage', position: '50% 46%' },
+type Photo = { src: string; alt: string; credit: string; position?: string };
+const SG = 'Photo: Agentic Finance Singapore 2026';
+const PHOTOS: Record<string, Photo> = {
+  payments: { src: '/images/singapore-2026/agentic-payments-panel.webp', alt: 'The Agentic Payments panel on stage in Singapore', credit: SG },
+  banking: { src: '/images/singapore-2026/agentic-banking-panel.webp', alt: 'The Agentic Banking panel on stage in Singapore', credit: SG, position: '30% 50%' },
+  capital: { src: '/images/singapore-2026/agentic-capital-panel.webp', alt: 'The Agentic Capital panel on the Singapore stage', credit: SG, position: '50% 46%' },
+  trading: { src: '/images/singapore-2026/agentic-trading-panel.webp', alt: 'The Agentic Trading panel on stage in Singapore', credit: SG },
+  tradingSpeaker: { src: '/images/singapore-2026/cj-hetherington-stage.webp', alt: 'A speaker on the Agentic Trading panel in Singapore', credit: SG, position: '55% 35%' },
+  keynote: { src: '/images/singapore-2026/opening-keynote.webp', alt: 'The opening of the day on the Agentic Finance stage in Singapore', credit: SG, position: '62% 35%' },
+  networking: { src: '/images/singapore-2026/networking-floor.webp', alt: 'Delegates in conversation on the networking floor in Singapore', credit: SG, position: '45% 40%' },
+  introductions: { src: '/images/singapore-2026/curated-introductions.webp', alt: 'Delegates being introduced on the floor in Singapore', credit: SG, position: '50% 40%' },
+  media: { src: '/images/singapore-2026/media-on-site.webp', alt: 'A camera on the speakers on the Singapore stage', credit: SG, position: '45% 50%' },
+  interview: { src: '/images/singapore-2026/interview-capture.webp', alt: 'A speaker filmed at the Agentic Finance backdrop in Singapore', credit: SG, position: '40% 40%' },
+  oddsSingapore: { src: '/images/singapore-2026/the-odds-welcome.webp', alt: 'The host opening The Odds stage in Singapore', credit: 'Photo: The Odds, Singapore 2026', position: '50% 30%' },
+  oddsStage: { src: '/images/more-and-more/the-odds-stage.webp', alt: 'A speaker addressing a standing-room crowd at The Odds in Paris', credit: 'Photo: The Odds, Paris 2026' },
+  oddsPanel: { src: '/images/more-and-more/the-odds-panel.webp', alt: 'A six-person panel at The Odds in Paris', credit: 'Photo: The Odds, Paris 2026' },
+  oddsRoom: { src: '/images/more-and-more/the-odds-room.webp', alt: 'A packed room facing a panel at The Odds in Paris', credit: 'Photo: The Odds, Paris 2026' },
+  abuDhabi: { src: '/images/more-and-more/web2toweb3-session.webp', alt: 'A seated session at the Web2 to Web3 Summit in Abu Dhabi', credit: 'Photo: Web2 to Web3, Abu Dhabi 2025' },
+  hub71: { src: '/images/more-and-more/hub71-networking.jpg', alt: 'Delegates networking at Hub71 in Abu Dhabi', credit: 'Photo: Web2 to Web3, Abu Dhabi 2025' },
+};
+const POOLS: { tags: string[]; photos: string[] }[] = [
+  { tags: ['payments', 'agentic-payments', 'agentic-commerce', 'stablecoins', 'wallets'], photos: ['payments', 'capital', 'networking', 'oddsPanel', 'interview', 'keynote', 'hub71'] },
+  { tags: ['banking', 'identity', 'regulation', 'compliance'], photos: ['banking', 'abuDhabi', 'introductions', 'oddsStage', 'media', 'keynote'] },
+  { tags: ['trading', 'markets', 'tokenisation', 'prediction-markets'], photos: ['trading', 'tradingSpeaker', 'oddsSingapore', 'oddsRoom', 'capital'] },
 ];
-const DEFAULT_PHOTO = { id: 'opening-keynote', alt: 'The Agentic Finance stage in Singapore', position: '62% 35%' };
+const DEFAULT_POOL = ['keynote', 'networking', 'oddsRoom', 'hub71', 'introductions', 'media', 'interview'];
 
 export type PostImage = { src: string; alt: string; credit?: string; position?: string; ours?: boolean };
 
+let assigned: Map<string, string> | null = null;
+function assignPhotos() {
+  const map = new Map<string, string>();
+  const used: Record<string, number> = {};
+  const recent: string[] = [];
+  for (const post of getPosts().filter((p) => !p.image)) {
+    const pool = POOLS.find((x) => post.tags.some((t) => x.tags.includes(t)))?.photos ?? DEFAULT_POOL;
+    const candidates = [...pool, ...Object.keys(PHOTOS).filter((k) => !pool.includes(k))];
+    const pick = candidates
+      .map((k, i) => ({ k, score: (recent.includes(k) ? 1000 : 0) + (used[k] ?? 0) * 10 + (pool.includes(k) ? i : 100 + i) }))
+      .sort((a, b) => a.score - b.score)[0].k;
+    map.set(post.slug, pick);
+    used[pick] = (used[pick] ?? 0) + 1;
+    recent.push(pick);
+    if (recent.length > 4) recent.shift();
+  }
+  return map;
+}
+
 export function postImage(post: DailyPost): PostImage {
   if (post.image) return post.image;
-  const match = TOPIC_PHOTOS.find((t) => post.tags.some((tag) => t.tags.includes(tag))) ?? DEFAULT_PHOTO;
-  return {
-    src: `/images/singapore-2026/${match.id}.webp`,
-    alt: match.alt,
-    credit: 'Photo: Agentic Finance Singapore 2026',
-    position: match.position,
-    ours: true,
-  };
+  assigned ??= assignPhotos();
+  const key = assigned.get(post.slug) ?? DEFAULT_POOL[post.slug.length % DEFAULT_POOL.length];
+  return { ...PHOTOS[key], ours: true };
 }

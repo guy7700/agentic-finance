@@ -114,7 +114,9 @@ export default async function SpeakerPage({ params }: PageProps<'/speakers/[slug
                 <div className="mt-10 max-w-2xl border-t border-line pt-8">
                   <h2 className="mono-label">About {firstName}</h2>
                   <div className="prose-af mt-4 text-[17px]">
-                    <p>{s.bio}</p>
+                    {s.bio.split('\n\n').map((p) => (
+                      <p key={p.slice(0, 40)}>{p}</p>
+                    ))}
                   </div>
                 </div>
               ) : null}

@@ -27,7 +27,8 @@ export default function SpeakersPage() {
 
   const eventCounts = count(entries, (e) => e.events);
   const editionEvents = editions
-    .filter((e) => e.status === 'completed')
+    // Past editions always; an upcoming edition once it has announced speakers.
+    .filter((e) => e.status === 'completed' || (eventCounts.get(e.shortName) ?? 0) > 0)
     .map((e) => ({ value: e.shortName, label: e.shortName, count: eventCounts.get(e.shortName) ?? 0 }));
   const otherEvents = Object.values(conferenceLabels).map((c) => ({ value: c.label, label: c.label, count: eventCounts.get(c.label) ?? 0 }));
   const events = [...editionEvents, ...otherEvents].filter((o) => o.count > 0 || editionEvents.includes(o));

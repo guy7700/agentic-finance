@@ -15,7 +15,7 @@ import { getOrganization, useCases } from '@/data/partners';
 import { contextDates, eventDate, eventPlan, upcoming2027, type Upcoming2027 } from '@/data/upcoming-2027';
 import { categoryViews } from '@/lib/category-views';
 import { companyHref } from '@/lib/companies';
-import { getSpeaker } from '@/lib/content';
+import { getSpeaker, speakersForEdition } from '@/lib/content';
 import { absoluteUrl } from '@/lib/paths';
 import { toSpeakerCard } from '@/lib/speaker-cards';
 import { ApplyButton } from '../events/ApplyButton';
@@ -33,6 +33,7 @@ import { Img } from '../ui/Img';
 import { JsonLd } from '../ui/JsonLd';
 import { Container, Eyebrow, Section, SectionHeader } from '../ui/Layout';
 import { Countdown } from './af-hk/Countdown';
+import { EventSpeakerCard } from './EventSpeakerCard';
 
 const partnerHref = primaryActions.partner.href;
 
@@ -58,6 +59,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
   const faqs = landingFaqs(event);
   const etoro = useCases.find((u) => u.slug === 'etoro');
   const speakers = landingSpeakerSlugs.map((s) => getSpeaker(s)).filter((s) => s !== undefined);
+  const eventSpeakers = speakersForEdition(event.editionSlug);
   const week = isHk ? hkWeekEvents.filter((e) => e.date) : [];
   const keyFacts = [
     { value: d.short, label: d.weekday },
@@ -265,31 +267,66 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
         </Container>
       </Section>
 
-      {/* 06 Speakers at our conferences */}
+      {/* 06 Speakers: this event's own speakers first, in colour and gold; past speakers below, smaller and labelled */}
       <Section id="speakers" bordered tone="raised">
         <Container>
-          <SectionHeader
-            title={
-              <>
-                Speakers <span className="serif-accent">at our conferences</span>
-              </>
-            }
-            action={
-              <>
-                <ButtonLink href="/speakers" variant="outline">
-                  All speakers
-                </ButtonLink>
-                <ButtonLink href="/speakers/nominate">Nominate a speaker</ButtonLink>
-              </>
-            }
-          />
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
-            {speakers.map((s) => (
-              <li key={s.slug} className="reveal">
-                <SpeakerCard speaker={toSpeakerCard(s)} />
-              </li>
-            ))}
-          </ul>
+          {eventSpeakers.length ? (
+            <>
+              <SectionHeader
+                eyebrow={`Speaking at ${event.name} · ${d.medium}`}
+                title={
+                  <>
+                    Speakers <span className="serif-accent">in {event.city}</span>
+                  </>
+                }
+                action={<ButtonLink href="/speakers/nominate">Nominate a speaker</ButtonLink>}
+              />
+              <ul className={eventSpeakers.length > 1 ? 'mt-12 grid gap-6 lg:grid-cols-2' : 'mt-12 max-w-5xl'}>
+                {eventSpeakers.map((s) => (
+                  <li key={s.slug} className="reveal">
+                    <EventSpeakerCard speaker={s} label={`Speaker · ${event.city} ${event.startsAt.slice(0, 4)}`} wide={eventSpeakers.length === 1} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+
+          <div className={eventSpeakers.length ? 'mt-20 border-t border-line pt-14' : undefined}>
+            <SectionHeader
+              eyebrow={eventSpeakers.length ? 'From past editions' : undefined}
+              size={eventSpeakers.length ? 'md' : 'lg'}
+              title={
+                <>
+                  {eventSpeakers.length ? 'Past speakers' : 'Speakers'} <span className="serif-accent">at our conferences</span>
+                </>
+              }
+              action={
+                <>
+                  <ButtonLink href="/speakers" variant="outline">
+                    All speakers
+                  </ButtonLink>
+                  {eventSpeakers.length ? null : <ButtonLink href="/speakers/nominate">Nominate a speaker</ButtonLink>}
+                </>
+              }
+            />
+            {eventSpeakers.length ? (
+              <ul className="mt-10 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
+                {speakers.map((s) => (
+                  <li key={s.slug} className="reveal">
+                    <SpeakerCard speaker={toSpeakerCard(s)} compact sizes="(min-width: 1024px) 10vw, (min-width: 640px) 22vw, 30vw" />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
+                {speakers.map((s) => (
+                  <li key={s.slug} className="reveal">
+                    <SpeakerCard speaker={toSpeakerCard(s)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </Container>
       </Section>
 

@@ -52,6 +52,8 @@ export type NetworkPage = {
   eyebrow: string;
   title: string;
   lede: string;
+  /** Search and link-preview description when the lede is too long for it (154 characters). Defaults to the lede. */
+  description?: string;
   primaryCta: string;
   secondaryCta?: { label: string; href?: string; action?: 'venture-partner' };
   stats?: { value: string; label: string }[];
@@ -76,18 +78,19 @@ export const networkPages: NetworkPage[] = [
   {
     audience: 'startup',
     slug: 'startups',
-    card: { title: 'Startups', line: 'Meet the investors and partners who fund and use what you build.', membership: 'Free to join' },
+    card: { title: 'Startups', line: 'Meet the investors and customers who fund and use what you build.', membership: 'Free to join' },
     eyebrow: 'Agentic Finance Network · Startups',
     title: 'Meet the people who fund and buy what you build.',
-    lede: 'For startups building AI agents, payments, trading, compliance, data and infrastructure for finance. Joining is free.',
+    lede: 'For startups building AI agents, payments, trading, compliance, data and infrastructure for finance. We introduce you to investors and to the companies that need your product. Joining is free.',
+    description: 'Meet the investors and the companies that need your product. For startups in AI agents, payments, trading, compliance and data for finance. Free to join.',
     primaryCta: 'Join Our Network for Free',
     benefitsTitle: 'What we bring to startups',
     benefits: [
       { title: 'VC introductions', body: 'Direct access to the VCs in the Network, matched by category and stage.' },
+      { title: 'Customer introductions', body: 'Direct introductions to the companies, banks and exchanges in the Network that need your product, to buy, partner or pilot.' },
       { title: 'Founders and Funders dinners', body: 'Invitations to the private dinners with investors that close each Agentic Finance summit.' },
       { title: 'Free summit passes', body: 'Free passes to Agentic Finance summits for you and your team.' },
       { title: 'Agentic Finance Startup Competition', body: 'Pitch in front of VCs and corporates. The Network vets the startups, and the companies in the Network choose who goes through.' },
-      { title: 'Corporate and bank access', body: 'Introductions to the companies, banks and exchanges that buy, partner and pilot.' },
       { title: 'Stage and visibility', body: 'Speaking slots on X Spaces and webinars, a profile in the Network directory, and a place in our news and newsletter.' },
       { title: 'Daily news and weekly newsletter', body: 'One or two articles a day and a weekly newsletter with the best of the market.' },
       { title: 'Event discounts', body: '20% to 50% off other major AI and finance conferences.' },

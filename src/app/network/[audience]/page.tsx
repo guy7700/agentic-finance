@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<'/network/[audience
   const { audience } = await params;
   const p = getNetworkPage(audience);
   if (!p) return {};
-  return pageMetadata({ title: `${p.card.title}: join the Agentic Finance Network for free`, description: p.lede, path: `/network/${p.slug}` });
+  return pageMetadata({ title: `${p.card.title}: join the Agentic Finance Network for free`, description: p.description ?? p.lede, path: `/network/${p.slug}` });
 }
 
 /**

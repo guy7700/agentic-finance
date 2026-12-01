@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CommunityLogoWall } from '@/components/network/CommunityLogoWall';
-import { NetworkGraphic } from '@/components/network/NetworkGraphic';
+import { NetworkSphere } from '@/components/network/NetworkSphere';
 import { NetworkGroups } from '@/components/network/NetworkGroups';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
@@ -51,7 +51,7 @@ export default function NetworkPage() {
                 ))}
               </ul>
             </div>
-            <NetworkGraphic className="mx-auto w-full max-w-[520px]" labels={networkPages.map((p) => p.card.title)} />
+            <NetworkSphere className="mx-auto w-full max-w-[520px]" labels={networkPages.map((p) => p.card.title)} />
           </div>
         </Container>
       </header>

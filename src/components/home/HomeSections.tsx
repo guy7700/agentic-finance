@@ -12,7 +12,7 @@ import { getSpeaker } from '@/lib/content';
 import { pressForEvent } from '@/lib/press';
 import { toSpeakerCard } from '@/lib/speaker-cards';
 import { liveSchedule } from '@/data/live';
-import { NetworkGraphic } from '../network/NetworkGraphic';
+import { NetworkSphere } from '../network/NetworkSphere';
 import { NetworkGroups } from '../network/NetworkGroups';
 import { LogoMarqueeRows, type LogoItem } from '../partners/LogoWall';
 import { PartnershipShowcase } from '../partners/PartnershipShowcase';
@@ -295,7 +295,7 @@ export function HomeNetwork() {
               </ButtonLink>
             </div>
           </div>
-          <NetworkGraphic className="mx-auto w-full max-w-[520px]" labels={networkPages.map((p) => p.card.title)} />
+          <NetworkSphere className="mx-auto w-full max-w-[520px]" labels={networkPages.map((p) => p.card.title)} />
         </div>
         <div className="mt-12">
           <NetworkGroups compact />

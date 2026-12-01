@@ -34,7 +34,11 @@ const BUCKETS = 10;
 const BASE_PITCH = 0.3;
 const AUTO_SPIN = 0.09; // radians per second
 
-type Pulse = { arc: number; t: number; speed: number; forward: boolean };
+// A pulse runs along a hub-to-hub arc, or along a spoke from a member into its hub.
+type Pulse = { kind: 'arc' | 'spoke'; arc: number; t: number; speed: number; forward: boolean };
+const LINE_BUCKETS = 7;
+const NEIGHBOURS = 3;
+const SPOKES_PER_HUB = 6;
 
 function wave(x: number, y: number, z: number, t: number) {
   return (
@@ -47,11 +51,11 @@ function wave(x: number, y: number, z: number, t: number) {
 }
 
 /** Evenly spread points on a unit sphere, nudged by a seeded jitter so they read as grain, not a lattice. */
-function fibonacciSphere(n: number) {
+function fibonacciSphere(n: number, seed0 = 0x9e3779b9) {
   const out = new Float32Array(n * 3);
   const golden = Math.PI * (3 - Math.sqrt(5));
   const jitter = 1.6 / Math.sqrt(n);
-  let seed = 0x9e3779b9;
+  let seed = seed0;
   const rnd = () => {
     seed = (Math.imul(seed ^ (seed >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) | 0;
     return ((seed >>> 0) / 4294967296) - 0.5;
@@ -132,9 +136,52 @@ export function NetworkSphere({ labels, className }: { labels: string[]; classNa
     const bucketColours = Array.from({ length: BUCKETS }, (_, b) => {
       const k = b / (BUCKETS - 1);
       const rgb = k > 0.9 ? mix(GOLD_BRIGHT, IVORY, (k - 0.9) / 0.2) : mix(GOLD_DEEP, GOLD_BRIGHT, k / 0.9);
-      return `rgba(${rgb.join(',')},${(0.08 + 0.8 * k * k).toFixed(3)})`;
+      return `rgba(${rgb.join(',')},${(0.06 + 0.6 * k * k).toFixed(3)})`;
     });
     const hubGlow = glowSprite(GOLD_BRIGHT);
+
+    // The web: member nodes on the surface, each tied to its nearest neighbours, and spokes
+    // from every hub to the members around it.
+    const memberCount = coarse ? 100 : 150;
+    const members = fibonacciSphere(memberCount, 0x51f15e);
+    const mScreen = new Float32Array(memberCount * 3);
+    const mLift = new Float32Array(memberCount);
+    const linkList: number[] = [];
+    const seen = new Set<number>();
+    for (let i = 0; i < memberCount; i++) {
+      const near: [number, number][] = [];
+      for (let j = 0; j < memberCount; j++) {
+        if (j === i) continue;
+        const d =
+          (members[i * 3] - members[j * 3]) ** 2 +
+          (members[i * 3 + 1] - members[j * 3 + 1]) ** 2 +
+          (members[i * 3 + 2] - members[j * 3 + 2]) ** 2;
+        near.push([d, j]);
+      }
+      near.sort((a, b) => a[0] - b[0]);
+      for (const [, j] of near.slice(0, NEIGHBOURS)) {
+        const key = Math.min(i, j) * memberCount + Math.max(i, j);
+        if (!seen.has(key)) {
+          seen.add(key);
+          linkList.push(i, j);
+        }
+      }
+    }
+    const links = Int16Array.from(linkList);
+    const spokeList: number[] = [];
+    hubUnits.forEach(([hx, hy, hz], h) => {
+      const near = Array.from({ length: memberCount }, (_, m) => [
+        -(hx * members[m * 3] + hy * members[m * 3 + 1] + hz * members[m * 3 + 2]),
+        m,
+      ]).sort((a, b) => a[0] - b[0]);
+      for (const [, m] of near.slice(0, SPOKES_PER_HUB)) spokeList.push(h, m);
+    });
+    const spokes = Int16Array.from(spokeList);
+    const linkBucket = new Uint8Array(links.length / 2 + spokes.length / 2);
+    const lineColours = Array.from({ length: LINE_BUCKETS }, (_, b) => {
+      const k = b / (LINE_BUCKETS - 1);
+      return `rgba(${mix(GOLD_DEEP, GOLD_BRIGHT, k).join(',')},${(0.05 + 0.5 * k * k).toFixed(3)})`;
+    });
 
     // Size-dependent state.
     let size = 0;
@@ -175,7 +222,7 @@ export function NetworkSphere({ labels, className }: { labels: string[]; classNa
       dpr = nextDpr;
       canvas!.width = Math.round(size * dpr);
       canvas!.height = Math.round(size * dpr);
-      const n = Math.round(Math.min(4800, Math.max(900, size * size * (coarse ? 0.016 : 0.017))));
+      const n = Math.round(Math.min(4000, Math.max(800, size * size * (coarse ? 0.013 : 0.014))));
       if (n !== count) {
         count = n;
         dots = fibonacciSphere(n);
@@ -266,6 +313,64 @@ export function NetworkSphere({ labels, className }: { labels: string[]; classNa
         hubScreen[h * 4 + 3] = s;
       }
 
+      // Member nodes of the web, lifted under the pointer like the dust.
+      for (let m = 0; m < memberCount; m++) {
+        const ux = members[m * 3];
+        const uy = members[m * 3 + 1];
+        const uz = members[m * 3 + 2];
+        let r = R * (1.02 + wave(ux, uy, uz, t));
+        project(ux, uy, uz, r, mScreen, m * 3);
+        let lift = 0;
+        if (hover > 0.01 && mScreen[m * 3 + 2] > -0.2) {
+          const dx = mScreen[m * 3] - mx;
+          const dy = mScreen[m * 3 + 1] - my;
+          lift = hover * Math.exp(-(dx * dx + dy * dy) / sigma2);
+          if (lift > 0.01) {
+            r *= 1 + 0.16 * lift;
+            project(ux, uy, uz, r, mScreen, m * 3);
+          }
+        }
+        mLift[m] = lift;
+      }
+
+      // Threads: member to member, then hub spokes, batched by brightness.
+      const nLinks = links.length / 2;
+      const nSpokes = spokes.length / 2;
+      for (let l = 0; l < nLinks; l++) {
+        const a = links[l * 2];
+        const b = links[l * 2 + 1];
+        const k = (mScreen[a * 3 + 2] + mScreen[b * 3 + 2] + 2) / 4;
+        const v = Math.min(1, k * k * 0.85 + Math.max(mLift[a], mLift[b]) * 0.8);
+        linkBucket[l] = Math.round(v * (LINE_BUCKETS - 1));
+      }
+      for (let q = 0; q < nSpokes; q++) {
+        const h = spokes[q * 2];
+        const m = spokes[q * 2 + 1];
+        const k = (hubScreen[h * 4 + 2] + mScreen[m * 3 + 2] + 2) / 4;
+        const v = Math.min(1, k * k + 0.12 + mLift[m] * 0.8);
+        linkBucket[nLinks + q] = Math.round(v * (LINE_BUCKETS - 1));
+      }
+      ctx!.lineWidth = 0.7;
+      for (let b = 0; b < LINE_BUCKETS; b++) {
+        ctx!.beginPath();
+        for (let l = 0; l < nLinks; l++) {
+          if (linkBucket[l] !== b) continue;
+          const i = links[l * 2] * 3;
+          const j = links[l * 2 + 1] * 3;
+          ctx!.moveTo(mScreen[i], mScreen[i + 1]);
+          ctx!.lineTo(mScreen[j], mScreen[j + 1]);
+        }
+        for (let q = 0; q < nSpokes; q++) {
+          if (linkBucket[nLinks + q] !== b) continue;
+          const h = spokes[q * 2] * 4;
+          const m = spokes[q * 2 + 1] * 3;
+          ctx!.moveTo(hubScreen[h], hubScreen[h + 1]);
+          ctx!.lineTo(mScreen[m], mScreen[m + 1]);
+        }
+        ctx!.strokeStyle = lineColours[b];
+        ctx!.stroke();
+      }
+
       // Arcs between hubs, lifted off the surface in the middle.
       ctx!.lineWidth = 0.9;
       for (let a = 0; a < ARCS.length; a++) {
@@ -292,19 +397,30 @@ export function NetworkSphere({ labels, className }: { labels: string[]; classNa
         }
       }
 
-      // Pulses: a bright head with a fading tail, travelling hub to hub.
+      // Pulses: a bright head with a fading tail, travelling hub to hub or member to hub.
       for (const p of pulses) {
-        const out = arcScreen[p.arc];
-        const TAIL = 9;
+        const TAIL = p.kind === 'arc' ? 9 : 5;
         for (let k = TAIL; k >= 0; k--) {
-          const tt = p.t - k * 0.022;
+          const tt = p.t - k * (p.kind === 'arc' ? 0.022 : 0.05);
           if (tt < 0) continue;
-          const pos = (p.forward ? tt : 1 - tt) * ARC_STEPS;
-          const i0 = Math.min(ARC_STEPS - 1, Math.floor(pos));
-          const f = pos - i0;
-          const x = out[i0 * 3] + (out[(i0 + 1) * 3] - out[i0 * 3]) * f;
-          const y = out[i0 * 3 + 1] + (out[(i0 + 1) * 3 + 1] - out[i0 * 3 + 1]) * f;
-          const depth = out[i0 * 3 + 2];
+          let x: number;
+          let y: number;
+          let depth: number;
+          if (p.kind === 'arc') {
+            const out = arcScreen[p.arc];
+            const pos = (p.forward ? tt : 1 - tt) * ARC_STEPS;
+            const i0 = Math.min(ARC_STEPS - 1, Math.floor(pos));
+            const f = pos - i0;
+            x = out[i0 * 3] + (out[(i0 + 1) * 3] - out[i0 * 3]) * f;
+            y = out[i0 * 3 + 1] + (out[(i0 + 1) * 3 + 1] - out[i0 * 3 + 1]) * f;
+            depth = out[i0 * 3 + 2];
+          } else {
+            const h = spokes[p.arc * 2] * 4;
+            const m = spokes[p.arc * 2 + 1] * 3;
+            x = mScreen[m] + (hubScreen[h] - mScreen[m]) * tt;
+            y = mScreen[m + 1] + (hubScreen[h + 1] - mScreen[m + 1]) * tt;
+            depth = mScreen[m + 2] + (hubScreen[h + 2] - mScreen[m + 2]) * tt;
+          }
           const vis = 0.25 + 0.75 * ((depth + 1) / 2);
           if (k === 0) {
             const g = 18 * vis;
@@ -322,6 +438,21 @@ export function NetworkSphere({ labels, className }: { labels: string[]; classNa
             ctx!.fill();
           }
         }
+      }
+
+      // Member nodes: small gold points where threads meet.
+      for (let b = 0; b < 3; b++) {
+        ctx!.beginPath();
+        for (let m = 0; m < memberCount; m++) {
+          const k = (mScreen[m * 3 + 2] + 1) / 2;
+          const v = Math.min(1, k * k + mLift[m] * 0.8);
+          if (Math.min(2, Math.floor(v * 3)) !== b) continue;
+          const rr = 0.9 + b * 0.45 + mLift[m] * 0.8;
+          ctx!.moveTo(mScreen[m * 3] + rr, mScreen[m * 3 + 1]);
+          ctx!.arc(mScreen[m * 3], mScreen[m * 3 + 1], rr, 0, Math.PI * 2);
+        }
+        ctx!.fillStyle = `rgba(230,207,156,${(0.25 + b * 0.3).toFixed(2)})`;
+        ctx!.fill();
       }
 
       // Hub nodes, back to front, with a glow and a ring when a pulse lands.
@@ -369,17 +500,21 @@ export function NetworkSphere({ labels, className }: { labels: string[]; classNa
       }
       for (let h = 0; h < hubPing.length; h++) hubPing[h] = Math.max(0, hubPing[h] - dt * 0.9);
       nextPulse -= dt;
-      if (nextPulse <= 0 && pulses.length < (coarse ? 4 : 7)) {
-        pulses.push({ arc: Math.floor(Math.random() * ARCS.length), t: 0, speed: 0.32 + Math.random() * 0.25, forward: Math.random() < 0.5 });
-        nextPulse = 0.35 + Math.random() * 0.7;
+      if (nextPulse <= 0 && pulses.length < (coarse ? 5 : 9)) {
+        pulses.push(
+          Math.random() < 0.55
+            ? { kind: 'arc', arc: Math.floor(Math.random() * ARCS.length), t: 0, speed: 0.32 + Math.random() * 0.25, forward: Math.random() < 0.5 }
+            : { kind: 'spoke', arc: Math.floor(Math.random() * (spokes.length / 2)), t: 0, speed: 0.7 + Math.random() * 0.4, forward: true },
+        );
+        nextPulse = 0.25 + Math.random() * 0.5;
       }
       // A pulse lands when its head reaches the end; the tail drains for a moment after.
       pulses = pulses.filter((p) => {
         const before = p.t;
         p.t += p.speed * dt;
         if (before < 1 && p.t >= 1) {
-          const [a, b] = ARCS[p.arc];
-          hubPing[p.forward ? b : a] = 1;
+          if (p.kind === 'spoke') hubPing[spokes[p.arc * 2]] = 1;
+          else hubPing[p.forward ? ARCS[p.arc][1] : ARCS[p.arc][0]] = 1;
         }
         return p.t < 1.2;
       });

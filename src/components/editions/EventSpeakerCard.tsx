@@ -30,24 +30,25 @@ export function EventSpeakerCard({ speaker: s, label, wide }: { speaker: Speaker
         />
       </div>
       <div className="relative flex flex-col p-7 sm:p-9">
-        <span className="inline-flex items-center gap-2 self-start rounded-full border border-gold/50 bg-gold/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-bright">
-          <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-          {label}
-        </span>
+        {/* The company logo sits in the card's top-right corner (user, 1 Dec 2026). */}
+        <div className="flex items-start justify-between gap-4">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-bright">
+            <span aria-hidden className="size-1.5 rounded-full bg-gold" />
+            {label}
+          </span>
+          {s.logo ? (
+            <span className="relative block h-7 w-36 shrink-0 sm:h-9 sm:w-48">
+              <Img src={s.logo} alt={s.organization} fill sizes="192px" className="object-contain object-right" />
+            </span>
+          ) : null}
+        </div>
         <h3 className="display-tight mt-5 text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] transition-colors group-hover:text-gold">
           <Link href={`/speakers/${s.slug}`} className="after:absolute after:inset-0 focus-visible:outline-offset-4">
             {s.name}
           </Link>
         </h3>
         <p className="mt-2 text-lg leading-snug text-paper/90">{s.title}</p>
-        <p className="mt-3 flex items-center gap-3">
-          {s.logo ? (
-            <span className="relative block h-6 w-32 shrink-0">
-              <Img src={s.logo} alt="" fill sizes="128px" className="object-contain object-left" />
-            </span>
-          ) : null}
-          <span className={s.logo ? 'sr-only' : 'font-mono text-[12px] uppercase tracking-[0.08em] text-gold'}>{s.organization}</span>
-        </p>
+        <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.08em] text-gold">{s.organization}</p>
         {intro ? <p className="mt-6 max-w-2xl text-[15.5px] leading-relaxed text-muted">{intro}</p> : null}
         <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
           Full profile

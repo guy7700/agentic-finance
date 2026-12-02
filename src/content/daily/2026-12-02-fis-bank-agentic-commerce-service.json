@@ -1,0 +1,11 @@
+{
+  "title": "FIS launches a service to help banks authorise card payments made by AI agents",
+  "slug": "fis-bank-agentic-commerce-service",
+  "date": "2026-12-02",
+  "summary": "FIS launched an agentic commerce service that helps issuers spot and authorise agent-initiated card transactions, use know-your-agent data and run fraud checks, working with Visa Intelligent Commerce and Mastercard. The release has no customer or volume figures and carries a stale availability date (Q1 2026), so treat it as positioning.",
+  "whyItMatters": "Card issuers now have a processor-level tool to recognise agent transactions and check them for fraud, though the release gives no customer or volume figures yet.",
+  "sourceName": "Financial IT",
+  "sourceUrl": "https://financialit.net/news/payments/fis-launches-industry-first-offering-enabling-banks-lead-and-scale-agentic-commerce",
+  "tags": ["banking", "agentic-payments"],
+  "rank": 2
+}

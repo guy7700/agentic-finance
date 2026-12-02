@@ -176,7 +176,34 @@ const POOLS: { tags: string[]; photos: string[] }[] = [
 ];
 const DEFAULT_POOL = ['keynote', 'networking', 'oddsRoom', 'hub71', 'introductions', 'media', 'interview'];
 
-export type PostImage = { src: string; alt: string; credit?: string; position?: string; ours?: boolean };
+export type PostImage = {
+  src: string;
+  alt: string;
+  credit?: string;
+  position?: string;
+  ours?: boolean;
+  /** Loaded from the publisher's site (their article's share image); `fallback` shows if it fails to load. */
+  remote?: boolean;
+  fallback?: PostImage;
+};
+
+/**
+ * The share image each post's source article publishes (Guy, 2 Dec 2026: use the publisher's own
+ * picture, credited). Found by scripts/fetch-source-images.mjs; null means none, or only a logo.
+ */
+const SOURCE_IMAGES_FILE = path.join(process.cwd(), 'src/content/source-images.json');
+let sourceImages: Record<string, { src: string } | null> | undefined;
+function sourceImage(slug: string): string | undefined {
+  if (!sourceImages) {
+    try {
+      sourceImages = JSON.parse(fs.readFileSync(SOURCE_IMAGES_FILE, 'utf8'));
+    } catch {
+      sourceImages = {};
+    }
+  }
+  const src = sourceImages?.[slug]?.src;
+  return src && /^https:\/\//.test(src) ? src : undefined;
+}
 
 let assigned: Map<string, string> | null = null;
 function assignPhotos() {
@@ -197,9 +224,13 @@ function assignPhotos() {
   return map;
 }
 
+/** Our own image if the post has one; else the publisher's share image, credited; else one of our event photos. */
 export function postImage(post: DailyPost): PostImage {
   if (post.image) return post.image;
   assigned ??= assignPhotos();
   const key = assigned.get(post.slug) ?? DEFAULT_POOL[post.slug.length % DEFAULT_POOL.length];
-  return { ...PHOTOS[key], ours: true };
+  const ours: PostImage = { ...PHOTOS[key], ours: true };
+  const remote = sourceImage(post.slug);
+  if (!remote) return ours;
+  return { src: remote, alt: `Image from the ${post.sourceName} article`, credit: `Image: ${post.sourceName}`, remote: true, fallback: ours };
 }

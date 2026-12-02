@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PostCard } from '@/components/blog/PostCard';
 import { ButtonLink } from '@/components/ui/Button';
-import { Img } from '@/components/ui/Img';
+import { PostPhoto } from '@/components/blog/PostPhoto';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { Container, Section } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
@@ -57,9 +57,9 @@ export default async function PostPage({ params }: PageProps<'/live/news/[slug]'
           <article className="max-w-3xl">
             <figure className="mb-10">
               <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line">
-                <Img src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 48rem, 100vw" position={img.position} className="object-cover" />
+                <PostPhoto img={img} describe credit="bottom-right" sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
               </div>
-              {img.credit ? <figcaption className="mt-2 text-sm text-subtle">{img.credit}</figcaption> : null}
+              {img.credit && !img.remote ? <figcaption className="mt-2 text-sm text-subtle">{img.credit}</figcaption> : null}
             </figure>
             <p className="text-xl leading-relaxed text-paper/90">{p.summary}</p>
             <h2 className="eyebrow mt-10">Why it matters</h2>

@@ -26,6 +26,8 @@ For example `src/content/daily/2026-10-26-agentic-payments-pilot.json`. The date
 | `rank` | no | Order within a day: `1` is the day's lead story, shown in the home page hero. |
 | `image` | no | Only an image we own or license: `{ "src": "/images/blog/<file>.webp", "alt": "...", "credit": "..." }`. Put the file in `public/images/blog/` first. |
 
+**The picture.** With no `image`, the card shows the source article's own share image, loaded from the publisher's site with a small "Image: <outlet>" credit (Guy, 2 Dec 2026). `scripts/fetch-source-images.mjs` finds it on the next build and records it in `src/content/source-images.json`; it skips logos and outlets that turn the lookup away. If there is none, or it stops loading, the card shows one of our own event photos. To keep our photo on a post, set its entry in `source-images.json` to `null`.
+
 Em dashes and en dashes are turned into commas or hyphens automatically, so copy stays within the house style.
 
 ## Example

@@ -2,23 +2,20 @@ import Link from 'next/link';
 import { formatPostDate, postImage, type DailyPost } from '@/lib/daily';
 import { cn } from '@/lib/cn';
 import { Icon } from '../ui/Icon';
-import { Img } from '../ui/Img';
+import { PostPhoto } from './PostPhoto';
 
 export type PostCardVariant = 'default' | 'feature' | 'compact';
 
 /**
- * The post's image when we own or license one; otherwise one of our own event photos chosen by its
- * tags (postImage in lib/daily, Tal 29 Nov 2026).
+ * The post's image: its own, else the publisher's (credited, unless the outlet is named beside it),
+ * else one of our event photos chosen by its tags (postImage in lib/daily).
  */
-function PostVisual({ post, sizes }: { post: DailyPost; sizes: string }) {
-  const img = postImage(post);
+function PostVisual({ post, sizes, credit }: { post: DailyPost; sizes: string; credit?: 'bottom-right' }) {
   return (
-    <Img
-      src={img.src}
-      alt=""
-      fill
+    <PostPhoto
+      img={postImage(post)}
       sizes={sizes}
-      position={img.position}
+      credit={credit}
       className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
     />
   );
@@ -77,6 +74,7 @@ export function PostCard({ post, headingLevel = 'h3', className, variant = 'defa
       <div className={cn('relative aspect-[16/9] overflow-hidden border-b border-line', feature && 'md:aspect-auto md:min-h-[380px] md:border-b-0 md:border-r')}>
         <PostVisual
           post={post}
+          credit="bottom-right"
           sizes={feature ? '(min-width: 768px) 55vw, 100vw' : '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw'}
         />
       </div>

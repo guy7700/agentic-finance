@@ -37,7 +37,9 @@ jobs:
       # Headlines (/live/headlines): each feed's last good items survive a feed being down.
       - uses: actions/cache@v4
         with:
-          path: .cache/headlines.json
+          path: |
+            .cache/headlines.json
+            .cache/source-images.json
           key: headlines-${{ github.run_id }}
           restore-keys: headlines-
       - run: npm run build

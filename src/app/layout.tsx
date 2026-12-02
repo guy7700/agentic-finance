@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Space_Grotesk } from 'next/font/google';
+import { Cormorant_Garamond, Playfair_Display, Space_Grotesk } from 'next/font/google';
 import { GoogleTag } from '@/components/analytics/GoogleTag';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -24,6 +24,14 @@ const cormorant = Cormorant_Garamond({
   weight: ['500'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
+  display: 'swap',
+});
+
+// The home page tagline (Guy, 2 Dec 2026).
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['500'],
+  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -54,7 +62,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${cormorant.variable} ${playfair.variable}`}>
       {/* Browser extensions (Grammarly and others) add attributes to <body> before React loads; ignore those, not the page's own markup. */}
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <a

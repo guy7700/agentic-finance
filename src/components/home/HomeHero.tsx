@@ -9,6 +9,7 @@ import { ButtonLink } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
 import { Container } from '../ui/Layout';
+import { PostPhoto } from '../blog/PostPhoto';
 import { FreshOnly } from './FreshOnly';
 
 /** Darkens the top and the text side, then fades fully into --color-ink so the hero runs into the next section with no seam. */
@@ -45,6 +46,12 @@ export function HomeHero() {
             <h1 id="hero-title" className="display-hero text-[clamp(2.6rem,1.6rem+3.4vw,4.75rem)] [text-shadow:0_2px_18px_rgb(0_0_0/0.6)]">
               Agentic Finance
             </h1>
+            <p className="mt-4 font-[family-name:var(--font-playfair)] text-[clamp(1.6rem,1.1rem+1.6vw,2.6rem)] font-medium leading-tight text-gold-bright [text-shadow:0_2px_14px_rgb(0_0_0/0.6)]">
+              The Future of Finance Meets AI
+            </p>
+            <p className="mt-3 max-w-xl text-lg font-light leading-relaxed text-paper/85 sm:text-xl [text-shadow:0_1px_10px_rgb(0_0_0/0.6)]">
+              The platform to implement AI Technologies in Traditional Finance
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ApplyButton event={next}>{`Apply to attend ${next.city}`}</ApplyButton>
               <ButtonLink href={primaryActions.partner.href} variant="outline" size="lg">
@@ -101,14 +108,12 @@ export function HomeHero() {
               aria-labelledby="hero-story"
               className="group mt-10 grid overflow-hidden rounded-2xl border border-line-strong bg-ink-deep/80 backdrop-blur-md transition-colors duration-300 hover:border-gold/60 sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]"
             >
-              {/* Tal, 29 Nov 2026: a picture here. One of our own event photos unless the story has its own. */}
+              {/* Tal, 29 Nov 2026: a picture here. The publisher's image (credited) when there is one, else one of our event photos. */}
               <span className="relative block min-h-40 overflow-hidden sm:min-h-0">
-                <Img
-                  src={heroImg!.src}
-                  alt=""
-                  fill
+                <PostPhoto
+                  img={heroImg!}
+                  credit="top-left"
                   sizes="(min-width: 1024px) 240px, (min-width: 640px) 200px, 100vw"
-                  position={heroImg!.position}
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink-deep/85 via-ink-deep/10 to-transparent" />

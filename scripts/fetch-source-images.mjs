@@ -1,8 +1,11 @@
 // Finds the share image (og:image / twitter:image) each news post's source article publishes, so the
 // news cards can show the publisher's own picture, credited to them (Guy, 2 Dec 2026). The picture
 // is loaded from the publisher's site, never copied here. Results go to src/content/source-images.json
-// (slug → { src } or null when there is none or it is only a logo). A post already in that file is
-// not looked up again; set its entry to null by hand to keep our own photo on it.
+// (slug → { src, alt?, caption? } or null when there is none or it is only a logo). `alt` comes from
+// the publisher's og:image:alt when they give one; `alt` and `caption` can be written by hand to say
+// what the picture shows, and a later --all run keeps them while the picture stays the same.
+// A post already in that file is not looked up again; set its entry to null by hand to keep our own
+// photo on it.
 // Runs before every build and never fails it: a post whose source can't be reached keeps our photo.
 //
 //   node scripts/fetch-source-images.mjs          look up posts not yet in the file
@@ -63,6 +66,19 @@ function shareImage(html, pageUrl) {
   return null;
 }
 
+/** The publisher's own description of the share image, if any. */
+function shareImageAlt(html) {
+  const metas = html.match(/<meta\b[^>]*>/gi) ?? [];
+  for (const key of ['og:image:alt', 'twitter:image:alt']) {
+    for (const m of metas) {
+      const name = m.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+      const content = m.match(/\bcontent\s*=\s*["']([^"']+)["']/i)?.[1]?.trim();
+      if (name === key && content && content.length <= 200) return decode(content);
+    }
+  }
+  return undefined;
+}
+
 /** The image must load for a visitor arriving from our site (some outlets block other sites). */
 async function loads(src) {
   try {
@@ -79,16 +95,19 @@ async function lookUp(post) {
   try {
     const res = await get(post.sourceUrl, { headers: { accept: 'text/html' } });
     if (!res.ok) return undefined; // try again next build
-    const src = shareImage(await res.text(), res.url || post.sourceUrl);
+    const html = await res.text();
+    const src = shareImage(html, res.url || post.sourceUrl);
     if (!src || GENERIC.test(new URL(src).pathname.split('/').pop() ?? '')) return null;
-    return (await loads(src)) ? { src } : null;
+    const alt = shareImageAlt(html);
+    return (await loads(src)) ? { src, ...(alt ? { alt } : {}) } : null;
   } catch {
     return undefined;
   }
 }
 
 async function main() {
-  const known = ALL ? {} : { ...(readJson(CACHE) ?? {}), ...(readJson(OUT) ?? {}) };
+  const previous = readJson(OUT) ?? {};
+  const known = ALL ? {} : { ...(readJson(CACHE) ?? {}), ...previous };
   const posts = (fs.existsSync(DAILY) ? fs.readdirSync(DAILY) : [])
     .filter((f) => f.endsWith('.json'))
     .map((f) => readJson(path.join(DAILY, f)))
@@ -98,7 +117,12 @@ async function main() {
   const todo = posts.filter((p) => !(p.slug in known));
   const found = await Promise.all(todo.map(async (p) => [p.slug, await lookUp(p)]));
   for (const p of posts) if (p.slug in known) out[p.slug] = known[p.slug];
-  for (const [slug, v] of found) if (v !== undefined) out[slug] = v;
+  for (const [slug, v] of found) {
+    if (v === undefined) continue;
+    // Same picture as before: keep the alt text and caption written for it.
+    const before = previous[slug];
+    out[slug] = v && before?.src === v.src ? { ...v, ...(before.alt ? { alt: before.alt } : {}), ...(before.caption ? { caption: before.caption } : {}) } : v;
+  }
 
   const sorted = Object.fromEntries(Object.keys(out).sort().map((k) => [k, out[k]]));
   fs.writeFileSync(OUT, `${JSON.stringify(sorted, null, 2)}\n`);

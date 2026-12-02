@@ -11,7 +11,7 @@ import { useEnquiry } from '../forms/useEnquiry';
  * existing enquiries sheet as a newsletter request (there is no mailing-list tool connected yet).
  * The sheet's name column gets "Newsletter subscriber".
  */
-export function NewsletterForm({ compact }: { compact?: boolean }) {
+export function NewsletterForm({ compact, label = 'Email' }: { compact?: boolean; label?: string }) {
   const [v, setV] = useState({ email: '' });
   const formRef = useRef<HTMLFormElement>(null);
   const { state, errors, submit, reset, touch, honeypot, setHoneypot } = useEnquiry('contact');
@@ -36,7 +36,7 @@ export function NewsletterForm({ compact }: { compact?: boolean }) {
     <form ref={formRef} onSubmit={onSubmit} noValidate className={compact ? 'grid gap-4' : 'grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end'}>
       <Honeypot value={honeypot} onChange={setHoneypot} />
       <TextField
-        label="Email"
+        label={label}
         name="email"
         type="email"
         required

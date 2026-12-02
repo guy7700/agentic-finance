@@ -2,13 +2,28 @@
   "title": "Cashfree launches a wallet that AI agents can spend from",
   "slug": "cashfree-wallet-ai-agents",
   "date": "2026-11-25",
+  "category": "payments-commerce",
+  "dek": "Users fund the wallet by UPI or card, then let personal AI agents pay from it within budgets and rules they set.",
+  "keyTakeaways": [
+    "India's Cashfree launched a prepaid wallet under its RBI licence.",
+    "Users fund it by UPI or card and authorise personal AI agents to pay from it within budgets and rules they set.",
+    "More than 100 agent builders integrated at launch."
+  ],
   "summary": "India's Cashfree launched a prepaid wallet under its RBI licence. Users fund it by UPI or card, then authorise personal AI agents to pay from it within budgets and rules they set. More than 100 agent builders integrated at launch.",
   "whyItMatters": "Budgets and rules built into a licensed wallet are one answer to the question of how far an agent may spend.",
   "sourceName": "Business Standard",
   "sourceUrl": "https://www.business-standard.com/finance/news/cashfree-wallet-ai-agents-payments-bill-payments-agentic-commerce-126112400451_1.html",
   "tags": [
-    "agentic-payments",
-    "wallets"
+    "cashfree",
+    "india",
+    "rbi",
+    "upi",
+    "wallets",
+    "spend-limits",
+    "personal-ai-agents",
+    "agentic-payments"
   ],
+  "seoTitle": "Cashfree launches a wallet for AI agents",
+  "metaDescription": "India's Cashfree launched a prepaid wallet under its RBI licence that personal AI agents can pay from, within budgets and rules that users set.",
   "rank": 2
 }

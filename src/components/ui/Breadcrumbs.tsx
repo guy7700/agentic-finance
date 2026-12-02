@@ -4,7 +4,8 @@ import { JsonLd } from './JsonLd';
 
 export type Crumb = { label: string; href?: string };
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+/** `structuredData={false}` when the page puts its BreadcrumbList in its own JSON-LD graph (news articles). */
+export function Breadcrumbs({ items, structuredData = true }: { items: Crumb[]; structuredData?: boolean }) {
   const all: Crumb[] = [{ label: 'Agentic Finance', href: '/' }, ...items];
   return (
     <>
@@ -29,18 +30,20 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           })}
         </ol>
       </nav>
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: all.map((c, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            name: c.label,
-            ...(c.href ? { item: absoluteUrl(c.href) } : {}),
-          })),
-        }}
-      />
+      {structuredData ? (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: all.map((c, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: c.label,
+              ...(c.href ? { item: absoluteUrl(c.href) } : {}),
+            })),
+          }}
+        />
+      ) : null}
     </>
   );
 }

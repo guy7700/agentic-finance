@@ -52,11 +52,11 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {navigation.map((group) => (
               <div key={group.id}>
-                <h2 className="mono-label font-semibold text-gold-bright">
+                <p className="mono-label font-semibold text-gold-bright">
                   <Link href={group.href} className="hover:text-gold-bright">
                     {group.label}
                   </Link>
-                </h2>
+                </p>
                 <ul className="mt-4 flex flex-col gap-2.5">
                   {group.items
                     .filter((item) => group.id !== 'about' || item.href !== '/about/contact')
@@ -71,11 +71,11 @@ export function SiteFooter() {
               </div>
             ))}
             <div>
-              <h2 className="mono-label font-semibold text-gold-bright">
+              <p className="mono-label font-semibold text-gold-bright">
                 <Link href="/about/contact" className="hover:text-gold-bright">
                   Contact
                 </Link>
-              </h2>
+              </p>
               <ul className="mt-4 flex flex-col gap-2.5 text-[15px] font-light text-paper/80">
                 <li>
                   <Link href="/about/contact" className="hover:text-gold">

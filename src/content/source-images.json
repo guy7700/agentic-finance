@@ -3,26 +3,37 @@
     "src": "https://image.cnbcfm.com/api/v1/image/107226486-1681757677012-gettyimages-1482879204-0j5a6393_hz7tjqkp.jpeg?v=1784920798&w=1920&h=1080"
   },
   "ant-international-bny-24-7-fx": {
-    "src": "https://assets.thepaypers.com/news%20team/ant-international-bny-sign-mou.jpg"
+    "src": "https://assets.thepaypers.com/news%20team/ant-international-bny-sign-mou.jpg",
+    "alt": "An illustration of a person paying on a phone, with the Ant International and BNY logos"
   },
   "aws-agentcore-adds-agent-checkout-payments": {
-    "src": "https://www.pymnts.com/wp-content/uploads/2026/12/Amazon-Web-Services-AWS.jpg"
+    "src": "https://www.pymnts.com/wp-content/uploads/2026/12/Amazon-Web-Services-AWS.jpg",
+    "alt": "Large white AWS letters standing in front of an office window",
+    "caption": "The AWS logo in large letters."
   },
   "egypt-central-bank-studies-ai-agent-payments": {
-    "src": "https://i0.wp.com/ent.news/2026/11/2213.jpg?fit=%2C&ssl=1"
+    "src": "https://i0.wp.com/ent.news/2026/11/2213.jpg?fit=%2C&ssl=1",
+    "alt": "Six panellists seated on a stage at PAFIX under a screen showing their names and the session title",
+    "caption": "A panel on AI in payments at PAFIX, with a Central Bank of Egypt payments official on stage."
   },
   "fis-bank-agentic-commerce-service": {
-    "src": "https://financialit.net/sites/default/files/fis_56.png"
+    "src": "https://financialit.net/sites/default/files/fis_56.png",
+    "alt": "The FIS logo in green on a pale blue background",
+    "caption": "The FIS logo."
   },
   "meta-muse-fca-sandbox-test": null,
   "pathfin-ai-agent-verification-trial": {
-    "src": "https://fintechnewssg-22e90.kxcdn.com/wp-content/uploads/2026/11/PathFin.ai-proof-of-concept.webp"
+    "src": "https://fintechnewssg-22e90.kxcdn.com/wp-content/uploads/2026/11/PathFin.ai-proof-of-concept.webp",
+    "alt": "Portraits of two men beside the Green Link Digital Bank and Terminal 3 logos",
+    "caption": "Green Link Digital Bank and Terminal 3, two of the companies in the proof of concept."
   },
   "paypal-agentic-virtual-card-terms": null,
   "shopify-agentic-checkout-chatgpt": {
-    "src": "https://www.techcon-solution.com/news/cover/2026-11-24-shopify-chatgpt-agentic-checkout.svg"
+    "src": "https://www.techcon-solution.com/news/cover/2026-11-24-shopify-chatgpt-agentic-checkout.svg",
+    "alt": "A cover card reading: Shopify turns on agentic checkout for ChatGPT, on by default for eligible stores"
   },
   "visa-on-chain-agent-payments-50k-week": {
-    "src": "https://cdn.prod.website-files.com/65202616cfa1bf1882f3db51/6b07033d9624ab56cff1d576_6b0702e48505165058fd6dc4_visa-agentic-payments-volume-50k-week-x402-mpp.webp"
+    "src": "https://cdn.prod.website-files.com/65202616cfa1bf1882f3db51/6b07033d9624ab56cff1d576_6b0702e48505165058fd6dc4_visa-agentic-payments-volume-50k-week-x402-mpp.webp",
+    "alt": "An illustration of a network hub beside a nearly flat line chart"
   }
 }

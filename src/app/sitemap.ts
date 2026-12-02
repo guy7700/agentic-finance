@@ -7,7 +7,8 @@ import { team } from '@/data/about';
 import { pastArchives } from '@/data/past-archives';
 import { companySlug } from '@/lib/companies';
 import { profiledSpeakers } from '@/lib/content';
-import { blogPageCount, getPosts } from '@/lib/daily';
+import { CATEGORIES, TAG_INDEX_MIN } from '@/data/news-taxonomy';
+import { blogPageCount, getPosts, postsInCategory, tagCounts } from '@/lib/daily';
 import { absoluteUrl } from '@/lib/paths';
 
 // Generated once at build time for the static export.
@@ -42,6 +43,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...team.map((m) => `/about/team/${m.slug}`),
     ...Array.from({ length: blogPageCount() - 1 }, (_, i) => `/live/news/page/${i + 2}`),
     ...getPosts().map((p) => `/live/news/${p.slug}`),
+    '/live/news/about',
+    ...CATEGORIES.filter((c) => postsInCategory(c.slug).length).map((c) => `/live/news/category/${c.slug}`),
+    // Tag pages with fewer than 3 articles are noindex, so they stay out of the sitemap.
+    ...[...tagCounts()].filter(([, n]) => n >= TAG_INDEX_MIN).map(([t]) => `/live/news/tag/${t}`),
   ];
 
   return Array.from(new Set(paths)).map((p) => ({

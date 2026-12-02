@@ -15,6 +15,10 @@ type PageMetaInput = {
   socialTitle?: string;
   type?: 'website' | 'profile' | 'article';
   noindex?: boolean;
+  /** Use the title exactly as given (it already carries the brand and fits), e.g. a news article's title tag. */
+  exactTitle?: boolean;
+  /** News articles: Open Graph article fields, and large image previews in search. */
+  article?: { publishedTime: string; modifiedTime: string; section: string; tags: string[] };
 };
 
 /** Search engines cut titles near 60 characters and descriptions near 155. */
@@ -47,10 +51,10 @@ export function ogImage(card: OgCard) {
 }
 
 /** Consistent per-page metadata: canonical, Open Graph and Twitter cards. */
-export function pageMetadata({ title, description, path, socialTitle, type = 'website', noindex }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, socialTitle, type = 'website', noindex, exactTitle, article }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const desc = clamp(description, DESCRIPTION_MAX);
-  const shown = shownTitle(title);
+  const shown = exactTitle ? title : shownTitle(title);
   const share = socialTitle ?? shown;
   const card = getOgCard(path) ?? getOgCard('/');
   if (!getOgCard(path)) console.warn(`[seo] No share card for ${path}; using the home card. Add one in src/lib/og/cards.ts.`);
@@ -60,8 +64,21 @@ export function pageMetadata({ title, description, path, socialTitle, type = 'we
     title: { absolute: shown },
     description: desc,
     alternates: { canonical: url },
-    openGraph: { title: share, description: desc, url, siteName: site.name, type, images, locale: 'en_GB' },
+    openGraph: {
+      title: share,
+      description: desc,
+      url,
+      siteName: site.name,
+      images,
+      locale: 'en_GB',
+      ...(article ? { type: 'article', ...article } : { type }),
+    },
     twitter: { card: 'summary_large_image', title: share, description: desc, images },
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    ...(noindex
+      ? { robots: { index: false, follow: true } }
+      : // Only while the site is open to search engines (the layout's robots tag says no otherwise).
+        article && site.allowIndexing
+        ? { robots: { index: true, follow: true, 'max-image-preview': 'large' } }
+        : {}),
   };
 }

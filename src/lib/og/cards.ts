@@ -6,7 +6,8 @@ import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { trackRecord } from '@/data/about';
 import { companySlug } from '@/lib/companies';
 import { profiledSpeakers, speakerAppearances } from '@/lib/content';
-import { blogPageCount, formatPostDate, getPosts } from '@/lib/daily';
+import { CATEGORIES, tagLabel } from '@/data/news-taxonomy';
+import { blogPageCount, formatPostDate, getPosts, postsInCategory, tagCounts } from '@/lib/daily';
 
 /**
  * The share card (Open Graph image) of every page, 1200 × 630. Each card is
@@ -367,13 +368,25 @@ function partnerCaseCards(): OgCard[] {
 }
 
 function blogCards(): OgCard[] {
-  return getPosts().map((p) => ({
-    path: `/live/news/${p.slug}`,
-    eyebrow: `Today in agentic finance · ${formatPostDate(p)}`,
-    title: p.title,
-    subtitle: `Our summary, why it matters, and the original from ${p.sourceName}.`,
-    image: p.image?.src.startsWith('/') ? p.image.src : undefined,
-  }));
+  const listing = { title: 'AI agents in finance,', accent: 'one story a day.', subtitle: 'Our own summary of each story, why it matters, and a link to the original.' };
+  return [
+    ...getPosts().map((p) => ({
+      path: `/live/news/${p.slug}`,
+      eyebrow: `Today in agentic finance · ${formatPostDate(p)}`,
+      title: p.title,
+      subtitle: `Our summary, why it matters, and the original from ${p.sourceName}.`,
+      image: p.image?.src.startsWith('/') ? p.image.src : undefined,
+    })),
+    ...CATEGORIES.filter((c) => postsInCategory(c.slug).length).map((c) => ({ path: `/live/news/category/${c.slug}`, eyebrow: `News · ${c.label}`, ...listing })),
+    ...[...tagCounts().keys()].map((t) => ({ path: `/live/news/tag/${t}`, eyebrow: `News · ${tagLabel(t)}`, ...listing })),
+    {
+      path: '/live/news/about',
+      eyebrow: 'News · About',
+      title: 'The Agentic Finance',
+      accent: 'News Desk.',
+      subtitle: 'How stories on AI agents in finance are chosen and summarised, with a link to every source.',
+    },
+  ];
 }
 
 let cache: Map<string, OgCard> | undefined;

@@ -2,10 +2,31 @@
   "title": "AWS lets shopping agents pay merchants through Stripe, PayPal and Amazon Pay",
   "slug": "aws-agentcore-adds-agent-checkout-payments",
   "date": "2026-12-02",
+  "time": "07:50",
+  "category": "payments-commerce",
+  "dek": "Bedrock AgentCore now handles checkout, with buyer approval on every charge and merchant spend limits.",
+  "keyTakeaways": [
+    "Shopping agents built on Bedrock AgentCore can now pay on merchant sites through Stripe, PayPal and Amazon Pay.",
+    "Every charge needs the buyer's approval, and AgentCore keeps a signed record of it.",
+    "Merchants set spend limits and stay merchant of record."
+  ],
   "summary": "AWS added checkout payments to Bedrock AgentCore so shopping agents can pay on merchant sites through Stripe, PayPal and Amazon Pay. Each charge needs the buyer's approval, AgentCore keeps a signed record of it, and merchants set spend limits and stay merchant of record.",
   "whyItMatters": "Agent payments are moving into cloud infrastructure, with signed buyer approvals and merchant spend limits offered as the controls that make agent checkout safe to run.",
   "sourceName": "PYMNTS",
   "sourceUrl": "https://www.pymnts.com/commerce/ecommerce/2026/aws-connects-merchants-to-stripe-and-paypal-for-ai-agent-checkouts/",
-  "tags": ["agentic-payments", "agentic-commerce"],
+  "tags": [
+    "aws",
+    "bedrock-agentcore",
+    "stripe",
+    "paypal",
+    "amazon-pay",
+    "agentic-checkout",
+    "agentic-payments",
+    "agentic-commerce",
+    "spend-limits",
+    "merchant-of-record"
+  ],
+  "seoTitle": "AWS adds agent checkout via Stripe, PayPal",
+  "metaDescription": "AWS added checkout to Bedrock AgentCore so AI shopping agents can pay via Stripe, PayPal and Amazon Pay, with buyer approval on every charge.",
   "rank": 1
 }

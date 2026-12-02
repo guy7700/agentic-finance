@@ -2,10 +2,31 @@
   "title": "Egypt's central bank studies whether AI agents may pay on customers' behalf",
   "slug": "egypt-central-bank-studies-ai-agent-payments",
   "date": "2026-11-30",
+  "time": "06:51",
+  "category": "regulation-policy",
+  "dek": "A payments official says the study covers consent checks, the limits of an agent's authority and liability for unauthorised transactions.",
+  "keyTakeaways": [
+    "The Central Bank of Egypt is studying whether AI agents should be allowed to buy and pay for customers.",
+    "The study covers consent checks, the limits of an agent's authority and liability for unauthorised transactions.",
+    "Egypt has no rule on this yet. Visa, Mastercard and Ant International began a Know-Your-Agent framework in September."
+  ],
   "summary": "At PAFIX 2026 a Central Bank of Egypt payments official said the bank is studying whether AI agents should be allowed to buy and pay for customers, covering consent checks, the limits of an agent's authority and liability for unauthorised transactions. No Egyptian rule exists yet; the piece notes Visa, Mastercard and Ant International began a Know-Your-Agent framework in September.",
   "whyItMatters": "Egypt joins the FCA and MAS in working through consent, agent authority and liability for unauthorised payments, the questions banks and payment firms must settle before agents can pay for customers.",
   "sourceName": "EnterpriseAM Egypt",
   "sourceUrl": "https://enterpriseam.com/egypt/2026/11/30/could-ai-agents-soon-pay-your-bills",
-  "tags": ["regulation", "agentic-payments"],
+  "tags": [
+    "central-bank-of-egypt",
+    "egypt",
+    "visa",
+    "mastercard",
+    "ant-international",
+    "know-your-agent",
+    "consent",
+    "liability",
+    "agentic-payments",
+    "regulation"
+  ],
+  "seoTitle": "Egypt's central bank weighs agent payments",
+  "metaDescription": "The Central Bank of Egypt is studying whether AI agents may pay for customers, covering consent, agent authority and liability for unauthorised payments.",
   "rank": 1
 }

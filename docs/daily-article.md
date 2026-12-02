@@ -15,18 +15,33 @@ For example `src/content/daily/2026-10-26-agentic-payments-pilot.json`. The date
 | Field | Required | Rules |
 | --- | --- | --- |
 | `title` | yes | Our own headline, not the source's. Up to 140 characters. |
-| `slug` | yes | Lowercase words joined by hyphens, unique. Becomes `/live/news/<slug>`. `page` is reserved. |
+| `slug` | yes | Short English words for the company and topic, lowercase, joined by hyphens, unique, no dates. Becomes `/live/news/<slug>/`. `page`, `about`, `category` and `tag` are reserved. Never change a published slug (if you must, add a forward in `src/data/redirects.mjs`). |
 | `date` | yes | Publication date, `YYYY-MM-DD`. A future date waits for that day's build. |
 | `summary` | yes | 2 to 4 sentences in our own words. Never copy text from the article. Up to 900 characters. |
 | `whyItMatters` | yes | One sentence on why it matters for finance. Up to 300 characters. |
 | `sourceName` | yes | The publication, e.g. `CNBC`. |
 | `sourceUrl` | yes | The original article, `https://` only. |
-| `tags` | no | Lowercase-hyphenated words, e.g. `["agentic-payments", "banking"]`. Related posts are chosen by shared tags. |
+| `time` | no | Time of publication, `HH:MM` in UTC. Shown in the byline and used in the structured data. Leave it out when not known: the page then shows the date alone. |
+| `category` | yes for new posts | One of `payments-commerce`, `regulation-policy`, `banking`, `identity-trust`, `markets-trading` (labels in `src/data/news-taxonomy.ts`). Older posts without it are filed by their tags. |
+| `dek` | yes for new posts | The line under the headline. Up to 220 characters. |
+| `keyTakeaways` | yes for new posts | Three short sentences in our own words, each up to 240 characters. Shown as "Key takeaways". |
+| `whatsNext` | no | Only when there is real content: what comes next. Adds a "What's next" section. |
+| `tags` | yes for new posts | 8 to 10 tag slugs: companies, products, countries or regions, regulators, topics, e.g. `["aws", "stripe", "agentic-payments"]`. Use the slugs in `TAGS` in `src/data/news-taxonomy.ts` so every name is spelled the same way; add a new one there with its label. Each tag gets a page at `/live/news/tag/<slug>/` (kept out of search until it has 3 articles). |
+| `seoTitle` | yes for new posts | The short headline for the browser tab and search results, before " \| Agentic Finance": up to 42 characters, so the whole title stays within 60. Lead with the main company. Never cut mid-word. The page headline stays the full `title`. |
+| `metaDescription` | yes for new posts | 140 to 155 characters: what happened, then why it matters. |
 | `draft` | no | `true` keeps the entry off the live site (it still shows on a local preview). Defaults to `false`. |
 | `rank` | no | Order within a day: `1` is the day's lead story, shown in the home page hero. |
 | `image` | no | Only an image we own or license: `{ "src": "/images/blog/<file>.webp", "alt": "...", "credit": "..." }`. Put the file in `public/images/blog/` first. |
 
 **The picture.** With no `image`, the card shows the source article's own share image, loaded from the publisher's site with a small "Image: <outlet>" credit (Guy, 2 Dec 2026). `scripts/fetch-source-images.mjs` finds it on the next build and records it in `src/content/source-images.json`; it skips logos and outlets that turn the lookup away. If there is none, or it stops loading, the card shows one of our own event photos. To keep our photo on a post, set its entry in `source-images.json` to `null`.
+
+**Alt text and caption.** Each entry in `source-images.json` can carry an `alt` (what the picture shows, no keyword lists) and a `caption` (shown under the picture on the article page, with the credit on the right). The lookup fills `alt` from the publisher's `og:image:alt` when they give one; otherwise write both by hand after looking at the picture. A later `--all` lookup keeps them while the picture stays the same.
+
+## The article page
+
+Tomer's template (2 Dec 2026): category label, headline (the page's only H1), `dek`, byline ("By Agentic Finance News Desk", linked to `/live/news/about/`, with date, time in UTC, reading time and the source), share buttons, the picture with its caption and credit, then the H2 sections `#key-takeaways`, `#what-happened` (the `summary`), `#why-it-matters`, `#whats-next` (only with `whatsNext`), the source box `#source` and the newsletter box `#newsletter`. The sidebar has "In this article", the latest articles, the tags, the next event and Follow us. Under it, "More from the news desk" shows four articles of the same category (topped up with the newest of the others).
+
+Search: the title tag is `seoTitle | Agentic Finance`; the page carries Open Graph article tags (published time, section, one `article:tag` per tag), `max-image-preview:large`, and one JSON-LD graph with a `NewsArticle` and its `BreadcrumbList` (Agentic Finance › News › category › headline). `/news-sitemap.xml` lists the last 2 days' articles and is rebuilt on every deploy. Category pages: `/live/news/category/<slug>/`.
 
 Em dashes and en dashes are turned into commas or hyphens automatically, so copy stays within the house style.
 
@@ -76,6 +91,7 @@ Never publish a Wire article's `angle` field: it holds internal outreach notes. 
 1. reads that day's brief from the Wire's database (read-only) and its first 1 to 3 `top` articles;
 2. skips a story whose link is already on the site, and never reuses a slug;
 3. writes one post per story: our own headline, the Wire's `summary`, a one-sentence `whyItMatters` drawn only from the summary and the brief, the publication name, the link, two tags from a fixed list, and `rank` from the brief's order. Never the `angle` field;
+   (The task's prompt predates the article template of 2 Dec 2026: until it is updated to write `category`, `dek`, `keyTakeaways`, `seoTitle`, `metaDescription`, `time` and 8 to 10 tags, its posts still build, filed by their tags, with no Key takeaways box and a title tag cut from the headline.)
 4. checks each file against the build's rules, then commits it straight to `main` through the GitHub API (it never touches a local checkout);
 5. waits for the deploy, deletes its own post if the build fails, and checks the post answers on `/live/news/<slug>/` and the rank-1 title shows on the home page.
 

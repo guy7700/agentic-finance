@@ -35,6 +35,11 @@
 /speakers/nominate
 /live
 /live/news
+/live/news/aws-agentcore-adds-agent-checkout-payments
+/live/news/meta-muse-fca-sandbox-test
+/live/news/category/payments-commerce
+/live/news/tag/agentic-payments
+/live/news/about
 /live/spaces
 /live/webinars
 /live/newsletter

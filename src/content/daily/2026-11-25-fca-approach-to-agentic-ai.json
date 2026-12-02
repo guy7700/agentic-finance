@@ -2,13 +2,29 @@
   "title": "The FCA keeps firms accountable for their AI agents",
   "slug": "fca-approach-to-agentic-ai",
   "date": "2026-11-25",
+  "category": "regulation-policy",
+  "dek": "A new FCA page on agentic AI sets no new rules: firms stay fully accountable when agents act for them.",
+  "keyTakeaways": [
+    "The FCA published a standing page on its approach to agentic AI. It sets no new rules.",
+    "Firms keep full accountability under the Consumer Duty and the Senior Managers regime when agents act for them.",
+    "Firms must decide how they verify an agent, what consent covers, and whether to accept payments an agent instructs."
+  ],
   "summary": "The UK's Financial Conduct Authority published a standing page on its approach to agentic AI. It sets no new rules, but firms keep full accountability under the Consumer Duty and the Senior Managers regime when agents act for them. Firms must decide how they verify an agent, what consent covers, and whether to accept payments instructed by an agent.",
   "whyItMatters": "Liability for agent actions stays with the regulated firm, so verification becomes a bank's problem rather than the regulator's.",
   "sourceName": "Regulation Tomorrow (Norton Rose Fulbright)",
   "sourceUrl": "https://www.regulationtomorrow.com/2026/11/new-fca-webpage-our-approach-to-agentic-ai/",
   "tags": [
+    "fca",
+    "uk",
+    "consumer-duty",
+    "senior-managers-regime",
+    "accountability",
+    "know-your-agent",
+    "consent",
     "regulation",
     "banking"
   ],
+  "seoTitle": "FCA keeps firms accountable for AI agents",
+  "metaDescription": "The FCA's page on agentic AI sets no new rules: firms stay accountable under the Consumer Duty and the Senior Managers regime when AI agents act for them.",
   "rank": 1
 }

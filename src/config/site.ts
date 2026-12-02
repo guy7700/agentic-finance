@@ -35,6 +35,8 @@ export const externalLinks = {
   theOddsSingapore: 'https://mnm.live/theodds/t2049singapore',
   token2049: 'https://www.token2049.com/singapore',
   luma: 'https://lu.ma/moreandmore',
+  /** Agentic Finance's YouTube video (from Guy, 2 Dec 2026). There is no channel; the article "Follow us" block links here. */
+  agenticFinanceYouTube: 'https://youtu.be/ScTSndu1SsE',
 } as const;
 
 export const booking = {

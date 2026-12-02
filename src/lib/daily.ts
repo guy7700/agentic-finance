@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { CATEGORY_BY_TAG, CATEGORY_SLUGS, DEFAULT_CATEGORY, getCategory, type NewsCategory, type NewsCategorySlug } from '@/data/news-taxonomy';
 
 /**
  * Daily articles: one JSON file per article in src/content/daily/, written by
@@ -24,6 +25,20 @@ export type DailyPost = {
   rank?: number;
   /** Only images we own or license. */
   image?: { src: string; alt: string; credit?: string };
+  /** One of the five news categories (src/data/news-taxonomy.ts); filed by its tags when the file has none. */
+  category: NewsCategorySlug;
+  /** The line under the headline. */
+  dek?: string;
+  /** Three short bullets, in our own words. */
+  keyTakeaways?: string[];
+  /** Only when there is real content: what comes next. */
+  whatsNext?: string;
+  /** Short headline for the browser title, before " | Agentic Finance" (60 characters in all). */
+  seoTitle?: string;
+  /** 140 to 155 characters: what happened, then why it matters. */
+  metaDescription?: string;
+  /** Time of publication, HH:MM in UTC. Left out when not known: the page then shows the date alone. */
+  time?: string;
 };
 
 /** How many posts the home page news block lists. */
@@ -48,6 +63,17 @@ function text(file: string, entry: Record<string, unknown>, key: string, max: nu
   return noLongDashes(v.trim());
 }
 
+/** Addresses under /live/news/ that are pages of their own, not articles. */
+const RESERVED_SLUGS = ['page', 'about', 'category', 'tag'];
+/** Browser title suffix of an article (Tomer's SEO brief: "[Short headline] | Agentic Finance", 60 characters in all). */
+export const TITLE_SUFFIX = ' | Agentic Finance';
+export const TITLE_TAG_MAX = 60;
+
+function optionalText(file: string, entry: Record<string, unknown>, key: string, max: number): string | undefined {
+  if (entry[key] === undefined) return undefined;
+  return text(file, entry, key, max);
+}
+
 function parse(file: string): DailyPost {
   let entry: Record<string, unknown>;
   try {
@@ -57,7 +83,7 @@ function parse(file: string): DailyPost {
   }
   const slug = text(file, entry, 'slug', 90);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(file, '"slug" must be lowercase words joined by hyphens');
-  if (slug === 'page') fail(file, '"page" is reserved for the blog pagination');
+  if (RESERVED_SLUGS.includes(slug)) fail(file, `"${slug}" is reserved for a news page (${RESERVED_SLUGS.join(', ')})`);
   const date = text(file, entry, 'date', 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) fail(file, '"date" must be YYYY-MM-DD');
   const sourceUrl = text(file, entry, 'sourceUrl', 600);
@@ -76,7 +102,29 @@ function parse(file: string): DailyPost {
     if (!fs.existsSync(path.join(process.cwd(), 'public', img.src))) fail(file, `image ${img.src} is not in public/`);
     image = { src: img.src, alt: noLongDashes(img.alt), credit: typeof img.credit === 'string' ? img.credit : undefined };
   }
+  const category = entry.category ?? categoryFromTags(tags as string[]);
+  if (typeof category !== 'string' || !(CATEGORY_SLUGS as string[]).includes(category)) {
+    fail(file, `"category" must be one of: ${CATEGORY_SLUGS.join(', ')}`);
+  }
+  let keyTakeaways: string[] | undefined;
+  if (entry.keyTakeaways !== undefined) {
+    const k = entry.keyTakeaways;
+    if (!Array.isArray(k) || k.length < 1 || k.length > 5 || k.some((t) => typeof t !== 'string' || !t.trim() || t.length > 240)) {
+      fail(file, '"keyTakeaways" must be a list of 1 to 5 sentences (3 is the rule), each up to 240 characters');
+    }
+    keyTakeaways = (k as string[]).map((t) => noLongDashes(t.trim()));
+  }
+  const seoTitle = optionalText(file, entry, 'seoTitle', TITLE_TAG_MAX - TITLE_SUFFIX.length);
+  const time = optionalText(file, entry, 'time', 5);
+  if (time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) fail(file, '"time" must be HH:MM in UTC, e.g. "07:50"');
   return {
+    category: category as NewsCategorySlug,
+    dek: optionalText(file, entry, 'dek', 220),
+    keyTakeaways,
+    whatsNext: optionalText(file, entry, 'whatsNext', 600),
+    seoTitle,
+    metaDescription: optionalText(file, entry, 'metaDescription', 160),
+    time,
     title: text(file, entry, 'title', 140),
     slug,
     date,
@@ -182,6 +230,8 @@ export type PostImage = {
   credit?: string;
   position?: string;
   ours?: boolean;
+  /** A line under the picture on the article page, saying what it shows. */
+  caption?: string;
   /** Loaded from the publisher's site (their article's share image); `fallback` shows if it fails to load. */
   remote?: boolean;
   fallback?: PostImage;
@@ -192,8 +242,9 @@ export type PostImage = {
  * picture, credited). Found by scripts/fetch-source-images.mjs; null means none, or only a logo.
  */
 const SOURCE_IMAGES_FILE = path.join(process.cwd(), 'src/content/source-images.json');
-let sourceImages: Record<string, { src: string } | null> | undefined;
-function sourceImage(slug: string): string | undefined {
+type SourceImage = { src: string; alt?: string; caption?: string };
+let sourceImages: Record<string, SourceImage | null> | undefined;
+function sourceImage(slug: string): SourceImage | undefined {
   if (!sourceImages) {
     try {
       sourceImages = JSON.parse(fs.readFileSync(SOURCE_IMAGES_FILE, 'utf8'));
@@ -201,8 +252,8 @@ function sourceImage(slug: string): string | undefined {
       sourceImages = {};
     }
   }
-  const src = sourceImages?.[slug]?.src;
-  return src && /^https:\/\//.test(src) ? src : undefined;
+  const entry = sourceImages?.[slug];
+  return entry?.src && /^https:\/\//.test(entry.src) ? entry : undefined;
 }
 
 let assigned: Map<string, string> | null = null;
@@ -232,5 +283,73 @@ export function postImage(post: DailyPost): PostImage {
   const ours: PostImage = { ...PHOTOS[key], ours: true };
   const remote = sourceImage(post.slug);
   if (!remote) return ours;
-  return { src: remote, alt: `Image from the ${post.sourceName} article`, credit: `Image: ${post.sourceName}`, remote: true, fallback: ours };
+  return {
+    src: remote.src,
+    alt: remote.alt ? noLongDashes(remote.alt) : `Image from the ${post.sourceName} article`,
+    caption: remote.caption ? noLongDashes(remote.caption) : undefined,
+    credit: `Image: ${post.sourceName}`,
+    remote: true,
+    fallback: ours,
+  };
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * The article template (Tomer, 2 Dec 2026): categories, tags, title tag, description, dates.
+ * --------------------------------------------------------------------------------------------- */
+
+function categoryFromTags(tags: string[]): NewsCategorySlug {
+  return CATEGORY_BY_TAG.find(([tag]) => tags.includes(tag))?.[1] ?? DEFAULT_CATEGORY;
+}
+
+export const postCategory = (p: DailyPost): NewsCategory => getCategory(p.category)!;
+
+/** Publication moment as ISO 8601 (UTC): the date, plus the time when it is known. */
+export const postPublishedIso = (p: DailyPost) => (p.time ? `${p.date}T${p.time}:00Z` : p.date);
+
+/** "2 Dec 2026", as on the article's byline and cards. */
+const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const formatPostDateShort = (p: DailyPost) => shortDate.format(new Date(postTime(p)));
+
+/** Reading time at 200 words a minute over everything the article page shows, at least 1 minute. */
+export function readMinutes(p: DailyPost): number {
+  const body = [p.title, p.dek, ...(p.keyTakeaways ?? []), p.summary, p.whyItMatters, p.whatsNext].filter(Boolean).join(' ');
+  return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
+}
+
+/** Words of a title, cut before `max` characters on a word boundary, never mid-word and with no dangling joiner. */
+function cutWords(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const words = text.slice(0, max + 1).split(' ');
+  words.pop();
+  while (words.length > 1 && /^(and|or|of|the|a|an|to|for|in|on|at|by|with|from|its|their)$/i.test(words[words.length - 1])) words.pop();
+  return words.join(' ').replace(/[\s,;:.]+$/, '');
+}
+
+/** The browser title: "[Short headline] | Agentic Finance", 60 characters at most. */
+export function postTitleTag(p: DailyPost): string {
+  const head = p.seoTitle ?? cutWords(p.title, TITLE_TAG_MAX - TITLE_SUFFIX.length);
+  return `${head}${TITLE_SUFFIX}`;
+}
+
+/** The meta description: the post's own, else its summary cut at a sentence or word (the SEO helper does the cut). */
+export const postDescription = (p: DailyPost) => p.metaDescription ?? p.summary;
+
+/** The tags of every published post, with how many posts carry each, most used first. */
+export function tagCounts(): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const p of getPosts()) for (const t of p.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+  return new Map([...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])));
+}
+
+export const postsInCategory = (slug: string) => getPosts().filter((p) => p.category === slug);
+export const postsWithTag = (tag: string) => getPosts().filter((p) => p.tags.includes(tag));
+
+/** "More from the news desk": the newest posts of the same category, topped up with the newest of the rest. */
+export function moreFromDesk(post: DailyPost, count = 4): DailyPost[] {
+  const others = getPosts().filter((p) => p.slug !== post.slug);
+  const same = others.filter((p) => p.category === post.category);
+  return [...same, ...others.filter((p) => p.category !== post.category)].slice(0, count);
+}
+
+/** The newest posts other than this one, for the sidebar list. */
+export const latestPosts = (post: DailyPost, count = 5) => getPosts().filter((p) => p.slug !== post.slug).slice(0, count);

@@ -25,21 +25,23 @@ export function Logo({ compact, className, onNavigate }: { compact?: boolean; cl
   );
 }
 
-const lockupSize = 'h-5 min-[360px]:h-6 sm:h-7 xl:h-6 2xl:h-8';
+// More & More, the producer, sits first and smaller; Agentic Finance, the event, is the larger mark.
+const producerSize = 'h-3 min-[360px]:h-3.5 sm:h-4 xl:h-3.5 2xl:h-[18px]';
+const eventSize = 'h-8 min-[360px]:h-9 sm:h-10 xl:h-9 2xl:h-11';
 const linkClass = 'shrink-0 rounded-sm transition-opacity hover:opacity-80';
 
-/** Header lockup: Agentic Finance and More & More at one height, in one gold. */
+/** Header lockup: More & More (smaller) on the left, then Agentic Finance (larger), in one gold. */
 export function BrandLockup({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-3 sm:gap-4">
-      <Link href="/" onClick={onNavigate} aria-label="Agentic Finance, home" className={linkClass}>
-        <BrandImg file={AGENTIC_GOLD} className={lockupSize} />
-      </Link>
-      <span aria-hidden className="h-6 w-px shrink-0 bg-gold/30 sm:h-7" />
+    <div className="flex shrink-0 items-center gap-2 min-[360px]:gap-3 sm:gap-4">
       <a href={externalLinks.moreAndMore} target="_blank" rel="noopener noreferrer" className={linkClass}>
-        <BrandImg file={MORE_AND_MORE_GOLD} className={lockupSize} />
+        <BrandImg file={MORE_AND_MORE_GOLD} className={producerSize} />
         <span className="sr-only">More &amp; More (opens in a new tab)</span>
       </a>
+      <span aria-hidden className="h-6 w-px shrink-0 bg-gold/30 sm:h-7" />
+      <Link href="/" onClick={onNavigate} aria-label="Agentic Finance, home" className={linkClass}>
+        <BrandImg file={AGENTIC_GOLD} className={eventSize} />
+      </Link>
     </div>
   );
 }

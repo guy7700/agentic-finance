@@ -170,13 +170,13 @@ export async function renderOgCard(card: OgCard): Promise<Buffer> {
         ) : null}
 
         <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: '56px 72px 48px' }}>
-          {/* Brand row: the event mark, a hairline, then the producer. */}
+          {/* Brand row: the producer (smaller), a hairline, then the event mark (larger). */}
           <div style={{ display: 'flex', alignItems: 'center' }}>
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-            <img src={brandMark.src} width={brandMark.width} height={brandMark.height} />
+            <img src={producer.src} width={producer.width} height={producer.height} />
             <div style={{ display: 'flex', width: 1, height: 44, margin: '0 26px', background: 'rgba(209,182,121,0.45)' }} />
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-            <img src={producer.src} width={producer.width} height={producer.height} />
+            <img src={brandMark.src} width={brandMark.width} height={brandMark.height} />
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', flexGrow: 1, width: textWidth, paddingBottom: 34 }}>

@@ -9,7 +9,7 @@ import { Img } from '../ui/Img';
  * (user, 1 Dec 2026): a gold frame, a full-colour portrait, the date and the first paragraph
  * of the biography, where past speakers get small greyscale portraits.
  */
-export function EventSpeakerCard({ speaker: s, label, wide }: { speaker: Speaker; label: string; wide?: boolean }) {
+export function EventSpeakerCard({ speaker: s, wide }: { speaker: Speaker; wide?: boolean }) {
   const intro = s.bio?.split('\n\n')[0];
   return (
     <article
@@ -31,17 +31,14 @@ export function EventSpeakerCard({ speaker: s, label, wide }: { speaker: Speaker
       </div>
       <div className="relative flex flex-col p-7 sm:p-9">
         {/* The company logo sits in the card's top-right corner (user, 1 Dec 2026). */}
-        <div className="flex items-start justify-between gap-4">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-bright">
-            <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-            {label}
-          </span>
-          {s.logo ? (
+        {/* No "Speaker · City Year" pill: the section heading already says it (user, 3 Dec 2026). */}
+        {s.logo ? (
+          <div className="flex justify-end">
             <span className="relative block h-7 w-36 shrink-0 sm:h-9 sm:w-48">
               <Img src={s.logo} alt={s.organization} fill sizes="192px" className="object-contain object-right" />
             </span>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
         <h3 className="display-tight mt-5 text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] transition-colors group-hover:text-gold">
           <Link href={`/speakers/${s.slug}`} className="after:absolute after:inset-0 focus-visible:outline-offset-4">
             {s.name}

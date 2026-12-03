@@ -284,7 +284,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
               <ul className={eventSpeakers.length > 1 ? 'mt-12 grid gap-6 lg:grid-cols-2' : 'mt-12 max-w-5xl'}>
                 {eventSpeakers.map((s) => (
                   <li key={s.slug} className="reveal">
-                    <EventSpeakerCard speaker={s} label={`Speaker · ${event.city} ${event.startsAt.slice(0, 4)}`} wide={eventSpeakers.length === 1} />
+                    <EventSpeakerCard speaker={s} wide={eventSpeakers.length === 1} />
                   </li>
                 ))}
               </ul>

@@ -12,8 +12,10 @@
 export type NewsCategory = {
   slug: string;
   label: string;
-  /** One line for the category page. */
+  /** One line for the category page, under its H1 (unique to the category). */
   description: string;
+  /** The category page's meta description, 140 to 155 characters (Tomer's index brief: one per category). */
+  metaDescription: string;
 };
 
 export const CATEGORIES = [
@@ -21,26 +23,36 @@ export const CATEGORIES = [
     slug: 'payments-commerce',
     label: 'Payments & Commerce',
     description: 'AI agents that pay, shop and check out: cards, wallets, checkout and the merchants who accept them.',
+    metaDescription:
+      'Daily news on AI agents that pay, shop and check out: cards, wallets, agentic checkout and merchants. Each story with our summary and a link to the source.',
   },
   {
     slug: 'regulation-policy',
     label: 'Regulation & Policy',
     description: 'How regulators, central banks and industry groups set the rules for AI agents in finance.',
+    metaDescription:
+      'Daily news on how regulators, central banks and industry groups set the rules for AI agents in finance. Each story with our summary and the source.',
   },
   {
     slug: 'banking',
     label: 'Banking',
     description: 'Banks, card issuers and processors putting AI agents to work, and what it changes for them.',
+    metaDescription:
+      'Daily news on banks, card issuers and processors putting AI agents to work, and what it changes for them. Each story with our summary and the source.',
   },
   {
     slug: 'identity-trust',
     label: 'Identity & Trust',
     description: 'Verifying AI agents: know your agent, consent, authority and the trust layers behind them.',
+    metaDescription:
+      'Daily news on verifying AI agents: know your agent, consent, authority and the trust layers behind them. Each story with our summary and the source.',
   },
   {
     slug: 'markets-trading',
     label: 'Markets & Trading',
     description: 'AI agents in trading, investing, tokenised assets and capital markets.',
+    metaDescription:
+      'Daily news on AI agents in trading, investing, tokenised assets and capital markets. Each story with our summary, why it matters and a link to the source.',
   },
 ] as const satisfies readonly NewsCategory[];
 
@@ -166,3 +178,10 @@ export function tagLabel(slug: string): string {
 
 /** Tag pages with fewer articles than this are kept out of search (noindex, follow). */
 export const TAG_INDEX_MIN = 3;
+
+/** The news index's title tag and meta description (Tomer's index brief, 2 Dec 2026). */
+export const NEWS_INDEX_TITLE = 'Agentic Finance News: AI Agents in Payments & Banking';
+export const NEWS_INDEX_DESCRIPTION =
+  'Daily news on AI agents in finance: payments, banking, regulation and markets. Each story with a summary, why it matters and a link to the source.';
+/** The line under the index's H1. */
+export const NEWS_INDEX_INTRO = 'AI agents in payments, banking, regulation and markets. Every story with a summary, why it matters and a link to the source.';

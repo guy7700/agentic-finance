@@ -84,6 +84,8 @@ function parse(file: string): DailyPost {
   const slug = text(file, entry, 'slug', 90);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(file, '"slug" must be lowercase words joined by hyphens');
   if (RESERVED_SLUGS.includes(slug)) fail(file, `"${slug}" is reserved for a news page (${RESERVED_SLUGS.join(', ')})`);
+  // Numbers are the monthly archive's years (/live/news/2026/12/).
+  if (/^\d+$/.test(slug)) fail(file, '"slug" must contain a word, not only digits (numbers are the archive years)');
   const date = text(file, entry, 'date', 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) fail(file, '"date" must be YYYY-MM-DD');
   const sourceUrl = text(file, entry, 'sourceUrl', 600);
@@ -353,3 +355,32 @@ export function moreFromDesk(post: DailyPost, count = 4): DailyPost[] {
 
 /** The newest posts other than this one, for the sidebar list. */
 export const latestPosts = (post: DailyPost, count = 5) => getPosts().filter((p) => p.slug !== post.slug).slice(0, count);
+
+/* ------------------------------------------------------------------------------------------------
+ * The news index (Tomer's index brief, 2 Dec 2026): editor's picks and the monthly archive.
+ * --------------------------------------------------------------------------------------------- */
+
+/**
+ * The desk's picks: each day's lead story (rank 1, the Wire's top pick), newest first. Shown where
+ * the index brief has "Popular articles": the site has no readership figures (no analytics yet), so
+ * the list is the desk's own ranking and says so.
+ */
+export const editorsPicks = (count = 5) => getPosts().filter((p) => p.rank === 1).slice(0, count);
+
+export type ArchiveMonth = { year: string; month: string; label: string; href: string; count: number };
+const monthLabel = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** Months with published posts, newest first: /live/news/<year>/<month>/. */
+export function archiveMonths(): ArchiveMonth[] {
+  const months = new Map<string, ArchiveMonth>();
+  for (const p of getPosts()) {
+    const [year, month] = p.date.split('-');
+    const key = `${year}-${month}`;
+    const m = months.get(key);
+    if (m) m.count += 1;
+    else months.set(key, { year, month, label: monthLabel.format(new Date(`${key}-01T00:00:00Z`)), href: `/live/news/${year}/${month}`, count: 1 });
+  }
+  return [...months.values()].sort((a, b) => `${b.year}${b.month}`.localeCompare(`${a.year}${a.month}`));
+}
+
+export const postsInMonth = (year: string, month: string) => getPosts().filter((p) => p.date.startsWith(`${year}-${month}-`));

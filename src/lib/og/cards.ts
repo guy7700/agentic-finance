@@ -6,8 +6,8 @@ import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { trackRecord } from '@/data/about';
 import { companySlug } from '@/lib/companies';
 import { profiledSpeakers, speakerAppearances } from '@/lib/content';
-import { CATEGORIES, tagLabel } from '@/data/news-taxonomy';
-import { blogPageCount, formatPostDate, getPosts, postsInCategory, tagCounts } from '@/lib/daily';
+import { CATEGORIES, NEWS_INDEX_INTRO, tagLabel } from '@/data/news-taxonomy';
+import { archiveMonths, blogPageCount, formatPostDate, getPosts, postsInCategory, tagCounts } from '@/lib/daily';
 
 /**
  * The share card (Open Graph image) of every page, 1200 × 630. Each card is
@@ -55,9 +55,9 @@ function staticCards(): OgCard[] {
   };
   const blog: Omit<OgCard, 'path'> = {
     eyebrow: 'Today in agentic finance',
-    title: 'AI agents in finance,',
-    accent: 'one story a day.',
-    subtitle: 'Our own summary of each story, why it matters, and a link to the original.',
+    title: 'Agentic Finance',
+    accent: 'News.',
+    subtitle: NEWS_INDEX_INTRO,
   };
 
   return [
@@ -368,7 +368,7 @@ function partnerCaseCards(): OgCard[] {
 }
 
 function blogCards(): OgCard[] {
-  const listing = { title: 'AI agents in finance,', accent: 'one story a day.', subtitle: 'Our own summary of each story, why it matters, and a link to the original.' };
+  const listing = { title: 'Agentic Finance', accent: 'News.', subtitle: NEWS_INDEX_INTRO };
   return [
     ...getPosts().map((p) => ({
       path: `/live/news/${p.slug}`,
@@ -379,6 +379,7 @@ function blogCards(): OgCard[] {
     })),
     ...CATEGORIES.filter((c) => postsInCategory(c.slug).length).map((c) => ({ path: `/live/news/category/${c.slug}`, eyebrow: `News · ${c.label}`, ...listing })),
     ...[...tagCounts().keys()].map((t) => ({ path: `/live/news/tag/${t}`, eyebrow: `News · ${tagLabel(t)}`, ...listing })),
+    ...archiveMonths().map((m) => ({ path: m.href, eyebrow: `News · ${m.label}`, ...listing })),
     {
       path: '/live/news/about',
       eyebrow: 'News · About',

@@ -19,6 +19,10 @@ type PageMetaInput = {
   exactTitle?: boolean;
   /** News articles: Open Graph article fields, and large image previews in search. */
   article?: { publishedTime: string; modifiedTime: string; section: string; tags: string[] };
+  /** Large image previews in search (news listings, Tomer's index brief); articles always get them. */
+  largeImages?: boolean;
+  /** RSS feeds the page announces, as <link rel="alternate" type="application/rss+xml">. */
+  feeds?: { title: string; path: string }[];
 };
 
 /** Search engines cut titles near 60 characters and descriptions near 155. */
@@ -51,7 +55,7 @@ export function ogImage(card: OgCard) {
 }
 
 /** Consistent per-page metadata: canonical, Open Graph and Twitter cards. */
-export function pageMetadata({ title, description, path, socialTitle, type = 'website', noindex, exactTitle, article }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, socialTitle, type = 'website', noindex, exactTitle, article, largeImages, feeds }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const desc = clamp(description, DESCRIPTION_MAX);
   const shown = exactTitle ? title : shownTitle(title);
@@ -63,7 +67,10 @@ export function pageMetadata({ title, description, path, socialTitle, type = 'we
     // The layout's title template would add the suffix again, so the finished title is passed as absolute.
     title: { absolute: shown },
     description: desc,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(feeds?.length ? { types: { 'application/rss+xml': feeds.map((f) => ({ title: f.title, url: absoluteUrl(f.path) })) } } : {}),
+    },
     openGraph: {
       title: share,
       description: desc,
@@ -77,7 +84,7 @@ export function pageMetadata({ title, description, path, socialTitle, type = 'we
     ...(noindex
       ? { robots: { index: false, follow: true } }
       : // Only while the site is open to search engines (the layout's robots tag says no otherwise).
-        article && site.allowIndexing
+        (article || largeImages) && site.allowIndexing
         ? { robots: { index: true, follow: true, 'max-image-preview': 'large' } }
         : {}),
   };

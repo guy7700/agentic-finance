@@ -47,7 +47,18 @@ export function PostPhoto({
   if (!img.remote || failed) {
     const own = img.remote ? img.fallback : img;
     if (!own) return null;
-    return <Img src={own.src} alt={describe ? own.alt : ''} fill sizes={sizes} preload={preload} position={own.position} className={className} />;
+    return (
+      <Img
+        src={own.src}
+        alt={describe ? own.alt : ''}
+        fill
+        sizes={sizes}
+        preload={preload}
+        fetchPriority={preload ? 'high' : undefined}
+        position={own.position}
+        className={className}
+      />
+    );
   }
 
   return (
@@ -58,6 +69,7 @@ export function PostPhoto({
         src={img.src}
         alt={describe ? img.alt : ''}
         loading={preload ? 'eager' : 'lazy'}
+        fetchPriority={preload ? 'high' : undefined}
         decoding="async"
         referrerPolicy="no-referrer-when-downgrade"
         onError={() => setFailed(true)}

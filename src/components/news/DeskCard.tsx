@@ -4,7 +4,8 @@ import { formatPostDateShort, postCategory, postImage, readMinutes, type DailyPo
 
 /**
  * A card in "More from the news desk" (Tomer's template): picture, category, headline (h3), then
- * date, source and reading time. The picture's alt text is the article's headline (SEO brief).
+ * date, source and reading time. The picture's alt text is the article's headline, a publisher's picture
+ * carries its credit, and the category links to its page (SEO briefs).
  */
 export function DeskCard({ post }: { post: DailyPost }) {
   const img = postImage(post);
@@ -15,11 +16,17 @@ export function DeskCard({ post }: { post: DailyPost }) {
         <PostPhoto
           img={withHeadline}
           describe
+          credit="bottom-right"
           sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
           className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
         />
       </div>
-      <p className="eyebrow mt-4 !text-[10px]">{postCategory(post).label}</p>
+      <Link
+        href={`/live/news/category/${postCategory(post).slug}`}
+        className="eyebrow relative z-[2] mt-4 self-start !text-[10px] transition-colors hover:text-paper"
+      >
+        {postCategory(post).label}
+      </Link>
       <h3 className="mt-2 text-[17px] font-medium leading-snug">
         <Link href={`/live/news/${post.slug}`} className="transition-colors after:absolute after:inset-0 group-hover:text-gold">
           {post.title}

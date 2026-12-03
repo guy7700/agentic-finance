@@ -39,6 +39,7 @@
 /live/news/meta-muse-fca-sandbox-test
 /live/news/category/payments-commerce
 /live/news/tag/agentic-payments
+/live/news/2026/12
 /live/news/about
 /live/spaces
 /live/webinars

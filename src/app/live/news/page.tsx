@@ -1,28 +1,33 @@
 import type { Metadata } from 'next';
-import { BlogList } from '@/components/blog/BlogList';
-import { LiveNav } from '@/components/live/LiveNav';
-import { PageHero } from '@/components/ui/PageHero';
+import { NewsIndex, todayLine } from '@/components/news/NewsIndex';
+import { NEWS_INDEX_DESCRIPTION, NEWS_INDEX_INTRO, NEWS_INDEX_TITLE } from '@/data/news-taxonomy';
+import { BLOG_PAGE_SIZE, blogPageCount, getPosts } from '@/lib/daily';
+import { NEWS_FEED_PATH } from '@/lib/news-feed';
 import { pageMetadata } from '@/lib/seo';
 
-// No RSS feed: Tal's feedback (24 Nov 2026) removed /rss.xml.
+/** The news index (Tomer's index redesign and SEO brief, 2 Dec 2026). The RSS feed is back at Tomer's request (Guy, 2 Dec 2026). */
 export const metadata: Metadata = pageMetadata({
-  title: 'AI agents in finance: daily news',
-  description: 'One story a day on AI agents in finance: banking, payments, trading and markets. Our summary, why it matters, and a link to the source.',
+  title: NEWS_INDEX_TITLE,
+  exactTitle: true,
+  description: NEWS_INDEX_DESCRIPTION,
   path: '/live/news',
+  largeImages: true,
+  feeds: [{ title: 'Agentic Finance News', path: NEWS_FEED_PATH }],
 });
 
-export default function BlogPage() {
+export default function NewsIndexPage() {
   return (
-    <>
-      <PageHero
-        size="md"
-        crumbs={[{ label: 'Live', href: '/live' }, { label: 'News' }]}
-        eyebrow="Today in agentic finance"
-        title="AI agents in finance, one story a day."
-        lede="Our own summary of each story, why it matters, and a link to the original."
-        footer={<LiveNav current="news" />}
-      />
-      <BlogList page={1} />
-    </>
+    <NewsIndex
+      path="/live/news"
+      crumbs={[{ label: 'Live', href: '/live' }, { label: 'News' }]}
+      eyebrow={todayLine()}
+      title="Agentic Finance News"
+      intro={NEWS_INDEX_INTRO}
+      description={NEWS_INDEX_DESCRIPTION}
+      posts={getPosts().slice(0, BLOG_PAGE_SIZE)}
+      currentTopic="all"
+      categorySections
+      pager={{ page: 1, pages: blogPageCount() }}
+    />
   );
 }

@@ -90,10 +90,9 @@ Never publish a Wire article's `angle` field: it holds internal outreach notes. 
 
 1. reads that day's brief from the Wire's database (read-only) and its first 1 to 3 `top` articles;
 2. skips a story whose link is already on the site, and never reuses a slug;
-3. writes one post per story: our own headline, the Wire's `summary`, a one-sentence `whyItMatters` drawn only from the summary and the brief, the publication name, the link, two tags from a fixed list, and `rank` from the brief's order. Never the `angle` field;
-   (The task's prompt predates the article template of 2 Dec 2026: until it is updated to write `category`, `dek`, `keyTakeaways`, `seoTitle`, `metaDescription`, `time` and 8 to 10 tags, its posts still build, filed by their tags, with no Key takeaways box and a title tag cut from the headline.)
-4. checks each file against the build's rules, then commits it straight to `main` through the GitHub API (it never touches a local checkout);
-5. waits for the deploy, deletes its own post if the build fails, and checks the post answers on `/live/news/<slug>/` and the rank-1 title shows on the home page.
+3. writes one post per story in the article template's format (updated 2 Dec 2026, approved by Guy): our own headline, short slug, the UTC date and time of publishing, one `category`, a `dek`, three `keyTakeaways`, the Wire's `summary`, a one-sentence `whyItMatters` drawn only from the summary and the brief, the publication name, the link, 8 to 10 tags from `TAGS` in `src/data/news-taxonomy.ts` (a new slug only when its label spells the name right), `seoTitle`, `metaDescription` and `rank` from the brief's order. Never the `angle` field;
+4. checks each file against the build's rules (its own check script also enforces the template's lengths, the category list and exactly 3 takeaways), then commits it straight to `main` through the GitHub API (it never touches a local checkout);
+5. waits for the deploy, deletes its own post if the build fails, and checks the post answers on `/live/news/<slug>/` and the rank-1 title shows on the home page. Its report names any new tag slugs and names it left out, so they can be added to `TAGS`.
 
 With no brief for the day, it publishes nothing. It runs while the Claude app is open (a missed run starts when the app next opens), in Auto mode. To pause it, turn it off under Scheduled in the app's sidebar; to change what it writes, edit the task there. The website itself makes no AI calls, so the old `scripts/latest-article.mjs` and its ANTHROPIC_API_KEY secret are gone for good.
 

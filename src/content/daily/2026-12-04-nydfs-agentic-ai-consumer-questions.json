@@ -1,0 +1,30 @@
+{
+  "title": "New York regulator asks how consumers use AI agents to trade, shop and get advice",
+  "slug": "nydfs-agentic-ai-consumer-questions",
+  "date": "2026-12-04",
+  "time": "09:18",
+  "category": "regulation-policy",
+  "dek": "The Department of Financial Services posed 26 questions on authorization, audit trails, fraud, prompt injection and cybersecurity, with answers due 16 February 2027.",
+  "keyTakeaways": [
+    "New York's Department of Financial Services asked regulated firms and other stakeholders how consumers use AI agents for trades, purchases and financial advice.",
+    "Its 26 questions cover authorization and audit trails, fraud and prompt injection, cybersecurity, and open versus proprietary agents.",
+    "Responses are due 16 February 2027, and DFS says they will inform possible supervisory and regulatory action."
+  ],
+  "summary": "New York's financial regulator asked regulated firms and other stakeholders how consumers use AI agents for trades, purchases and financial advice, in 26 questions on authorization and audit trails, fraud and prompt injection, cybersecurity and open versus proprietary agents. Responses are due 16 February 2027 and DFS says they will inform possible supervisory and regulatory action.",
+  "whyItMatters": "New York joins the FCA and MAS in moving from guidance to questions with deadlines, asking firms to show how an agent's actions are authorised and audited before any new rules.",
+  "sourceName": "NYDFS",
+  "sourceUrl": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI",
+  "tags": [
+    "united-states",
+    "regulation",
+    "ai-agents",
+    "trading",
+    "fraud",
+    "security",
+    "compliance",
+    "accountability"
+  ],
+  "seoTitle": "NYDFS asks how consumers use AI agents",
+  "metaDescription": "New York's DFS asked firms how consumers use AI agents to trade, buy and get advice, with answers due 16 Feb 2027. Its findings may shape future rules.",
+  "rank": 1
+}

@@ -1,0 +1,29 @@
+{
+  "title": "OCBC blocks third-party AI agents, including Meta's Muse, in Singapore",
+  "slug": "ocbc-blocks-meta-muse-ai-agents",
+  "date": "2026-12-08",
+  "time": "11:04",
+  "category": "banking",
+  "dek": "The block followed a test in which an agent reached the bank's login page and asked for credentials, as DBS and UOB also weigh in.",
+  "keyTakeaways": [
+    "OCBC has blocked third-party AI agents, Meta's Muse among them.",
+    "The move came after a test agent reached OCBC's login page and asked for credentials.",
+    "DBS says banks need to revisit their terms, while UOB stresses consent and auditability."
+  ],
+  "summary": "OCBC has blocked third-party agents including Meta's Muse after a test reached its login page and asked for credentials. DBS says banks must revisit their terms and UOB stresses consent and auditability.",
+  "whyItMatters": "OCBC joins the banks walling agents out, and DBS's call to revisit bank terms points to the open question of how customer agreements should treat agents.",
+  "sourceName": "People Matters SEA",
+  "sourceUrl": "https://sea.peoplemattersglobal.com/news/ai-and-emerging-tech/ocbc-dbs-and-uob-tighten-banking-security-as-ai-agents-act-independently-53771",
+  "tags": [
+    "meta",
+    "muse",
+    "singapore",
+    "banking",
+    "ai-agents",
+    "security",
+    "consent"
+  ],
+  "seoTitle": "OCBC blocks Meta's Muse and other agents",
+  "metaDescription": "OCBC has blocked third-party AI agents including Meta's Muse after a test agent asked for login details. DBS and UOB point to bank terms and consent.",
+  "rank": 2
+}

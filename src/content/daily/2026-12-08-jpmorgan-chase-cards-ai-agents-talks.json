@@ -1,0 +1,30 @@
+{
+  "title": "JPMorgan reported in talks to link AI agent apps directly to Chase cards",
+  "slug": "jpmorgan-chase-cards-ai-agents-talks",
+  "date": "2026-12-08",
+  "time": "11:04",
+  "category": "banking",
+  "dek": "The reported setup would let agents pay with Chase cards without seeing card numbers, weeks after the bank blocked agents from using them.",
+  "keyTakeaways": [
+    "JPMorgan is reported to be talking with AI companies about connecting agent apps directly to Chase cards.",
+    "The link would work without exposing card numbers to the agents.",
+    "The report comes from a single source, follows a 14 Nov block on agents using Chase cards, and its terms are not confirmed."
+  ],
+  "summary": "JPMorgan is reported to be in talks with AI companies to link agent apps directly to Chase cards, without exposing card numbers. It follows the bank's 14 Nov block on agents using Chase cards; the report is single-sourced and terms are unconfirmed.",
+  "whyItMatters": "Banks are splitting between walling agents out and negotiating controlled access, and a move by JPMorgan toward the second path puts liability terms at the centre for card issuers.",
+  "sourceName": "DigitalToday",
+  "sourceUrl": "https://www.digitaltoday.co.kr/en/view/136121/jpmorgan-pursues-direct-card-payment-links-for-ai-agents",
+  "tags": [
+    "jp-morgan",
+    "chase",
+    "card-issuers",
+    "cards",
+    "ai-agents",
+    "agentic-payments",
+    "banking",
+    "payments"
+  ],
+  "seoTitle": "JPMorgan in talks on Chase agent cards",
+  "metaDescription": "JPMorgan is reported to be in talks to link AI agent apps to Chase cards without exposing card numbers, weeks after it blocked agents from using them.",
+  "rank": 1
+}

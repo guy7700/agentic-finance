@@ -1,0 +1,21 @@
+{
+  "title": "DataVisor launches a tool that tells banks when an AI agent is running a session",
+  "slug": "datavisor-agentic-detection-banks",
+  "date": "2026-12-09",
+  "time": "09:03",
+  "category": "identity-trust",
+  "dek": "Its Agentic Detection also names the family of agent involved, and DataVisor says it tested it against Claude, ChatGPT and Meta Muse.",
+  "keyTakeaways": [
+    "DataVisor has launched Agentic Detection, which flags when an AI agent is driving a banking session.",
+    "The tool also identifies which family of agent is involved, and DataVisor says it tested it against Claude, ChatGPT and Meta Muse.",
+    "The launch comes as JPMorgan weighs opening its cards to AI agents, a sign that agent detection is moving into the fraud stack."
+  ],
+  "summary": "DataVisor launched Agentic Detection, which flags when an AI agent is driving a banking session and which agent family it is, and says it tested it against Claude, ChatGPT and Meta Muse. It is a vendor release rewritten by the outlet, but it shows agent detection moving into the fraud stack just as JPMorgan weighs opening cards to agents.",
+  "whyItMatters": "Whether banks wall agents out or negotiate controlled access, they first need to tell an agent from a customer, and that check is now arriving inside the fraud tools they already use.",
+  "sourceName": "Help Net Security",
+  "sourceUrl": "https://www.helpnetsecurity.com/2026/12/08/datavisor-agentic-detection/",
+  "tags": ["jp-morgan", "meta", "claude", "chatgpt", "muse", "ai-agents", "fraud", "banking", "security", "cards"],
+  "seoTitle": "DataVisor launches AI agent detection",
+  "metaDescription": "DataVisor launched Agentic Detection, which flags when an AI agent drives a banking session, as agent detection moves into banks' fraud tools.",
+  "rank": 1
+}

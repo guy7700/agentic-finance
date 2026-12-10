@@ -281,7 +281,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                 }
                 action={<ButtonLink href="/speakers/nominate">Nominate a speaker</ButtonLink>}
               />
-              <ul className={eventSpeakers.length > 1 ? 'mt-12 grid gap-6 lg:grid-cols-2' : 'mt-12 max-w-5xl'}>
+              <ul className={eventSpeakers.length > 1 ? 'mt-12 grid auto-rows-fr gap-6 lg:grid-cols-2' : 'mt-12 max-w-5xl'}>
                 {eventSpeakers.map((s) => (
                   <li key={s.slug} className="reveal">
                     <EventSpeakerCard speaker={s} wide={eventSpeakers.length === 1} />

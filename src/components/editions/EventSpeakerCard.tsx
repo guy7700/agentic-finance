@@ -14,7 +14,7 @@ export function EventSpeakerCard({ speaker: s, wide }: { speaker: Speaker; wide?
   return (
     <article
       className={cn(
-        'edge-gold group relative grid overflow-hidden rounded-2xl border border-gold/55 bg-ink-card transition-colors duration-500 hover:border-gold',
+        'edge-gold group relative grid h-full overflow-hidden rounded-2xl border border-gold/55 bg-ink-card transition-colors duration-500 hover:border-gold',
         wide ? 'sm:grid-cols-[minmax(0,320px)_minmax(0,1fr)]' : 'sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)]',
       )}
     >

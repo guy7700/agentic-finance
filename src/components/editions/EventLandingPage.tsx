@@ -75,6 +75,15 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
         <div className="absolute inset-0 -z-10 bg-ink-deep">
           {event.heroVideo ? (
             <AmbientVideo src={event.heroVideo.src} allScreens className="absolute inset-0 h-full w-full opacity-55" />
+          ) : event.heroYouTube ? (
+            <>
+              <div className="absolute inset-0 lg:hidden">
+                <Img src={event.image.src} alt="" fill sizes="100vw" position={event.image.position} className="object-cover opacity-55" />
+              </div>
+              <div className="absolute inset-0 opacity-55">
+                <YouTubeBackground id={event.heroYouTube.id} title={event.heroYouTube.title} className="absolute inset-0" />
+              </div>
+            </>
           ) : (
             <Img src={event.image.src} alt="" fill preload sizes="100vw" position={event.image.position} className="object-cover opacity-55" />
           )}

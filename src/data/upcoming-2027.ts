@@ -41,6 +41,8 @@ export type Upcoming2027 = {
   cardImage?: ImageAsset;
   /** A silent looping film behind the hero, in place of `image` there. */
   heroVideo?: { src: string };
+  /** A muted, looping YouTube film behind the hero on wide screens, in place of `image` there (phones keep the photo). */
+  heroYouTube?: { id: string; title: string };
   /** Our day: ISO start and end with the local offset, and the local zone's short name. */
   startsAt: string;
   endsAt: string;
@@ -147,6 +149,7 @@ export const upcoming2027: Upcoming2027[] = [
     positioning:
       'Consensus Miami gathers the US digital-asset industry, its investors and its policymakers. Miami is the room for the institutions and builders taking agentic finance to American markets.',
     image: { src: '/assets/events/miami.jpg', alt: 'The Miami waterfront skyline at sunset' },
+    heroYouTube: { id: 'mEU1btCYBbo', title: 'Consensus 2026 Miami, Day 1 recap (CoinDesk)' },
     startsAt: '2027-05-03T16:00:00-04:00',
     endsAt: '2027-05-03T20:00:00-04:00',
     tz: 'EDT',

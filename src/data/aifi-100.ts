@@ -1,6 +1,6 @@
 /**
  * AiFi 100, provisional December 2026 edition (released 10 Dec 2026). Generated from the published
- * workbook public/research/2026-q4/aifi-100-dec-2026.xlsx (Index tab); do not edit by hand.
+ * AiFi_100.xlsx workbook (Index tab), which is not published on the site; do not edit by hand.
  * Scores are out of 10, unrounded: the page rounds to one decimal, as the directory does.
  * tie: known event relationship with Agentic Finance or its producer (workbook "AF link"); null = unconfirmed.
  */

@@ -1,7 +1,8 @@
 /**
  * The Index (Tal's review, 26 Nov 2026): three initiatives, the AiFi 100, the Industry Map and
  * Quarterly Reports. First release 10 Dec 2026 (published on the site 13 Dec 2026, user): the Q4 2026
- * report, the Agentic AI Industry Map, the AiFi 100 directory and its workbook. The AiFi 100 replaces
+ * report, the Agentic AI Industry Map and the AiFi 100 directory. The XLSX workbook is not published on
+ * the site (user, 13 Dec 2026). The AiFi 100 replaces
  * the name "Agentic Finance 100" (user, 13 Dec 2026). It is ranked by Agentic Finance from public
  * evidence; no institution, company or research council rates it, so never describe it as ranked by
  * a consortium. Copy follows the files' own wording.
@@ -14,7 +15,6 @@ export const researchFiles = {
   map: '/research/2026-q4/m-3b1533470421/agentic-ai-industry-map-q4-2026.pdf',
   mapImage: '/images/research/agentic-ai-industry-map-q4-2026.webp',
   directory: '/research/2026-q4/aifi-100-directory-dec-2026.pdf',
-  workbook: '/research/2026-q4/aifi-100-dec-2026.xlsx',
 };
 
 export const aifiMethod = [

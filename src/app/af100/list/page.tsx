@@ -36,14 +36,11 @@ export default function AifiListPage() {
             <div>
               <p className="mono-label text-gold">Provisional edition · 10 December 2026</p>
               <p className="mt-2 text-lg font-semibold">Every profile, score and source.</p>
-              <p className="mt-1 text-muted">The directory has a page per ten companies with links to the evidence. The workbook holds all 900 ratings.</p>
+              <p className="mt-1 text-muted">The directory has a page per ten companies, with links to the evidence behind each profile.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={researchFiles.directory} file download icon="download">
                 Directory (PDF)
-              </ButtonLink>
-              <ButtonLink href={researchFiles.workbook} file download icon="download" variant="outline">
-                Workbook (XLSX)
               </ButtonLink>
             </div>
           </div>

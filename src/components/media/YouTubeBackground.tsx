@@ -9,7 +9,8 @@ import { cn } from '@/lib/cn';
  * Data Saver on, or are on a narrow screen: they keep the poster photo.
  * Uses the privacy-enhanced domain, like the site's other YouTube embeds.
  * It stays invisible until YouTube reports that the film is playing, and hides
- * again if it pauses or ends, so YouTube's play button and end screen never show.
+ * at once in any other state (buffering, paused, ended), so YouTube's spinner,
+ * play button and end screen never show.
  */
 export function YouTubeBackground({ id, title, className }: { id: string; title: string; className?: string }) {
   const [active, setActive] = useState(false);
@@ -45,9 +46,12 @@ export function YouTubeBackground({ id, title, className }: { id: string; title:
         msg.event === 'onStateChange' ? msg.info : msg.event === 'infoDelivery' ? (msg.info as { playerState?: number } | null)?.playerState : undefined;
       if (typeof state !== 'number') return;
       if (state === 1) {
-        // Let YouTube's title overlay clear before fading in.
-        if (timer === undefined) timer = window.setTimeout(() => setPlaying(true), 1500);
-      } else if (state === 0 || state === 2 || state === -1) {
+        // YouTube shows its title and back / pause / next buttons over the film for about
+        // four seconds after playback starts, even with controls off: wait them out.
+        if (timer === undefined) timer = window.setTimeout(() => setPlaying(true), 5000);
+      } else {
+        // Anything but playing (buffering, cued, paused, ended, unstarted) can put YouTube's
+        // spinner or play button in the middle of the frame: hide at once.
         window.clearTimeout(timer);
         timer = undefined;
         setPlaying(false);
@@ -79,7 +83,7 @@ export function YouTubeBackground({ id, title, className }: { id: string; title:
     origin: window.location.origin,
   });
   return (
-    <div aria-hidden className={cn('pointer-events-none overflow-hidden transition-opacity duration-1000', playing ? 'opacity-100' : 'opacity-0', className)}>
+    <div aria-hidden className={cn('pointer-events-none overflow-hidden transition-opacity', playing ? 'opacity-100 duration-1000' : 'opacity-0 duration-0', className)}>
       {/* Cover the box at 16:9, then overscan by 20% so YouTube's title bar and corner logo sit outside the frame. */}
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params.toString()}`}

@@ -103,6 +103,7 @@ export const upcoming2027: Upcoming2027[] = [
     positioning:
       'EthCC, Europe’s largest Ethereum conference, comes to Cannes in April. The room where the teams building on-chain infrastructure meet the institutions that will put agents to work on it.',
     image: { src: '/assets/events/cannes.jpg', alt: 'Yachts in the harbour at Cannes, with the Mediterranean coast behind' },
+    heroYouTube: { id: 'Q7TzZqKzbrA', title: 'EthCC[9] Aftermovie (Ethereum France)' },
     startsAt: '2027-04-13T16:00:00+02:00',
     endsAt: '2027-04-13T20:00:00+02:00',
     tz: 'CEST',

@@ -99,9 +99,9 @@ function staticCards(): OgCard[] {
     })),
 
     { path: '/af100', eyebrow: 'Index', title: 'Research on', accent: 'agentic finance.', subtitle: 'AiFi 100 · Industry Map · Quarterly Reports' },
-    { path: '/af100/list', eyebrow: 'Index', title: 'AiFi 100.', subtitle: '100 companies across 15 roles, ranked on public evidence.' },
-    { path: '/af100/map', eyebrow: 'Index', title: 'Industry Map.', subtitle: 'Five functions, fifteen roles, 100 companies.' },
-    { path: '/af100/reports', eyebrow: 'Index', title: 'Quarterly Reports.', subtitle: 'The State of Agentic Finance, Q4 2026.' },
+    { path: '/af100/list', eyebrow: 'Index', title: 'AiFi 100.', subtitle: '100 companies, ranked on public evidence. Out 1 January 2027.' },
+    { path: '/af100/map', eyebrow: 'Index', title: 'Industry Map.', subtitle: 'Who does what in agentic finance. Out 1 January 2027.' },
+    { path: '/af100/reports', eyebrow: 'Index', title: 'Quarterly Reports.', subtitle: 'The State of Agentic Finance, Q4 2026. Out 1 January 2027.' },
     { path: '/privacy', eyebrow: 'Legal', title: 'Privacy.' },
     { path: '/terms', eyebrow: 'Legal', title: 'Terms & Conditions.' },
     {

@@ -41,7 +41,7 @@ export default function IndexOverviewPage() {
                   <span className="text-2xl font-semibold group-hover:text-gold">{i.title}</span>
                   <span className="leading-relaxed text-muted">{i.body}</span>
                   <span className="mt-auto inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
-                    Open <Icon name="arrow-right" size={14} className="transition-transform group-hover:translate-x-1" />
+                    Join the waitlist <Icon name="arrow-right" size={14} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
               </li>

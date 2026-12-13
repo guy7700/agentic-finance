@@ -49,7 +49,7 @@ export function SiteHeader() {
     index: {
       kicker: 'Index',
       title: 'AiFi 100',
-      text: '100 companies in agentic finance, ranked on the public evidence. Provisional December 2026 edition.',
+      text: '100 companies in agentic finance, ranked on the public evidence. Out 1 January 2027.',
       href: '/af100',
       image: { src: '/images/singapore-2026/agentic-trading-panel.webp', alt: 'The Agentic Trading panel on stage in Singapore' },
     },

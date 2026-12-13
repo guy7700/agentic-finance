@@ -39,6 +39,8 @@ export type Upcoming2027 = {
   image: ImageAsset;
   /** A second photo for cards (the home page's next-event card). Defaults to `image`. */
   cardImage?: ImageAsset;
+  /** A silent looping film behind the hero, in place of `image` there. */
+  heroVideo?: { src: string };
   /** Our day: ISO start and end with the local offset, and the local zone's short name. */
   startsAt: string;
   endsAt: string;
@@ -122,6 +124,7 @@ export const upcoming2027: Upcoming2027[] = [
     positioning:
       'A regional hub for exchanges, fintech and digital-asset firms, and one of More & More’s two bases. Dubai is where operators come to build, license and scale.',
     image: { src: '/images/cities/dubai.webp', alt: 'Downtown Dubai at dusk, the Burj Khalifa rising above the skyline' },
+    heroVideo: { src: '/video/dubai-2027-hero-ambient.mp4' },
     startsAt: '2027-04-20T16:00:00+04:00',
     endsAt: '2027-04-20T20:00:00+04:00',
     tz: 'GST',

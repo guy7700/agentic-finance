@@ -19,6 +19,7 @@ import { getSpeaker, speakersForEdition } from '@/lib/content';
 import { absoluteUrl } from '@/lib/paths';
 import { toSpeakerCard } from '@/lib/speaker-cards';
 import { ApplyButton } from '../events/ApplyButton';
+import { AmbientVideo } from '../media/VideoPlayer';
 import { YouTubeBackground } from '../media/YouTubeBackground';
 import { CategoryRing } from '../partners/CategoryRing';
 import { LogoMarqueeRows, LogoWall, type LogoItem } from '../partners/LogoWall';
@@ -72,7 +73,11 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
       {/* 01 Hero: name, attendance, one line, date and place, two actions */}
       <header id="hero" className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-ink-deep">
-          <Img src={event.image.src} alt="" fill preload sizes="100vw" position={event.image.position} className="object-cover opacity-55" />
+          {event.heroVideo ? (
+            <AmbientVideo src={event.heroVideo.src} allScreens className="absolute inset-0 h-full w-full opacity-55" />
+          ) : (
+            <Img src={event.image.src} alt="" fill preload sizes="100vw" position={event.image.position} className="object-cover opacity-55" />
+          )}
           {isHk ? <YouTubeBackground id={hkHeroVideo.id} title={hkHeroVideo.title} className="absolute inset-0 opacity-50" /> : null}
           <div className="scrim-hero absolute inset-0" />
         </div>

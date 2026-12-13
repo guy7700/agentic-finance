@@ -166,7 +166,7 @@ export const navigation: NavGroup[] = [
     href: '/af100',
     items: [
       { label: 'Index overview', description: 'Three initiatives', href: '/af100' },
-      { label: 'Agentic Finance 100', description: 'The top 100 companies, ranked by institutions', href: '/af100/list' },
+      { label: 'AiFi 100', description: '100 companies, ranked on public evidence', href: '/af100/list' },
       { label: 'Industry Map', description: 'The agentic finance landscape', href: '/af100/map' },
       { label: 'Quarterly Reports', description: 'The state of the industry', href: '/af100/reports' },
     ],

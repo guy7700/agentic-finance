@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 // The Index lives at /af100 (a folder named "index" cannot build on Next 16.4.6).
 export const metadata: Metadata = pageMetadata({
   title: 'Index: research on the agentic finance industry',
-  description: 'The Agentic Finance Index: the Agentic Finance 100, the Industry Map and Quarterly Reports on AI agents in finance.',
+  description: 'The Agentic Finance Index: the AiFi 100, the Agentic AI Industry Map and Quarterly Reports on AI agents in finance.',
   path: '/af100',
 });
 

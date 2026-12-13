@@ -98,10 +98,10 @@ function staticCards(): OgCard[] {
       image: `${SG}/networking-floor.webp`,
     })),
 
-    { path: '/af100', eyebrow: 'Index', title: 'Research on', accent: 'agentic finance.', subtitle: 'Agentic Finance 100 · Industry Map · Quarterly Reports' },
-    { path: '/af100/list', eyebrow: 'Index', title: 'Agentic Finance 100.', subtitle: 'The top 100 companies in agentic finance, ranked by financial institutions.' },
-    { path: '/af100/map', eyebrow: 'Index', title: 'Industry Map.', subtitle: 'The agentic finance landscape, across twelve areas.' },
-    { path: '/af100/reports', eyebrow: 'Index', title: 'Quarterly Reports.', subtitle: 'The state of agentic finance, every quarter.' },
+    { path: '/af100', eyebrow: 'Index', title: 'Research on', accent: 'agentic finance.', subtitle: 'AiFi 100 · Industry Map · Quarterly Reports' },
+    { path: '/af100/list', eyebrow: 'Index', title: 'AiFi 100.', subtitle: '100 companies across 15 roles, ranked on public evidence.' },
+    { path: '/af100/map', eyebrow: 'Index', title: 'Industry Map.', subtitle: 'Five functions, fifteen roles, 100 companies.' },
+    { path: '/af100/reports', eyebrow: 'Index', title: 'Quarterly Reports.', subtitle: 'The State of Agentic Finance, Q4 2026.' },
     { path: '/privacy', eyebrow: 'Legal', title: 'Privacy.' },
     { path: '/terms', eyebrow: 'Legal', title: 'Terms & Conditions.' },
     {

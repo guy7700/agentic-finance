@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 
 const ITEMS = [
   { href: '/af100', label: 'Overview' },
-  { href: '/af100/list', label: 'Agentic Finance 100' },
+  { href: '/af100/list', label: 'AiFi 100' },
   { href: '/af100/map', label: 'Industry Map' },
   { href: '/af100/reports', label: 'Quarterly Reports' },
 ];

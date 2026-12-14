@@ -27,6 +27,7 @@ There are no per-speaker HTML pages to write. Everything comes from one record:
 - **`src/data/speakers.ts`**: one JSON-style object per speaker, typed by `Speaker` in `src/data/types.ts`. Fields: `slug`, `name`, `title`, `organization`, `photo`, `photoAlt`, `logo?`, `links` (`linkedin`, `website`, `x`, `instagram`), `bio`, `expertise` (3 to 4 tags), `editions` (edition slugs).
 - The **event page** lists everyone whose `editions` includes that edition slug (`src/components/editions/UpcomingEdition.tsx`). The **profile page** and the **all-speakers** card are built from the same record. So the event page and the all-speakers page link to each other automatically.
 - **Headshot**: `public/images/speakers/<slug>.webp`, portrait 4:5, **880 x 1100** (most recent files), face centred, WebP.
+- **Thumbnail**: `public/images/speakers/thumb/<slug>.webp`, **440 x 550** WebP. Cards on `/speakers` and the event pages load this file (`speakerThumb()` in `src/lib/paths.ts`); without it the card photo is blank.
 - **Logo**: `public/images/logos/<company>.svg` (or `.png`), **transparent background**. The site renders every logo pure white, so a logo with a filled background shows as a white box.
 - **Talk and time**: sessions live in `src/data/sessions.ts`. Only add a session if the title and time are confirmed in the mailbox; otherwise list them as missing.
 
@@ -46,9 +47,10 @@ Before writing, open `src/data/speakers.ts`, `src/data/types.ts` and two recent 
    - House style: short and direct, no slogans, **no em or en dashes anywhere**, British spelling as in existing bios.
 6. **Images.**
    - Headshot: use it only if it is public (LinkedIn, company site, press kit) or the speaker sent it. Crop to 4:5 around the face and save as WebP 880 x 1100 with `sharp` (already a dependency), e.g. `node -e "require('sharp')('in.jpg').resize(880,1100,{fit:'cover',position:'attention'}).webp({quality:82}).toFile('public/images/speakers/<slug>.webp')"`. If the source is smaller than 880 wide, keep its size at 4:5 and flag it.
+   - Thumbnail: from the saved headshot, `node -e "require('sharp')('public/images/speakers/<slug>.webp').resize(440,550,{fit:'cover'}).webp({quality:80}).toFile('public/images/speakers/thumb/<slug>.webp')"`.
    - Logo: save to `public/images/logos/`, reusing an existing file if the company already has one.
 7. **Add the entry.** Insert the record in `src/data/speakers.ts` with the other speakers of the same edition, above it a one-line comment naming the edition and where the facts came from (as existing entries do). If the speaker already exists, do not duplicate: add the edition slug to their `editions` and update only fields that are out of date, listing every change in the report.
-8. **Check.** Run `npm run typecheck` and `npm run lint`. If a dev server can run, open `/speakers/<slug>`, `/speakers` and the event page and look at the card, photo and logo.
+8. **Check.** Run `npm run typecheck` and `npm run lint`. If a dev server can run, open `/speakers/<slug>`, `/speakers` and the event page and look at the card, photo and logo. Confirm the card photo on `/speakers` actually loads (a missing thumbnail shows as an empty box).
 9. **Draft pull request.** Create a branch `speaker/<slug>` from `main`, commit the data change and images, push the branch, and open a **draft** pull request against `main` with `gh pr create --draft`. The PR description holds the report below. Give the PR link. **Never merge, and never push to `main`**: `main` deploys straight to the live site.
 10. **Report.** In chat and in the PR description:
     - Sources used, with links.

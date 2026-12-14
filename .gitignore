@@ -41,8 +41,9 @@ yarn-error.log*
 next-env.d.ts
 qa/output/
 
-# local tooling
-/.claude/
+# local tooling (team skills in .claude/skills are shared)
+/.claude/*
+!/.claude/skills/
 
 
 # Headlines feed cache (scripts/fetch-headlines.mjs)

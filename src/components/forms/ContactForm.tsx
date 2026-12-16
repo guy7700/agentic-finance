@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { upcoming2027 } from '@/data/upcoming-2027';
 import { enquiryTypes } from '@/lib/forms';
+import { ApplyButton } from '../events/ApplyButton';
 import { Button } from '../ui/Button';
 import { FormSection, Honeypot, SelectField, TextAreaField, TextField } from './Fields';
 import { FormError, FormSuccess } from './FormStatus';
@@ -16,6 +18,8 @@ type ContactFormProps = {
 /**
  * General enquiries with a type selector. Accepts ?topic=<type>&edition=<slug>
  * so CTAs across the site (e.g. "Apply to attend" for a 2027 city) prefill it.
+ * Attendance enquiries also point guests to the event's Luma registration, where there is one;
+ * partners and speakers keep their own forms on the site (the user, 16 Dec 2026).
  */
 export function ContactForm({ editions }: ContactFormProps) {
   const [v, setV] = useState(initial);
@@ -57,6 +61,9 @@ export function ContactForm({ editions }: ContactFormProps) {
     );
   }
 
+  const slug = editions.find((e) => e.label === v.edition)?.slug;
+  const guestEvents = v.enquiryType === 'attendance' ? upcoming2027.filter((e) => e.luma && (!slug || e.editionSlug === slug)) : [];
+
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="relative flex flex-col gap-6">
       <Honeypot value={honeypot} onChange={setHoneypot} />
@@ -79,6 +86,19 @@ export function ContactForm({ editions }: ContactFormProps) {
           value={v.edition}
           onChange={set('edition')}
         />
+        {guestEvents.length ? (
+          <div className="flex flex-col gap-4 rounded-2xl border border-gold/40 bg-gold/[0.05] p-5 sm:col-span-2">
+            <div>
+              <p className="font-semibold">Coming as a guest?</p>
+              <p className="mt-1 text-sm text-muted">Apply to attend on Luma. Every request is reviewed.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {guestEvents.map((e) => (
+                <ApplyButton key={e.slug} event={e} size="md">{`Apply for ${e.city}`}</ApplyButton>
+              ))}
+            </div>
+          </div>
+        ) : null}
         <TextField label="Your name" name="name" required autoComplete="name" value={v.name} onChange={set('name')} error={errors.name} />
         <TextField label="Email" name="email" type="email" required autoComplete="email" value={v.email} onChange={set('email')} error={errors.email} />
         <TextField label="Organisation" name="organization" autoComplete="organization" value={v.organization} onChange={set('organization')} />

@@ -132,7 +132,9 @@ export const upcoming2027: Upcoming2027[] = [
     endsAt: '2027-04-20T20:00:00+04:00',
     tz: 'GST',
     timeZone: 'Asia/Dubai',
-    dateStatus: 'planned',
+    dateStatus: 'confirmed',
+    // "Agentic Finance Dubai 2027" on the More & More Events calendar (checked 16 Dec 2026).
+    luma: { eventId: 'evt-bwB6OLASgsPVFfY', url: 'https://luma.com/afdubai27' },
     published: true,
   },
   {

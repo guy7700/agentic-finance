@@ -11,7 +11,7 @@ import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
 import { primaryActions } from '@/config/site';
 import { pastEvents } from '@/data/events';
-import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { pageMetadata } from '@/lib/seo';
 
 const next = nextEdition2027();
@@ -38,7 +38,7 @@ export default function EventsPage() {
           <span className="absolute left-5 top-5 rounded-full bg-gold px-3 py-1.5 font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-ink">Next event</span>
         </div>
         <div className="flex flex-col p-7 sm:p-9">
-          <p className="mono-label text-gold">During {next.context}</p>
+          <p className="mono-label text-gold">{contextLine(next, true)}</p>
           <h3 className="display mt-3 text-[clamp(2rem,1.5rem+1.8vw,3rem)]">{next.name}</h3>
           <ul className="mt-5 flex flex-col gap-2 text-paper/90">
             <li className="flex items-center gap-2.5">
@@ -88,7 +88,7 @@ export default function EventsPage() {
                     
                   </span>
                   <span className="mt-1 text-2xl font-semibold">{e.city}</span>
-                  <span className="mt-1 text-sm text-paper/80">During {e.context}</span>
+                  <span className="mt-1 text-sm text-paper/80">{contextLine(e, true)}</span>
                 </Link>
               </li>
             );

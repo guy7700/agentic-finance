@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Container, Section } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
 import { audience } from '@/data/program';
-import { editionsAfter, eventDate, nextEdition2027 } from '@/data/upcoming-2027';
+import { contextLine, editionsAfter, eventDate, nextEdition2027 } from '@/data/upcoming-2027';
 import { pageMetadata } from '@/lib/seo';
 
 const e = nextEdition2027();
@@ -14,7 +14,7 @@ const d = eventDate(e);
 
 export const metadata: Metadata = pageMetadata({
   title: `Apply to attend ${e.name}`,
-  description: `Apply to attend ${e.name}, ${d.long}, during ${e.context}. Invitation only: every application is reviewed for seniority and fit.`,
+  description: `Apply to attend ${e.name}, ${d.long}, ${contextLine(e)}. Invitation only: every application is reviewed for seniority and fit.`,
   path: '/apply',
 });
 

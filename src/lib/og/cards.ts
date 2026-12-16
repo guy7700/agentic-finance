@@ -2,7 +2,7 @@ import { editions, getEdition, statusLabel } from '@/data/editions';
 import { getUseCase, organizations, wallFor } from '@/data/partners';
 import { networkPages } from '@/data/network';
 import { pastArchives } from '@/data/past-archives';
-import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { trackRecord } from '@/data/about';
 import { companySlug } from '@/lib/companies';
 import { profiledSpeakers, speakerAppearances } from '@/lib/content';
@@ -259,7 +259,7 @@ function editionCards(): OgCard[] {
       accent: e.status === 'completed' ? `${e.city} ${e.year}` : e.city,
       subtitle:
         e.status === 'planned'
-          ? [e.context ? `During ${e.context}` : '', e.dateLabel].filter(Boolean).join(' · ')
+          ? [e.context ? (e.contextLine ?? `during ${e.context}`).replace(/^./, (c) => c.toUpperCase()) : '', e.dateLabel].filter(Boolean).join(' · ')
           : `${e.dateLabel} · ${where}`,
       note:
         e.status === 'planned'
@@ -321,7 +321,7 @@ function upcoming2027Cards(): OgCard[] {
     const d = eventDate(p);
     return {
       path: p.path,
-      eyebrow: `${d.medium} · During ${p.context}`,
+      eyebrow: `${d.medium} · ${contextLine(p, true)}`,
       title: 'Agentic Finance',
       accent: p.city,
       subtitle: p.subtitle,

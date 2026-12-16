@@ -5,7 +5,7 @@ import { partnerInclusions } from '@/data/event-landing';
 import type { PastEvent } from '@/data/events';
 import { networkOverview, networkPages } from '@/data/network';
 import { editionOrganizations, featuredOnStage, getOrganization } from '@/data/partners';
-import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { companyHref } from '@/lib/companies';
 import { formatPostDate, getPosts } from '@/lib/daily';
 import { getSpeaker } from '@/lib/content';
@@ -96,7 +96,7 @@ export function NextEditions() {
                     {d.short} 2027
                   </span>
                   <span className="mt-1 text-xl font-semibold leading-tight">{e.city}</span>
-                  <span className="mt-1 text-[12.5px] leading-snug text-paper/75">During {e.context}</span>
+                  <span className="mt-1 text-[12.5px] leading-snug text-paper/75">{contextLine(e, true)}</span>
                 </Link>
               </li>
             );

@@ -30,6 +30,8 @@ export type Upcoming2027 = {
   context: string;
   /** The conference's own name, when `context` is its week because we run the day before it opens. */
   conference?: string;
+  /** True when the copy should say "on the eve of" it (Signal Week already has "Week" in its name). */
+  eve?: boolean;
   /** `id` of that event in events-2027.ts, for its confirmed days. */
   contextEventId?: string;
   /** The organiser's site for that event. */
@@ -148,7 +150,8 @@ export const upcoming2027: Upcoming2027[] = [
     name: 'Agentic Finance Miami',
     city: 'Miami',
     country: 'United States',
-    context: 'Consensus Miami',
+    context: 'Consensus Miami week',
+    conference: 'Consensus Miami',
     contextEventId: 'consensus-miami',
     subtitle: SUBTITLE,
     tagline: 'Where US capital meets the agent economy.',
@@ -172,6 +175,8 @@ export const upcoming2027: Upcoming2027[] = [
     city: 'Paris',
     country: 'France',
     context: 'Signal Week',
+    conference: 'Signal Week',
+    eve: true,
     contextEventId: 'signal-week',
     subtitle: SUBTITLE,
     tagline: 'European rules for autonomous finance.',
@@ -193,7 +198,8 @@ export const upcoming2027: Upcoming2027[] = [
     name: 'Agentic Finance Singapore',
     city: 'Singapore',
     country: 'Singapore',
-    context: 'TOKEN2049 Singapore',
+    context: 'TOKEN2049 Singapore week',
+    conference: 'TOKEN2049 Singapore',
     contextEventId: 'token2049-sg',
     contextUrl: 'https://www.token2049.com/singapore',
     subtitle: SUBTITLE,
@@ -272,6 +278,12 @@ export function eventPlan(p: Upcoming2027) {
     { when: `${dinner} to ${end}`, title: 'Founders and Funders Dinner', body: 'Founders, investors and institutions at one table, to carry the afternoon’s conversations forward.' },
     { when: 'Throughout', title: 'The room', body: 'Hand-selected guests, curated introductions, light food and beverages.' },
   ];
+}
+
+/** "during TOKEN2049 Dubai week", or "on the eve of Signal Week". `cap` starts it with a capital. */
+export function contextLine(page: Upcoming2027, cap = false): string {
+  const line = `${page.eve ? 'on the eve of' : 'during'} ${page.context}`;
+  return cap ? line[0].toUpperCase() + line.slice(1) : line;
 }
 
 /** The month of the anchor event: "July 2027", or "2027" without a confirmed date. */

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { EventLandingPage } from '@/components/editions/EventLandingPage';
-import { eventDate, getUpcoming2027ByPath, upcoming2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, getUpcoming2027ByPath, upcoming2027 } from '@/data/upcoming-2027';
 import { pageMetadata } from '@/lib/seo';
 
 // Every valid path is generated at build time; anything else is a 404.
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<'/events/2027/[slug
   const d = eventDate(page);
   return pageMetadata({
     title: `${page.name}, ${d.medium}`,
-    description: `${page.name}: ${d.long}, ${d.time}, during ${page.context}. ${page.attendees ? `Up to ${page.attendees} curated attendees. ` : ''}Invitation only.`,
+    description: `${page.name}: ${d.long}, ${d.time}, ${contextLine(page)}. ${page.attendees ? `Up to ${page.attendees} curated attendees. ` : ''}Invitation only.`,
     path: page.path,
     noindex: !page.published,
   });

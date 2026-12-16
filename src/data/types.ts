@@ -54,6 +54,8 @@ export type Edition = {
   venue?: { name: string; address?: string; note?: string };
   /** Context such as "TOKEN2049 Week". */
   context?: string;
+  /** The full wording when it is not "during {context}", e.g. "on the eve of Signal Week". */
+  contextLine?: string;
   tagline: string;
   summary: string;
   positioning?: string;

@@ -1,5 +1,5 @@
 import type { ImageAsset } from './types';
-import { eventDate, nextEdition2027 } from './upcoming-2027';
+import { contextLine, eventDate, nextEdition2027 } from './upcoming-2027';
 
 /**
  * The home page events: the next event, and the past editions with their figures (as
@@ -45,7 +45,7 @@ export const nextEvent: UpcomingEvent = {
   date: nextDate.long,
   time: nextDate.time,
   city: next.city,
-  line: `During ${next.context}.${next.attendees ? ` Up to ${next.attendees} curated attendees.` : ''}`,
+  line: `${contextLine(next, true)}.${next.attendees ? ` Up to ${next.attendees} curated attendees.` : ''}`,
   href: next.path,
   start: next.startsAt,
   end: next.endsAt,

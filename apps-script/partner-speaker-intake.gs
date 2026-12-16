@@ -66,12 +66,12 @@ var SERIES_NAME = 'Agentic Finance';
 //   until  the last day (yyyy-mm-dd) the emails may name the event. After it they
 //          fall back to "Agentic Finance", so no email promises a past event.
 var EVENTS = [
-  { city: 'Hong Kong', day: 'Monday, 1 February 2027', during: 'Consensus Hong Kong', page: '/events/2027/hong-kong/', until: '2027-02-01' },
-  { city: 'Cannes', day: '', during: 'EthCC', page: '/events/2027/cannes/', until: '2027-04-13' },
-  { city: 'Dubai', day: 'Tuesday, 20 April 2027', during: 'TOKEN2049 Dubai week', page: '/events/2027/af-dubai/', until: '2027-04-20' },
-  { city: 'Miami', day: '', during: 'Consensus Miami', page: '/events/2027/miami/', until: '2027-05-03' },
-  { city: 'Paris', day: '', during: 'Signal Week', page: '/events/2027/paris/', until: '2027-07-05' },
-  { city: 'Singapore', day: '', during: 'TOKEN2049 Singapore', page: '/events/2027/singapore/', until: '2027-10-05' }
+  { city: 'Hong Kong', day: 'Monday, 1 February 2027', when: 'during Consensus Hong Kong', page: '/events/2027/hong-kong/', until: '2027-02-01' },
+  { city: 'Cannes', day: '', when: 'during EthCC', page: '/events/2027/cannes/', until: '2027-04-13' },
+  { city: 'Dubai', day: 'Tuesday, 20 April 2027', when: 'during TOKEN2049 Dubai week', page: '/events/2027/af-dubai/', until: '2027-04-20' },
+  { city: 'Miami', day: '', when: 'during Consensus Miami week', page: '/events/2027/miami/', until: '2027-05-03' },
+  { city: 'Paris', day: '', when: 'on the eve of Signal Week', page: '/events/2027/paris/', until: '2027-07-05' },
+  { city: 'Singapore', day: '', when: 'during TOKEN2049 Singapore week', page: '/events/2027/singapore/', until: '2027-10-05' }
 ];
 var SITE = 'https://agentic-finance.live';
 
@@ -97,7 +97,7 @@ function eventFor(data, today) {
     return {
       name: SERIES_NAME + ' ' + e.city,
       on: e.day ? ' on ' + e.day : '',
-      during: e.during ? ', during ' + e.during : '',
+      during: e.when ? ', ' + e.when : '',
       page: SITE + e.page
     };
   }

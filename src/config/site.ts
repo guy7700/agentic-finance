@@ -1,4 +1,4 @@
-import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 
 /**
  * Site-wide configuration: identity, external URLs, contacts and the global
@@ -97,7 +97,7 @@ const next = nextEdition2027();
 const nextTwo = upcoming2027.slice(upcoming2027.indexOf(next), upcoming2027.indexOf(next) + 2);
 const menuDate = (p: (typeof upcoming2027)[number]) => {
   const d = eventDate(p);
-  return `${d.medium} · During ${p.context}`;
+  return `${d.medium} · ${contextLine(p, true)}`;
 };
 
 /** The top-level groups, in the order of Tal's site structure: Events, Network, Partners, Speakers, Live, Index, About. */

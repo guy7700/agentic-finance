@@ -11,7 +11,7 @@ import { EVENTS_YEAR, events2027 } from '@/config/events-2027';
 import { primaryActions } from '@/config/site';
 import { editions } from '@/data/editions';
 import { nextEvent } from '@/data/events';
-import { contextDates, eventDate, upcoming2027 } from '@/data/upcoming-2027';
+import { contextDates, contextLine, eventDate, upcoming2027 } from '@/data/upcoming-2027';
 import { buildCalendarEvents, type CalendarEvent } from '@/lib/calendar';
 import { pageMetadata } from '@/lib/seo';
 
@@ -41,7 +41,7 @@ function ourEditions(): CalendarEvent[] {
       city: e.city,
       country: e.country,
       label: 'Agentic Finance',
-      line: `During ${e.context}.`,
+      line: `${contextLine(e, true)}.`,
       href: e.path,
       cta: 'Event page',
       image: e.image,
@@ -96,7 +96,7 @@ export default function Year2027Page() {
                     <span>
                       <span className="block text-xl font-semibold group-hover:text-gold">{e.name}</span>
                       <span className="mt-1 block text-[15px] text-muted">
-                        During {e.context}
+                        {contextLine(e, true)}
                         {anchor ? (e.conference ? ` (conference ${anchor})` : `, ${anchor}`) : ''}
                       </span>
                     </span>

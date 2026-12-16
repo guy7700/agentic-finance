@@ -15,7 +15,7 @@ import { gallery, galleryCollections, videos } from '@/data/media';
 import { useCases } from '@/data/partners';
 import { getSession, getSpeaker, stageLabels } from '@/lib/content';
 import { speakerThumb } from '@/lib/paths';
-import { eventDate, nextEdition2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027 } from '@/data/upcoming-2027';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -193,7 +193,7 @@ export default function SingaporeRecapPage() {
       <CtaBand
         eyebrow={`Next · ${nextEdition2027().name} · ${eventDate(nextEdition2027()).medium}`}
         title={`See you in ${nextEdition2027().city}.`}
-        body={`${nextEdition2027().attendees ? `Up to ${nextEdition2027().attendees} curated attendees, ` : ''}during ${nextEdition2027().context}. Invitation only.`}
+        body={`${nextEdition2027().attendees ? `Up to ${nextEdition2027().attendees} curated attendees, ` : ''}${contextLine(nextEdition2027())}. Invitation only.`}
       />
     </>
   );

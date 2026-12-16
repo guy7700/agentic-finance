@@ -12,7 +12,7 @@ import {
   partnerInclusions,
 } from '@/data/event-landing';
 import { getOrganization, useCases } from '@/data/partners';
-import { contextDates, eventDate, eventPlan, upcoming2027, type Upcoming2027 } from '@/data/upcoming-2027';
+import { contextDates, contextLine, eventDate, eventPlan, upcoming2027, type Upcoming2027 } from '@/data/upcoming-2027';
 import { categoryViews } from '@/lib/category-views';
 import { companyHref } from '@/lib/companies';
 import { getSpeaker, speakersForEdition } from '@/lib/content';
@@ -122,7 +122,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                 <div>
                   <dt className="sr-only">Location</dt>
                   <dd className="text-lg font-semibold leading-tight">{event.city}</dd>
-                  <dd className="text-sm text-paper/75">During {event.context}</dd>
+                  <dd className="text-sm text-paper/75">{contextLine(event, true)}</dd>
                 </div>
               </div>
             </dl>
@@ -158,7 +158,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                 size="md"
               />
               <p className="lede reveal mt-6 max-w-2xl">
-                An afternoon during {event.context}, built for the people who set agent strategy at banks, exchanges, payment networks and funds, and the
+                An afternoon {contextLine(event)}, built for the people who set agent strategy at banks, exchanges, payment networks and funds, and the
                 meetings that move deals forward.
               </p>
               <dl className="reveal mt-8 grid grid-cols-3 border-y border-line py-6">
@@ -539,7 +539,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                   <p className="mono-label text-gold">{anchorDates || 'Same week'}</p>
                   <p className="mt-2 text-xl font-semibold">{event.conference ?? event.context}</p>
                   <p className="mt-2 text-muted">
-                    {event.name} is held during {event.context}, produced independently by More &amp; More.
+                    {event.name} is held {contextLine(event)}, produced independently by More &amp; More.
                   </p>
                   {event.contextUrl ? (
                     <TextLink href={event.contextUrl} className="mt-3 min-h-11">
@@ -602,7 +602,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
               '@context': 'https://schema.org',
               '@type': 'Event',
               name: event.name,
-              description: `${event.subtitle} During ${event.context}, ${event.city}.`,
+              description: `${event.subtitle} ${contextLine(event, true)}, ${event.city}.`,
               startDate: event.startsAt,
               endDate: event.endsAt,
               eventStatus: 'https://schema.org/EventScheduled',

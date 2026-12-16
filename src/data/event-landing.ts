@@ -1,5 +1,5 @@
 import type { ImageAsset } from './types';
-import { contextDates, eventDate, type Upcoming2027 } from './upcoming-2027';
+import { contextDates, contextLine, eventDate, type Upcoming2027 } from './upcoming-2027';
 
 /**
  * What every 2027 event page shares, on the Hong Kong template Tal approved (23 and 26 Nov
@@ -102,7 +102,7 @@ export type LandingFaq = { id: string; q: string; a: string };
 export function landingFaqs(e: Upcoming2027): LandingFaq[] {
   const d = eventDate(e);
   const anchorDates = contextDates(e);
-  const anchor = `${e.context}${anchorDates ? (e.conference ? ` (the conference runs ${anchorDates})` : ` (${anchorDates})`) : ''}`;
+  const anchor = `${contextLine(e)}${anchorDates ? (e.conference ? ` (the conference runs ${anchorDates})` : ` (${anchorDates})`) : ''}`;
   return [
     {
       id: 'who',
@@ -117,7 +117,7 @@ export function landingFaqs(e: Upcoming2027): LandingFaq[] {
     {
       id: 'where',
       q: 'Where and when?',
-      a: `${d.long}, ${d.time}, in ${e.city}, during ${anchor}. The venue is shared with registered guests.`,
+      a: `${d.long}, ${d.time}, in ${e.city}, ${anchor}. The venue is shared with registered guests.`,
     },
     {
       id: 'format',
@@ -127,7 +127,7 @@ export function landingFaqs(e: Upcoming2027): LandingFaq[] {
     {
       id: 'anchor',
       q: `Is this part of ${e.conference ?? e.context}?`,
-      a: `${e.name} is held during ${anchor}, and is produced independently by More & More.`,
+      a: `${e.name} is held ${anchor}, and is produced independently by More & More.`,
     },
     {
       id: 'nominate',

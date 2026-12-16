@@ -6,7 +6,7 @@ import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
 import { contacts, site } from '@/config/site';
 import { getEdition } from '@/data/editions';
-import { eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -24,7 +24,7 @@ export default function PressPage() {
     ['What', 'Agentic Finance: an invitation-only summit series for the leaders shaping AI-native finance.'],
     ['Producer', 'More & More, a curated events and business-development company: 100+ events organised.'],
     ['First edition', `${sg.name}, ${sg.dateLabel}, ${sg.venue?.name}. An official side event of TOKEN2049 Singapore. ${sg.metrics?.map((m) => `${m.value} ${m.label.toLowerCase()}`).join(', ')}.`],
-    ['Next edition', `${next.name}, ${nd.long}, during ${next.context}.${next.attendees ? ` Up to ${next.attendees} curated attendees.` : ''}`],
+    ['Next edition', `${next.name}, ${nd.long}, ${contextLine(next)}.${next.attendees ? ` Up to ${next.attendees} curated attendees.` : ''}`],
     ['2027', upcoming2027.map((e) => `${e.city} (${eventDate(e).monthYear.split(' ')[0]})`).join(', ')],
   ];
 

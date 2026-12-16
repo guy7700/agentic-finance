@@ -267,7 +267,7 @@ export function CompletedEdition({ edition }: { edition: Edition }) {
       <CtaBand
         eyebrow={`Next · ${next.name} · ${next.dateLabel}`}
         title={`Singapore was the first room. ${next.city} is next.`}
-        body={`${next.guestCount ? `Up to ${next.guestCount} curated attendees, ` : ''}during ${next.context}. Invitation only.`}
+        body={`${next.guestCount ? `Up to ${next.guestCount} curated attendees, ` : ''}${next.contextLine ?? `during ${next.context}`}. Invitation only.`}
       />
     </>
   );

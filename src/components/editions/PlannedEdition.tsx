@@ -40,7 +40,7 @@ export function PlannedEdition({ edition }: { edition: Edition }) {
             <span>
               <strong className="text-paper">
                 {edition.dateLabel}
-                {edition.context ? `, during ${edition.context}` : ''}.
+                {edition.context ? `, ${edition.contextLine ?? `during ${edition.context}`}` : ''}.
               </strong>{' '}
               Exact dates, venue, programme and speakers follow once confirmed.
             </span>

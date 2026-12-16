@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { primaryActions } from '@/config/site';
 import { getEdition } from '@/data/editions';
-import { eventDate, nextEdition2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027 } from '@/data/upcoming-2027';
 import { HERO_NEWS_FRESH_MS, formatPostDate, getHeroNews, postTime, postImage } from '@/lib/daily';
 import { ApplyButton } from '../events/ApplyButton';
 import { AmbientVideo } from '../media/VideoPlayer';
@@ -83,7 +83,7 @@ export function HomeHero() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon name="pin" size={16} className="shrink-0 text-gold" />
-                  {next.city}, during {next.context}
+                  {next.city}, {contextLine(next)}
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon name="users" size={16} className="shrink-0 text-gold" />

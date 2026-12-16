@@ -1,6 +1,6 @@
 import { navigation, primaryActions } from '@/config/site';
 import { trackRecord } from '@/data/about';
-import { eventDate, nextEdition2027 } from '@/data/upcoming-2027';
+import { contextLine, eventDate, nextEdition2027 } from '@/data/upcoming-2027';
 import { HeaderClient, type NavFeature } from './HeaderClient';
 
 /**
@@ -14,7 +14,7 @@ export function SiteHeader() {
     editions: {
       kicker: 'Next event',
       title: next.name,
-      text: `${d.long} · ${next.attendees ? `Up to ${next.attendees} curated attendees · ` : ''}During ${next.context}`,
+      text: `${d.long} · ${next.attendees ? `Up to ${next.attendees} curated attendees · ` : ''}${contextLine(next, true)}`,
       href: next.path,
       image: { src: next.image.src, alt: next.image.alt, position: next.image.position },
     },

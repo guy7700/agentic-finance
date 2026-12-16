@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { track } from '../analytics/GoogleTag';
 import { formWebhooks } from '@/config/forms';
 import { contacts } from '@/config/site';
-import { getCurrentEdition } from '@/data/editions';
+import { upcoming2027 } from '@/data/upcoming-2027';
 import { validate, type FormKind } from '@/lib/forms';
 
 export type SubmitState =
@@ -13,21 +13,36 @@ export type SubmitState =
   | { status: 'success' }
   | { status: 'error'; message: string; fallbackEmail?: string };
 
-/** Map validated fields onto the payload shapes the existing Apps Scripts expect. */
+/**
+ * The events a person picked, by full name ("Agentic Finance Dubai"), whichever label the form uses
+ * ("Dubai", "Dubai 2027"). Other answers, such as "Any upcoming event", stay as written.
+ */
+function chosenEvents(data: Record<string, unknown>): string[] {
+  const picked = Array.isArray(data.events) ? data.events : [data.edition];
+  return picked
+    .filter((x): x is string => typeof x === 'string' && x !== '')
+    .map((x) => upcoming2027.find((e) => x.includes(e.city))?.name ?? x);
+}
+
+/**
+ * Map validated fields onto the payload shapes the existing Apps Scripts expect. `event` fills the
+ * Sheets' Event column with what the person picked, never the next event by default; `events` fills
+ * "Events of Interest" on the partner and speaker tabs, which the team's Chat message also shows.
+ */
 function toPayload(kind: FormKind, data: Record<string, unknown>) {
-  const edition = getCurrentEdition();
+  const events = chosenEvents(data).join(', ');
   const meta = {
-    event: edition.name,
+    event: events || 'Not specified',
     source: 'Agentic Finance global site',
     submittedAt: new Date().toISOString(),
     pageUrl: window.location.href,
     userAgent: navigator.userAgent.slice(0, 300),
   };
   if (kind === 'speaker-nomination') {
-    return { formType: 'Speaker nomination', ...data, nominatingSelf: data.nominatingSelf ? 'Yes' : 'No', ...meta };
+    return { formType: 'Speaker nomination', ...data, events, nominatingSelf: data.nominatingSelf ? 'Yes' : 'No', ...meta };
   }
   if (kind === 'partnership') {
-    return { formType: 'Partner application', program: `Agentic Finance - ${edition.shortName}`, ...data, ...meta };
+    return { formType: 'Partner application', program: 'Agentic Finance 2027', ...data, events, ...meta };
   }
   return { formType: 'Contact enquiry', ...data, ...meta };
 }

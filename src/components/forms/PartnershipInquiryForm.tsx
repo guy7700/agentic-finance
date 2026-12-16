@@ -30,8 +30,7 @@ export function PartnershipInquiryForm({ events }: { events: string[] }) {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const note = [where.length ? `Events of interest: ${where.join(', ')}` : '', v.goals].filter(Boolean).join('\n\n');
-    await submit({ ...v, goals: note, interests: goals, agreeUpdates: agree }, formRef.current);
+    await submit({ ...v, interests: goals, events: where, agreeUpdates: agree }, formRef.current);
   };
 
   if (state.status === 'success') {

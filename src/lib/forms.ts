@@ -87,6 +87,7 @@ export const schemas: Record<FormKind, Record<string, FieldRule>> = {
     category: { label: 'Category', max: S },
     tier: { label: 'Level of involvement', max: S, options: partnershipLevels },
     interests: { label: 'Interests', max: M, type: 'list' },
+    events: { label: 'Events of interest', max: M, type: 'list' },
     about: { label: 'What your company does', max: M },
     goals: { label: 'Anything else', max: L },
     agreeUpdates: { label: 'Consent to be contacted', required: true, max: 5, type: 'boolean' },

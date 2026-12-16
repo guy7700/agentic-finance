@@ -102,6 +102,7 @@ export type LandingFaq = { id: string; q: string; a: string };
 export function landingFaqs(e: Upcoming2027): LandingFaq[] {
   const d = eventDate(e);
   const anchorDates = contextDates(e);
+  const anchor = `${e.context}${anchorDates ? (e.conference ? ` (the conference runs ${anchorDates})` : ` (${anchorDates})`) : ''}`;
   return [
     {
       id: 'who',
@@ -116,7 +117,7 @@ export function landingFaqs(e: Upcoming2027): LandingFaq[] {
     {
       id: 'where',
       q: 'Where and when?',
-      a: `${d.long}, ${d.time}, in ${e.city}, during ${e.context}${anchorDates ? ` (${anchorDates})` : ''}. The venue is shared with registered guests.`,
+      a: `${d.long}, ${d.time}, in ${e.city}, during ${anchor}. The venue is shared with registered guests.`,
     },
     {
       id: 'format',
@@ -125,8 +126,8 @@ export function landingFaqs(e: Upcoming2027): LandingFaq[] {
     },
     {
       id: 'anchor',
-      q: `Is this part of ${e.context}?`,
-      a: `${e.name} is held during ${e.context}${anchorDates ? ` (${anchorDates})` : ''}, and is produced independently by More & More.`,
+      q: `Is this part of ${e.conference ?? e.context}?`,
+      a: `${e.name} is held during ${anchor}, and is produced independently by More & More.`,
     },
     {
       id: 'nominate',

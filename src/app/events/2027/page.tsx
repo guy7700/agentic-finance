@@ -97,7 +97,7 @@ export default function Year2027Page() {
                       <span className="block text-xl font-semibold group-hover:text-gold">{e.name}</span>
                       <span className="mt-1 block text-[15px] text-muted">
                         During {e.context}
-                        {anchor ? `, ${anchor}` : ''}
+                        {anchor ? (e.conference ? ` (conference ${anchor})` : `, ${anchor}`) : ''}
                       </span>
                     </span>
                     <span className="flex items-center gap-3 sm:justify-end">

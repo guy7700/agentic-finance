@@ -537,7 +537,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                 <p className="lede mt-6 max-w-xl">{event.positioning}</p>
                 <div className="mt-8 rounded-2xl border border-line bg-ink-card/70 p-6">
                   <p className="mono-label text-gold">{anchorDates || 'Same week'}</p>
-                  <p className="mt-2 text-xl font-semibold">{event.context}</p>
+                  <p className="mt-2 text-xl font-semibold">{event.conference ?? event.context}</p>
                   <p className="mt-2 text-muted">
                     {event.name} is held during {event.context}, produced independently by More &amp; More.
                   </p>

@@ -28,6 +28,8 @@ export type Upcoming2027 = {
   country: string;
   /** The industry event it runs during, as named by its organiser. */
   context: string;
+  /** The conference's own name, when `context` is its week because we run the day before it opens. */
+  conference?: string;
   /** `id` of that event in events-2027.ts, for its confirmed days. */
   contextEventId?: string;
   /** The organiser's site for that event. */
@@ -119,7 +121,8 @@ export const upcoming2027: Upcoming2027[] = [
     name: 'Agentic Finance Dubai',
     city: 'Dubai',
     country: 'United Arab Emirates',
-    context: 'TOKEN2049 Dubai',
+    context: 'TOKEN2049 Dubai week',
+    conference: 'TOKEN2049 Dubai',
     contextEventId: 'token2049-dubai',
     contextUrl: 'https://www.token2049.com/dubai',
     subtitle: SUBTITLE,

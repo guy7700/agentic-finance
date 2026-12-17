@@ -86,7 +86,9 @@ export type OddsSource =
   | { kind: 'limitless'; slug: string }
   | { kind: 'hyperliquid'; outcomes: [id: number, name: string][] }
   | { kind: 'rain'; id: string }
-  | { kind: 'myriad'; slug: string };
+  | { kind: 'myriad'; slug: string }
+  /** `names` corrects a spelling in the market itself. */
+  | { kind: 'manifold'; slug: string; names?: Record<string, string> };
 
 export type OddsPrediction = PredictionBase & { source: OddsSource };
 export type LinkedPrediction = PredictionBase;
@@ -96,12 +98,15 @@ export type LinkedPrediction = PredictionBase;
  * platform allows it, and a click opens that prediction on its own site.
  *
  * Polymarket and Limitless: official embeds only. Rain, Myriad and Hyperliquid: their open public
- * feeds, read by the visitor's browser. Rain's developer page invites dashboards.
+ * feeds, read by the visitor's browser. Rain's developer page invites dashboards. Manifold: its
+ * public API, approved in writing on 17 Dec 2026; keep the play money note.
  */
 const oddsPredictions: OddsPrediction[] = [
+  { platform: 'Manifold', topic: 'Formula 1 · play money', question: 'Who will be the 2027 F1 drivers’ champion?', href: 'https://manifold.markets/PhillipThode/who-will-win-the-2027-formula-1-dri', until: '2027-12-05', source: { kind: 'manifold', slug: 'who-will-win-the-2027-formula-1-dri', names: { 'George Russel': 'George Russell' } } },
   { platform: 'Polymarket', topic: 'Basketball', question: 'Who will win the 2027 NBA Finals?', href: 'https://polymarket.com/event/nba-2027-champion', until: '2027-06-20', source: { kind: 'polymarket', event: 'nba-2027-champion', market: 'will-san-antonio-spurs-win-the-2027-nba-finals' } },
   { platform: 'Hyperliquid', topic: 'Soccer', question: 'Who will win the 2026/27 Premier League?', href: 'https://app.hyperliquid.xyz/outcomes/out:20262027-english-premier-league-winner-arsenal-yes', until: '2027-05-30', source: { kind: 'hyperliquid', outcomes: [[1473, 'Arsenal'], [1474, 'Manchester City'], [1475, 'Liverpool'], [1476, 'Chelsea'], [1477, 'Manchester United'], [1478, 'Tottenham Hotspur']] } },
   { platform: 'Rain', topic: 'Soccer', question: 'Who will win the 2027 Champions League?', href: 'https://www.rain.trade/2027-uefa-champions-league-winner-6a8189b1849b6fb38bb5d3cd', until: '2027-06-05', source: { kind: 'rain', id: '6a8189b1849b6fb38bb5d3cd' } },
+  { platform: 'Manifold', topic: 'Formula 1 · play money', question: 'Which F1 drivers will win a Grand Prix in 2027?', href: 'https://manifold.markets/Jack1/which-f1-drivers-will-win-a-grand-p-hASZlL8QS0', until: '2027-12-05', source: { kind: 'manifold', slug: 'which-f1-drivers-will-win-a-grand-p-hASZlL8QS0' } },
   { platform: 'Limitless', topic: 'Soccer', question: 'Who will be relegated from the Premier League?', href: 'https://limitless.exchange/markets/epl-relegation-1790108498796', until: '2027-05-30', source: { kind: 'limitless', slug: 'epl-relegation-1790108498796' } },
   { platform: 'Polymarket', topic: 'American football', question: 'Who will win the 2027 NFL championship?', href: 'https://polymarket.com/event/pro-football-2027-champion-20260729185915366', until: '2027-02-14', source: { kind: 'polymarket', event: 'pro-football-2027-champion-20260729185915366', market: 'will-the-san-francisco-49ers-win-the-2027-nfl-league-championship' } },
   { platform: 'Hyperliquid', topic: 'Soccer', question: 'Who will be champions of Europe in 2027?', href: 'https://app.hyperliquid.xyz/outcomes/out:20262027-uefa-champions-league-winner-barcelona-yes', until: '2027-06-05', source: { kind: 'hyperliquid', outcomes: [[1480, 'Barcelona'], [1481, 'Arsenal'], [1482, 'Bayern Munich'], [1483, 'Real Madrid'], [1484, 'Manchester City'], [1485, 'Paris Saint-Germain']] } },
@@ -115,12 +120,11 @@ const oddsPredictions: OddsPrediction[] = [
 
 /**
  * Links only, no odds, because the platform's terms restrict showing them: Kalshi (Data Terms of
- * Use), Gemini (Market Data Agreement), Manifold (no commercial use), Opinion (no redistribution)
+ * Use), Gemini (Market Data Agreement), Opinion (no redistribution)
  * and Predict.fun (no data extraction). Move one up once the platform agrees in writing.
  */
 const linkedPredictions: LinkedPrediction[] = [
   { platform: 'Kalshi', topic: 'Formula 1', question: 'Who will be the 2027 F1 drivers’ champion?', href: 'https://kalshi.com/markets/kxf1/f1-drivers-championship/kxf1-27', until: '2027-12-05' },
-  { platform: 'Manifold', topic: 'Formula 1 · play money', question: 'Which F1 drivers will win a Grand Prix in 2027?', href: 'https://manifold.markets/Jack1/which-f1-drivers-will-win-a-grand-p-hASZlL8QS0', until: '2027-12-05' },
   { platform: 'Gemini', topic: 'Golf', question: 'Who will win the 2027 Ryder Cup?', href: 'https://www.gemini.com/predictions/RYDERCUP27/2027-ryder-cup-winner', until: '2027-09-19' },
   { platform: 'Predict.fun', topic: 'Basketball', question: 'Who will be the 2027 NBA champion?', href: 'https://predict.fun/market/nba-2027-champion', until: '2027-06-20' },
   { platform: 'Opinion', topic: 'American football', question: 'Who will be the 2027 pro football champion?', href: 'https://app.opinion.trade/market/pro-football-2027-champion', until: '2027-02-14' },

@@ -96,7 +96,7 @@ export function NextEditions() {
                     {d.short} 2027
                   </span>
                   <span className="mt-1 text-xl font-semibold leading-tight">{e.city}</span>
-                  <span className="mt-1 text-[12.5px] leading-snug text-paper/75">{contextLine(e, true)}</span>
+                  <span className="mt-1 text-[12.5px] leading-snug text-paper/75">{e.cardName ?? contextLine(e, true)}</span>
                 </Link>
               </li>
             );

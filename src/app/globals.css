@@ -230,6 +230,62 @@ html[data-scroll-lock='true'] {
   }
 }
 
+/*
+ * The Miami outline (EventOutlinePage): the palette and heavy Montserrat headings of the
+ * "The Odds Miami SportsFi" draft. Only the tokens change, so every shared component inside
+ * follows. `--font-montserrat` is loaded by that page alone.
+ */
+.theme-outline {
+  --color-ink: #070b16;
+  --color-ink-raised: #0a1020;
+  --color-ink-card: #0e1526;
+  --color-ink-deep: #0a1020;
+  --color-paper: #eef1f8;
+  --color-gold: #d4b574;
+  --color-gold-bright: #f0d79a;
+  --color-muted: #b9c3db;
+  --color-subtle: #9aa6c2;
+  --color-line: #1b2540;
+  --color-line-strong: #26324f;
+  --text-display-md: clamp(1.85rem, 1.3rem + 2.1vw, 3.1rem);
+  --text-display-sm: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.theme-outline .display,
+.theme-outline .display-tight {
+  font-family: var(--font-montserrat), var(--font-sans);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.theme-outline .serif-accent {
+  font-size: 1.2em;
+}
+.theme-outline .lede {
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  font-weight: 400;
+}
+
+/*
+ * The Odds Miami: SportsFi. Photography carries the racing (Guy, 17 Dec 2026: the drawn car,
+ * kerbs and flags looked animated, not professional), so the type is upright and the only accent is gold.
+ */
+.theme-sportsfi .display,
+.theme-sportsfi .display-tight {
+  font-weight: 700;
+}
+.theme-sportsfi .serif-accent {
+  font-family: inherit;
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+.theme-sportsfi [role='timer'] .display {
+  font-size: clamp(1.4rem, 1rem + 1.3vw, 2.2rem);
+}
+
 /* Scroll reveal: progressive enhancement, never hides content without support. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

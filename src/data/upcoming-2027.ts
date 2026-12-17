@@ -25,6 +25,8 @@ export type Upcoming2027 = {
   brand: 'agentic-finance' | 'the-odds';
   name: string;
   city: string;
+  /** For an event that is not simply "Agentic Finance" in its city: its name under the city on cards. */
+  cardName?: string;
   country: string;
   /** The industry event it runs during, as named by its organiser. */
   context: string;
@@ -57,6 +59,11 @@ export type Upcoming2027 = {
   attendees?: number;
   /** The event's own Luma registration. Without it, "Apply to attend" opens the interest form. */
   luma?: { eventId: string; url: string };
+  /**
+   * 'sportsfi' is The Odds Miami: SportsFi page (Tal, 16 Dec 2026). 'outline' is the same structure
+   * with Agentic Finance content. Left out, the page uses the Hong Kong template.
+   */
+  layout?: 'outline' | 'sportsfi';
   /** False keeps the page out of search results and the sitemap. */
   published: boolean;
 };
@@ -146,17 +153,19 @@ export const upcoming2027: Upcoming2027[] = [
     slug: 'afmiami',
     path: '/events/2027/miami',
     editionSlug: 'miami-2027',
-    brand: 'agentic-finance',
-    name: 'Agentic Finance Miami',
+    // One Miami site, on The Odds' brand, with Agentic Finance inside it (Tal, 16 Dec 2026).
+    brand: 'the-odds',
+    name: 'The Odds Miami: SportsFi',
+    cardName: 'The Odds: SportsFi',
     city: 'Miami',
     country: 'United States',
     context: 'Consensus Miami week',
     conference: 'Consensus Miami',
     contextEventId: 'consensus-miami',
-    subtitle: SUBTITLE,
-    tagline: 'Where US capital meets the agent economy.',
+    subtitle: 'Prediction markets, sports betting, tokenized teams and league finance, plus the AI agents that trade them.',
+    tagline: 'The Monday between the race and Consensus.',
     positioning:
-      'Consensus Miami gathers the US digital-asset industry, its investors and its policymakers. Miami is the room for the institutions and builders taking agentic finance to American markets.',
+      'The Miami Grand Prix ends on Sunday 2 May. Consensus Miami opens on Tuesday 4 May. The people who run sport and the people who run markets are in the same city, and we take the day in between.',
     image: { src: '/assets/events/miami.jpg', alt: 'The Miami waterfront skyline at sunset' },
     heroYouTube: { id: 'mEU1btCYBbo', title: 'Consensus 2026 Miami, Day 1 recap (CoinDesk)' },
     startsAt: '2027-05-03T16:00:00-04:00',
@@ -164,6 +173,7 @@ export const upcoming2027: Upcoming2027[] = [
     tz: 'EDT',
     timeZone: 'America/New_York',
     dateStatus: 'planned',
+    layout: 'sportsfi',
     published: true,
   },
   {

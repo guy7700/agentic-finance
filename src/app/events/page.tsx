@@ -88,7 +88,7 @@ export default function EventsPage() {
                     
                   </span>
                   <span className="mt-1 text-2xl font-semibold">{e.city}</span>
-                  <span className="mt-1 text-sm text-paper/80">{contextLine(e, true)}</span>
+                  <span className="mt-1 text-sm text-paper/80">{e.cardName ?? contextLine(e, true)}</span>
                 </Link>
               </li>
             );

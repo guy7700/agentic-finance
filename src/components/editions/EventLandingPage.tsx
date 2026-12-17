@@ -16,7 +16,6 @@ import { contextDates, contextLine, eventDate, eventPlan, upcoming2027, type Upc
 import { categoryViews } from '@/lib/category-views';
 import { companyHref } from '@/lib/companies';
 import { getSpeaker, speakersForEdition } from '@/lib/content';
-import { absoluteUrl } from '@/lib/paths';
 import { toSpeakerCard } from '@/lib/speaker-cards';
 import { ApplyButton } from '../events/ApplyButton';
 import { AmbientVideo } from '../media/VideoPlayer';
@@ -31,9 +30,9 @@ import { ButtonLink, TextLink } from '../ui/Button';
 import { CtaBand } from '../ui/CtaBand';
 import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
-import { JsonLd } from '../ui/JsonLd';
 import { Container, Eyebrow, Section, SectionHeader } from '../ui/Layout';
 import { Countdown } from './af-hk/Countdown';
+import { EventJsonLd } from './EventJsonLd';
 import { EventSpeakerCard } from './EventSpeakerCard';
 
 const partnerHref = primaryActions.partner.href;
@@ -441,7 +440,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                     <span className="absolute inset-x-3 bottom-3 flex flex-col">
                       <span className="mono-label text-gold [text-shadow:0_1px_6px_rgb(0_0_0/0.8)]">{cd.short}</span>
                       <span className="text-base font-semibold leading-tight [text-shadow:0_1px_6px_rgb(0_0_0/0.8)]">{c.city}</span>
-                      <span className="text-xs text-paper/75">{c.context}</span>
+                      <span className="text-xs text-paper/75">{c.cardName ?? c.context}</span>
                     </span>
                   </li>
                 );
@@ -591,31 +590,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
             <Accordion className="mt-12" defaultOpen={[faqs[0].id]} items={faqs.map((f) => ({ id: f.id, title: f.q, content: <p>{f.a}</p> }))} />
           </div>
         </Container>
-        <JsonLd
-          data={[
-            {
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-            },
-            {
-              '@context': 'https://schema.org',
-              '@type': 'Event',
-              name: event.name,
-              description: `${event.subtitle} ${contextLine(event, true)}, ${event.city}.`,
-              startDate: event.startsAt,
-              endDate: event.endsAt,
-              eventStatus: 'https://schema.org/EventScheduled',
-              eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-              location: { '@type': 'Place', name: event.city, address: { '@type': 'PostalAddress', addressLocality: event.city, addressCountry: event.country } },
-              image: [absoluteUrl(event.image.src)],
-              url: absoluteUrl(event.path),
-              organizer: { '@type': 'Organization', name: 'More & More', url: 'https://mnm.live' },
-              ...(event.attendees ? { maximumAttendeeCapacity: event.attendees } : {}),
-              ...(event.luma ? { offers: { '@type': 'Offer', url: event.luma.url, price: 0, priceCurrency: 'USD', availability: 'https://schema.org/InStock' } } : {}),
-            },
-          ]}
-        />
+        <EventJsonLd event={event} faqs={faqs} />
       </Section>
     </>
   );

@@ -322,8 +322,8 @@ function upcoming2027Cards(): OgCard[] {
     return {
       path: p.path,
       eyebrow: `${d.medium} · ${contextLine(p, true)}`,
-      title: 'Agentic Finance',
-      accent: p.city,
+      title: p.brand === 'the-odds' ? p.name.split(': ')[0] : 'Agentic Finance',
+      accent: p.brand === 'the-odds' ? p.name.split(': ')[1] : p.city,
       subtitle: p.subtitle,
       note: p.attendees ? `Up to ${p.attendees} curated attendees` : 'Invitation only',
       image: p.image.src,

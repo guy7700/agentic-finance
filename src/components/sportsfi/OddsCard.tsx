@@ -11,9 +11,12 @@ const link = { target: '_blank', rel: 'noopener noreferrer nofollow' } as const;
 const percent = (chance: number) => (chance > 0 && chance < 0.01 ? '<1%' : `${Math.round(chance * 100)}%`);
 const day = (time: number) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-/** Logos the platform has cleared us to show, in the site's gold. Kept out of /images/logos/, which turns white. */
+/** Each platform's own logo in the site's gold. Kept out of /images/logos/, which CSS turns white. */
 const logos: Record<string, { src: string; width: number; height: number }> = {
   Manifold: { src: '/images/platforms/manifold-gold.svg', width: 99, height: 20 },
+  Hyperliquid: { src: '/images/platforms/hyperliquid-gold.svg', width: 102, height: 16 },
+  Rain: { src: '/images/platforms/rain-gold.svg', width: 105, height: 16 },
+  Myriad: { src: '/images/platforms/myriad-gold.svg', width: 76, height: 20 },
 };
 
 /** Leader first. Checked for colour blindness against the card; each line also carries its figure. */
@@ -78,10 +81,10 @@ function FeedCard({ item, source }: { item: OddsPrediction; source: Parameters<t
 
   return (
     <a ref={card} href={item.href} {...link} className={`${frame} flex flex-col bg-ink-card p-5`}>
-      <span className="flex items-center justify-between gap-3 text-[13px]">
+      <span className="flex h-5 items-center justify-between gap-3 text-[13px]">
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element -- a small SVG, nothing to optimise
-          <img src={asset(logo.src)} width={logo.width} height={logo.height} alt={item.platform} className="-my-1 shrink-0" />
+          <img src={asset(logo.src)} width={logo.width} height={logo.height} alt={item.platform} className="shrink-0" />
         ) : (
           <span className="font-bold text-gold">{item.platform}</span>
         )}

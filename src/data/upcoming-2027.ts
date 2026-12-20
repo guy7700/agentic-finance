@@ -193,15 +193,15 @@ export const upcoming2027: Upcoming2027[] = [
     country: 'France',
     context: 'Signal Week',
     conference: 'Signal Week',
-    eve: true,
     contextEventId: 'signal-week',
     subtitle: SUBTITLE,
     tagline: 'European rules for autonomous finance.',
     positioning:
       'Europe sets much of the world’s regulatory tone. Paris is the room for governance, compliance and the institutional questions agentic finance has to answer before it scales.',
     image: { src: '/images/cities/paris.webp', alt: 'The Louvre pyramid in Paris, lit at night' },
-    startsAt: '2027-07-05T16:00:00+02:00',
-    endsAt: '2027-07-05T20:00:00+02:00',
+    // The first day of Signal Week (6 to 7 July), per Tal (20 Dec 2026).
+    startsAt: '2027-07-06T16:00:00+02:00',
+    endsAt: '2027-07-06T20:00:00+02:00',
     tz: 'CEST',
     timeZone: 'Europe/Paris',
     dateStatus: 'planned',

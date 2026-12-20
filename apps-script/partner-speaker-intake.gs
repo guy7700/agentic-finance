@@ -69,7 +69,7 @@ var EVENTS = [
   { city: 'Hong Kong', day: 'Monday, 1 February 2027', when: 'during Consensus Hong Kong', page: '/events/2027/hong-kong/', until: '2027-02-01' },
   { city: 'Dubai', day: 'Tuesday, 20 April 2027', when: 'during TOKEN2049 Dubai week', page: '/events/2027/af-dubai/', until: '2027-04-20' },
   { city: 'Miami', day: '', when: 'during Consensus Miami week', page: '/events/2027/miami/', until: '2027-05-03' },
-  { city: 'Paris', day: '', when: 'on the eve of Signal Week', page: '/events/2027/paris/', until: '2027-07-05' },
+  { city: 'Paris', day: '', when: 'during Signal Week', page: '/events/2027/paris/', until: '2027-07-06' },
   { city: 'Singapore', day: '', when: 'during TOKEN2049 Singapore week', page: '/events/2027/singapore/', until: '2027-10-05' }
 ];
 var SITE = 'https://agentic-finance.live';

@@ -22,7 +22,7 @@ export function VirtualEventCard({ item, kind }: { item: LiveItem; kind: Virtual
     <article className="flex h-full flex-col rounded-2xl border border-line bg-ink-card p-5 transition-colors hover:border-gold/50 sm:p-6">
       <header className="flex items-center gap-3">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-ink-deep">
-          <Img src="/brand/agentic-finance-logo-gold.svg" alt="" width={324} height={174} className="h-auto w-7" />
+          <Img src="/brand/agentic-finance-mark.svg" alt="" width={82} height={64} className="h-auto w-6" />
         </span>
         <span className="min-w-0">
           <span className="block font-semibold leading-tight">Agentic Finance</span>

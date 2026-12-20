@@ -44,7 +44,7 @@ type Kind = "text" | "url" | "select" | "multi" | "yesno" | "flag";
 type Field = { key: string; label: string; kind: Kind; required?: boolean; max?: number; options?: string[]; labels?: Record<string, string> };
 
 const CATEGORIES = ["Trading", "Payments", "Compliance and security", "Data and research", "Wallets and infrastructure", "Prediction markets", "Other"];
-const CITIES = ["Hong Kong", "Cannes", "Dubai", "Miami", "Paris", "Singapore"];
+const CITIES = ["Hong Kong", "Dubai", "Miami", "Paris", "Singapore"];
 const REGIONS = ["Asia Pacific", "Middle East", "Europe", "North America", "LatAm", "Africa"];
 
 const AUDIENCES: Record<string, { label: string; org: string; fields: Field[] }> = {

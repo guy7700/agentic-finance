@@ -65,12 +65,17 @@ var SERIES_NAME = 'Agentic Finance';
 //   day    goes in the emails only once the date is confirmed; leave it '' until then.
 //   until  the last day (yyyy-mm-dd) the emails may name the event. After it they
 //          fall back to "Agentic Finance", so no email promises a past event.
+//   week   only for a city with two events (Singapore): a word the speaker form's
+//          label holds ("Agentic Finance Singapore 2027, during Sibos week"). A pick
+//          that names the city but no week (the partner form sends "Singapore")
+//          matches every upcoming event in that city.
 var EVENTS = [
   { city: 'Hong Kong', day: 'Monday, 1 February 2027', when: 'during Consensus Hong Kong', page: '/events/2027/hong-kong/', until: '2027-02-01' },
   { city: 'Dubai', day: 'Tuesday, 20 April 2027', when: 'during TOKEN2049 Dubai week', page: '/events/2027/af-dubai/', until: '2027-04-20' },
   { city: 'Miami', day: '', when: 'during Consensus Miami week', page: '/events/2027/miami/', until: '2027-05-03' },
   { city: 'Paris', day: '', when: 'during Signal Week', page: '/events/2027/paris/', until: '2027-07-06' },
-  { city: 'Singapore', day: '', when: 'during TOKEN2049 Singapore week', page: '/events/2027/singapore/', until: '2027-10-05' }
+  { city: 'Singapore', week: 'Sibos', day: '', when: 'during Sibos week', page: '/events/2027/singapore-sibos/', until: '2027-09-20' },
+  { city: 'Singapore', week: 'TOKEN2049', day: '', when: 'during TOKEN2049 Singapore week', page: '/events/2027/singapore/', until: '2027-10-05' }
 ];
 var SITE = 'https://agentic-finance.live';
 
@@ -89,7 +94,12 @@ function eventFor(data, today) {
   var goals = /Events of interest:\s*([^\n]*)/.exec(String(data.goals || ''));
   var picked = [data.events, data.edition, goals && goals[1]]
     .map(function (v) { return v ? String(v) : ''; }).join(' | ');
-  var found = EVENTS.filter(function (e) { return picked.indexOf(e.city) !== -1 && today <= e.until; });
+  var found = EVENTS.filter(function (e) {
+    if (picked.indexOf(e.city) === -1 || today > e.until) return false;
+    if (!e.week || picked.indexOf(e.week) !== -1) return true;
+    // The city is named without a week: match unless another week of that city is named.
+    return !EVENTS.some(function (o) { return o.city === e.city && o.week && picked.indexOf(o.week) !== -1; });
+  });
 
   if (found.length === 1) {
     var e = found[0];
@@ -100,10 +110,11 @@ function eventFor(data, today) {
       page: SITE + e.page
     };
   }
-  var cities = found.map(function (x) { return x.city; });
+  var cities = found.map(function (x) { return x.city; })
+    .filter(function (c, i, all) { return all.indexOf(c) === i; });
   var last = cities.pop();
   return {
-    name: SERIES_NAME + (last ? ' ' + cities.join(', ') + ' and ' + last : ''),
+    name: SERIES_NAME + (last ? ' ' + (cities.length ? cities.join(', ') + ' and ' : '') + last : ''),
     on: '',
     during: '',
     page: SITE + '/events/'

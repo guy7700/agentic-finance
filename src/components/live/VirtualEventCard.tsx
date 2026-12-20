@@ -1,13 +1,13 @@
-import type { LiveItem } from '@/data/live';
-import { liveChannels } from '@/data/live';
+import { liveChannels, liveDate, type LiveItem } from '@/data/live';
 import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
+import { DateTbc } from './LiveDate';
 
 export type VirtualKind = 'space' | 'webinar';
 
 const KIND = {
-  space: { label: 'X Space', icon: 'x' as const },
-  webinar: { label: 'Webinar', icon: 'play' as const },
+  space: { label: 'X Space', icon: 'x' as const, where: 'on X' },
+  webinar: { label: 'Webinar', icon: 'play' as const, where: 'online' },
 };
 
 /**
@@ -17,6 +17,7 @@ const KIND = {
  */
 export function VirtualEventCard({ item, kind }: { item: LiveItem; kind: VirtualKind }) {
   const k = KIND[kind];
+  const d = liveDate(item);
   return (
     <article className="flex h-full flex-col rounded-2xl border border-line bg-ink-card p-5 transition-colors hover:border-gold/50 sm:p-6">
       <header className="flex items-center gap-3">
@@ -39,12 +40,13 @@ export function VirtualEventCard({ item, kind }: { item: LiveItem; kind: Virtual
       <footer className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-paper/85">
         <span className="inline-flex items-center gap-2">
           <Icon name="calendar" size={14} className="text-gold" />
-          {item.date}
+          <time dateTime={d.iso}>{d.long}</time>
         </span>
         <span className="inline-flex items-center gap-2">
           <Icon name="mic" size={14} className="text-gold" />
-          {item.time}
+          {[item.length ?? d.time, k.where].filter(Boolean).join(' · ')}
         </span>
+        {d.tbc ? <DateTbc /> : null}
         <a
           href={item.href ?? liveChannels.x}
           target="_blank"

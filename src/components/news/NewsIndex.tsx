@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PostPhoto } from '../blog/PostPhoto';
+import { DateTbc, UntilOver } from '../live/LiveDate';
 import { NewsletterForm } from '../live/NewsletterForm';
 import { LiveNav } from '../live/LiveNav';
 import { Breadcrumbs, type Crumb } from '../ui/Breadcrumbs';
@@ -8,7 +9,7 @@ import { JsonLd } from '../ui/JsonLd';
 import { Container } from '../ui/Layout';
 import { DeskCard } from './DeskCard';
 import { site } from '@/config/site';
-import { liveChannels, liveSchedule } from '@/data/live';
+import { liveChannels, liveDate, liveSchedule, upcomingLive } from '@/data/live';
 import { CATEGORIES, tagLabel, type NewsCategory } from '@/data/news-taxonomy';
 import {
   archiveMonths,
@@ -221,7 +222,7 @@ function trendingTags(count = 12): string[] {
 }
 
 function Spaces() {
-  const spaces = liveSchedule.spaces.filter((s) => s.status === 'upcoming').slice(0, 2);
+  const spaces = upcomingLive(liveSchedule.spaces).slice(0, 2);
   if (!spaces.length) return null;
   return (
     <section aria-labelledby="spaces-title" className="mt-16 grid gap-8 rounded-2xl border border-line p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-center">
@@ -238,18 +239,20 @@ function Spaces() {
       </div>
       <ul className="grid gap-4 sm:grid-cols-2">
         {spaces.map((s) => (
-          <li key={s.id} className="flex flex-col rounded-xl bg-ink-raised p-5">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">
-              {s.day} {s.month} {s.date.split(' ').pop()} · {s.time.split(' · ')[0]}
-              {s.provisional ? <span className="ml-2 rounded-full border border-gold/40 px-2 py-0.5">Provisional</span> : null}
-            </p>
-            <p className="mt-2 flex-1 text-lg font-medium leading-snug">{s.title}</p>
-            <a href={s.href ?? liveChannels.x} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold-bright transition-colors hover:text-paper">
-              Set a reminder
-              <Icon name="arrow-right" size={14} />
-              <span className="sr-only"> (follow Agentic Finance on X, opens in a new tab)</span>
-            </a>
-          </li>
+          <UntilOver key={s.id} item={s}>
+            <li className="flex flex-col rounded-xl bg-ink-raised p-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">
+                <time dateTime={liveDate(s).iso}>{[liveDate(s).medium, liveDate(s).time].filter(Boolean).join(' · ')}</time>
+              </p>
+              {liveDate(s).tbc ? <DateTbc className="mt-2 self-start" /> : null}
+              <p className="mt-2 flex-1 text-lg font-medium leading-snug">{s.title}</p>
+              <a href={s.href ?? liveChannels.x} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold-bright transition-colors hover:text-paper">
+                Set a reminder
+                <Icon name="arrow-right" size={14} />
+                <span className="sr-only"> (follow Agentic Finance on X, opens in a new tab)</span>
+              </a>
+            </li>
+          </UntilOver>
         ))}
       </ul>
     </section>

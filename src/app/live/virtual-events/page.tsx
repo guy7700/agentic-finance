@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { LiveNav } from '@/components/live/LiveNav';
 import { NewsletterForm } from '@/components/live/NewsletterForm';
+import { UntilOver } from '@/components/live/LiveDate';
 import { PastSpace } from '@/components/live/PastSpace';
 import { VirtualEventCard, type VirtualKind } from '@/components/live/VirtualEventCard';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
-import { liveChannels, liveSchedule, type LiveItem } from '@/data/live';
+import { liveChannels, liveSchedule, pastLive, upcomingLive, type LiveItem } from '@/data/live';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -24,12 +25,11 @@ const VALUE = [
 
 /** X Spaces and webinars on one page (Tal, 29 Nov 2026); /live/spaces and /live/webinars forward here. */
 export default function VirtualEventsPage() {
-  const all: { item: LiveItem; kind: VirtualKind }[] = [
-    ...liveSchedule.spaces.map((item) => ({ item, kind: 'space' as const })),
-    ...liveSchedule.webinars.map((item) => ({ item, kind: 'webinar' as const })),
-  ];
-  const upcoming = all.filter((x) => x.item.status === 'upcoming');
-  const past = all.filter((x) => x.item.status === 'past');
+  // Upcoming soonest first, past latest first; a session moves to the past list once it has run.
+  const byStart = (a: { item: LiveItem }, b: { item: LiveItem }) => Date.parse(a.item.startsAt) - Date.parse(b.item.startsAt);
+  const tag = (kind: VirtualKind) => (item: LiveItem) => ({ item, kind });
+  const upcoming = [...upcomingLive(liveSchedule.spaces).map(tag('space')), ...upcomingLive(liveSchedule.webinars).map(tag('webinar'))].sort(byStart);
+  const past = [...pastLive(liveSchedule.spaces).map(tag('space')), ...pastLive(liveSchedule.webinars).map(tag('webinar'))].sort((a, b) => byStart(b, a));
   return (
     <>
       <PageHero
@@ -48,9 +48,11 @@ export default function VirtualEventsPage() {
               <SectionHeader eyebrow="Upcoming" title="Next sessions." lede="Each date is confirmed on X before the session." size="md" />
               <ul className="mt-8 grid gap-4 md:grid-cols-2">
                 {upcoming.map(({ item, kind }) => (
-                  <li key={item.id}>
-                    <VirtualEventCard item={item} kind={kind} />
-                  </li>
+                  <UntilOver key={item.id} item={item}>
+                    <li>
+                      <VirtualEventCard item={item} kind={kind} />
+                    </li>
+                  </UntilOver>
                 ))}
               </ul>
             </>

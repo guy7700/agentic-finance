@@ -1,4 +1,4 @@
-import type { LiveItem } from '@/data/live';
+import { liveDate, type LiveItem } from '@/data/live';
 import { Img } from '../ui/Img';
 
 /** A past X Space with its artwork and headline figures, for /live/virtual-events/. */
@@ -19,7 +19,7 @@ export function PastSpace({ item }: { item: LiveItem }) {
       ) : null}
       <div className="flex min-w-0 flex-col justify-center">
         <p className="mono-label">
-          {item.date} · X Spaces
+          <time dateTime={liveDate(item).iso}>{liveDate(item).long}</time> · X Spaces
         </p>
         <h3 className="mt-3 text-2xl font-semibold leading-snug sm:text-3xl">{item.title}</h3>
         <p className="mt-4 max-w-xl leading-relaxed text-muted">{item.summary}</p>

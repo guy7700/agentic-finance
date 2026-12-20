@@ -11,7 +11,8 @@ import { formatPostDate, getPosts } from '@/lib/daily';
 import { getSpeaker } from '@/lib/content';
 import { pressForEvent } from '@/lib/press';
 import { toSpeakerCard } from '@/lib/speaker-cards';
-import { liveSchedule } from '@/data/live';
+import { liveDate, liveSchedule, upcomingLive } from '@/data/live';
+import { DateTbc, UntilOver } from '../live/LiveDate';
 import { NetworkSphere } from '../network/NetworkSphere';
 import { NetworkGroups } from '../network/NetworkGroups';
 import { LogoMarqueeRows, type LogoItem } from '../partners/LogoWall';
@@ -455,7 +456,7 @@ export function WhoWeAre() {
 /** 10. Live, as a media desk: the latest news, the next X Spaces, webinars and the monthly newsletter. */
 export function HomeLive() {
   const [lead, ...rest] = getPosts();
-  const spaces = liveSchedule.spaces.filter((s) => s.status === 'upcoming').slice(0, 2);
+  const spaces = upcomingLive(liveSchedule.spaces).slice(0, 2);
   return (
     <Section bordered id="live">
       <Container>
@@ -505,20 +506,30 @@ export function HomeLive() {
                 <Icon name="mic" size={14} className="text-gold" />
                 Upcoming X Spaces
               </p>
-              <ul className="mt-4 flex flex-col gap-3">
-                {spaces.map((s) => (
-                  <li key={s.id} className="flex gap-4">
-                    <span className="flex w-14 shrink-0 flex-col items-center rounded-lg border border-gold/40 py-1.5">
-                      <span className="font-mono text-[10px] uppercase text-gold">{s.month}</span>
-                      <span className="serif-figure text-2xl leading-none">{s.day}</span>
-                    </span>
-                    <span>
-                      <span className="block font-semibold leading-snug">{s.title}</span>
-                      <span className="mt-0.5 block text-sm text-muted">{s.time}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              {spaces.length ? (
+                <ul className="mt-4 flex flex-col gap-3">
+                  {spaces.map((s) => {
+                    const d = liveDate(s);
+                    return (
+                      <UntilOver key={s.id} item={s}>
+                        <li className="flex gap-4">
+                          <time dateTime={d.iso} className="flex w-14 shrink-0 flex-col items-center self-start rounded-lg border border-gold/40 py-1.5">
+                            <span className="font-mono text-[10px] uppercase text-gold">{d.month}</span>
+                            <span className="serif-figure text-2xl leading-none">{d.day}</span>
+                          </time>
+                          <span>
+                            <span className="block font-semibold leading-snug">{s.title}</span>
+                            <span className="mt-0.5 block text-sm text-muted">{[d.time, 'on X'].filter(Boolean).join(' · ')}</span>
+                            {d.tbc ? <DateTbc className="mt-1.5" /> : null}
+                          </span>
+                        </li>
+                      </UntilOver>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="mt-4 leading-relaxed text-muted">New sessions are announced here, on X and in the monthly newsletter.</p>
+              )}
               <Link href="/live/virtual-events" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold hover:text-gold-bright">
                 Virtual Events <Icon name="arrow-right" size={14} />
               </Link>

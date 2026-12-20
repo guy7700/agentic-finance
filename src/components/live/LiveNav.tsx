@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { liveDate } from '@/data/live';
 import { cn } from '@/lib/cn';
+import { DateTbc } from './LiveDate';
 
 export type LiveSection = 'overview' | 'news' | 'headlines' | 'virtual' | 'newsletter';
 
@@ -35,18 +37,19 @@ export function LiveNav({ current, className }: { current: LiveSection; classNam
   );
 }
 
-/** A Live programme entry: date block, title, time and summary. Provisional dates say so. */
+/** A Live programme entry: date block, title, time and summary. Planned dates say so. */
 export function LiveEntry({ item }: { item: import('@/data/live').LiveItem }) {
+  const d = liveDate(item);
   return (
     <article className="flex gap-5 rounded-2xl border border-line bg-ink-card p-6">
       <span className="flex w-16 shrink-0 flex-col items-center self-start rounded-xl border border-gold/40 py-2">
-        <span className="font-mono text-[11px] uppercase text-gold">{item.month}</span>
-        <span className="serif-figure text-3xl leading-none">{item.day}</span>
+        <span className="font-mono text-[11px] uppercase text-gold">{d.month}</span>
+        <span className="serif-figure text-3xl leading-none">{d.day}</span>
       </span>
       <div>
         <p className="mono-label">
-          {item.date} · {item.time}
-          {item.provisional ? <span className="ml-2 rounded-full border border-gold/40 px-2 py-0.5 text-gold">Provisional</span> : null}
+          {[d.long, item.length ?? d.time].filter(Boolean).join(' · ')}
+          {d.tbc ? <DateTbc className="ml-2" /> : null}
         </p>
         <h3 className="mt-2 text-xl font-semibold leading-snug">{item.title}</h3>
         <p className="mt-2 leading-relaxed text-muted">{item.summary}</p>

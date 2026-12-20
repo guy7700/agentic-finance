@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { PostCard } from '@/components/blog/PostCard';
 import { LiveNav } from '@/components/live/LiveNav';
 import { NewsletterForm } from '@/components/live/NewsletterForm';
+import { UntilOver } from '@/components/live/LiveDate';
 import { VirtualEventCard } from '@/components/live/VirtualEventCard';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
-import { liveSchedule } from '@/data/live';
+import { liveSchedule, upcomingLive } from '@/data/live';
 import { formatPostDate, getPosts } from '@/lib/daily';
 import { pageMetadata } from '@/lib/seo';
 
@@ -22,9 +23,9 @@ export const metadata: Metadata = pageMetadata({
 export default function LivePage() {
   const [lead, ...latest] = getPosts();
   const upcoming = [
-    ...liveSchedule.spaces.filter((s) => s.status === 'upcoming').map((item) => ({ item, kind: 'space' as const })),
-    ...liveSchedule.webinars.filter((w) => w.status === 'upcoming').map((item) => ({ item, kind: 'webinar' as const })),
-  ];
+    ...upcomingLive(liveSchedule.spaces).map((item) => ({ item, kind: 'space' as const })),
+    ...upcomingLive(liveSchedule.webinars).map((item) => ({ item, kind: 'webinar' as const })),
+  ].sort((a, b) => Date.parse(a.item.startsAt) - Date.parse(b.item.startsAt));
   return (
     <>
       <PageHero
@@ -108,9 +109,11 @@ export default function LivePage() {
             />
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
               {upcoming.map(({ item, kind }) => (
-                <li key={item.id}>
-                  <VirtualEventCard item={item} kind={kind} />
-                </li>
+                <UntilOver key={item.id} item={item}>
+                  <li>
+                    <VirtualEventCard item={item} kind={kind} />
+                  </li>
+                </UntilOver>
               ))}
             </ul>
           </Container>

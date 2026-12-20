@@ -370,40 +370,6 @@ html[data-scroll-lock='true'] {
   }
 }
 
-/* Home hero network (AgentNetwork): value moves along the links, two agents breathe. Without this
-   block (reduced motion) the flows stay where their inline offset puts them: a composed still. */
-@keyframes af-flow {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes af-halo {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .af-flow {
-    animation-name: af-flow;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-  .af-agent-halo {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: af-halo 5.5s ease-in-out infinite;
-  }
-}
-
 /* The second logo row of a two-row marquee runs the other way. */
 @keyframes af-marquee-reverse {
   from {

@@ -80,17 +80,15 @@ export function VideoPlayer({ src, poster, title, duration, hasAudio = true, cla
  * the route is hidden. `className` styles a wrapper (position, opacity), so
  * the fade-in rises to that opacity instead of flashing at full strength.
  */
-/** `narrowOnly` plays it only below 1024px (the home hero, where wide screens show the agent network instead). */
-export function AmbientVideo({ src, className, allScreens, narrowOnly }: { src: string; className?: string; allScreens?: boolean; narrowOnly?: boolean }) {
+export function AmbientVideo({ src, className, allScreens }: { src: string; className?: string; allScreens?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
 
   useLayoutEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isWide = window.matchMedia('(min-width: 1024px)').matches;
-    const wide = allScreens || isWide;
+    const wide = allScreens || window.matchMedia('(min-width: 1024px)').matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (reduce || !wide || saveData || (narrowOnly && isWide)) return;
+    if (reduce || !wide || saveData) return;
     const start = () => setActive(true);
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(start, { timeout: 2500 });
@@ -98,7 +96,7 @@ export function AmbientVideo({ src, className, allScreens, narrowOnly }: { src: 
     }
     const t = setTimeout(start, 1200);
     return () => clearTimeout(t);
-  }, [allScreens, narrowOnly]);
+  }, [allScreens]);
 
   useLayoutEffect(() => {
     const v = ref.current;

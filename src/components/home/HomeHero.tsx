@@ -1,4 +1,4 @@
-import { Sora } from 'next/font/google';
+import { Instrument_Serif } from 'next/font/google';
 import Link from 'next/link';
 import { primaryActions } from '@/config/site';
 import { getEdition } from '@/data/editions';
@@ -11,12 +11,11 @@ import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
 import { Container } from '../ui/Layout';
 import { PostPhoto } from '../blog/PostPhoto';
-import { AgentNetwork } from './AgentNetwork';
 import { FreshOnly } from './FreshOnly';
 
-// The headline face on wide screens (Tal, 20 Dec 2026): Sora, a geometric sans close to the shapes of
-// our wordmark. Free (SIL Open Font License), self-hosted by next/font, one weight, swapped in.
-const sora = Sora({ subsets: ['latin'], weight: ['600'], variable: '--font-hero', display: 'swap' });
+// The headline face on wide screens (Guy, 20 Dec 2026): Instrument Serif, a tall editorial serif, with
+// "Meets" in its italic. Free (SIL Open Font License), self-hosted by next/font, swapped in.
+const heroFont = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-hero', display: 'swap' });
 
 /** Darkens the top and the text side, then fades fully into --color-ink so the hero runs into the next section with no seam. */
 const SCRIM = [
@@ -28,10 +27,9 @@ const SCRIM = [
  * The hero (Tal's review, 26 Nov 2026): a short headline, the next event as a card beside it, and
  * the latest Wire story as an editorial feature underneath (shown while it is under 7 days old).
  *
- * Wide screens (Tal, 20 Dec 2026): the agent network behind (AgentNetwork, still under reduced
- * motion), the mark beside "Agentic Finance", the headline set large in Sora with "Meets" in gold,
- * and a smaller next-event card. Below 1024px the hero is unchanged: the Singapore film runs behind,
- * silent, with the same text and card as before.
+ * The Singapore film runs behind, silent, on every screen. Wide screens (Tal, 20 Dec 2026): the mark
+ * beside "Agentic Finance", the headline set large with "Meets" in gold, and a smaller next-event
+ * card. Below 1024px the text and card are as before.
  */
 export function HomeHero() {
   const next = nextEdition2027();
@@ -43,18 +41,11 @@ export function HomeHero() {
   const heroImg = fresh ? postImage(fresh) : null;
 
   return (
-    <section aria-labelledby="hero-title" className={`${sora.variable} relative isolate overflow-hidden`}>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-ink lg:bg-ink-deep">
-        {film ? (
-          <div className="lg:hidden">
-            <AmbientVideo src={film.src} allScreens narrowOnly className="absolute inset-0 h-full w-full object-cover opacity-35" />
-          </div>
-        ) : null}
-        <div className="absolute inset-0 lg:hidden" style={{ background: SCRIM }} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_80%_25%,rgb(209_182_121/0.12),transparent_70%)] lg:bg-[radial-gradient(ellipse_55%_65%_at_72%_45%,rgb(209_182_121/0.14),transparent_70%)]" />
-        <AgentNetwork className="absolute inset-0 hidden h-full w-full lg:block" />
-        {/* Runs the hero into the next section with no seam. */}
-        <div className="absolute inset-x-0 bottom-0 hidden h-32 bg-gradient-to-b from-transparent to-ink lg:block" />
+    <section aria-labelledby="hero-title" className={`${heroFont.variable} relative isolate overflow-hidden`}>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-ink">
+        {film ? <AmbientVideo src={film.src} allScreens className="absolute inset-0 h-full w-full object-cover opacity-35" /> : null}
+        <div className="absolute inset-0" style={{ background: SCRIM }} />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_80%_25%,rgb(209_182_121/0.12),transparent_70%)]" />
       </div>
 
       <Container wide className="pb-12 pt-[calc(var(--header-h)+40px)] sm:pb-14 lg:flex lg:min-h-[min(86svh,760px)] lg:flex-col lg:justify-center lg:pb-16">
@@ -67,10 +58,10 @@ export function HomeHero() {
               <Img src="/brand/agentic-finance-mark.svg" alt="" width={82} height={64} preload className="hidden h-8 w-auto lg:block" />
               Agentic Finance
             </h1>
-            <p className="mt-4 font-[family-name:var(--font-playfair)] text-[clamp(1.6rem,1.1rem+1.6vw,2.6rem)] font-medium leading-tight text-gold-bright [text-shadow:0_2px_14px_rgb(0_0_0/0.6)] lg:mt-7 lg:font-[family-name:var(--font-hero)] lg:text-[clamp(2.75rem,4.3vw,5rem)] lg:[text-wrap:wrap] lg:font-semibold lg:leading-[1.02] lg:tracking-[-0.035em] lg:text-paper lg:[text-shadow:none]">
+            <p className="mt-4 font-[family-name:var(--font-playfair)] text-[clamp(1.6rem,1.1rem+1.6vw,2.6rem)] font-medium leading-tight text-gold-bright [text-shadow:0_2px_14px_rgb(0_0_0/0.6)] lg:mt-7 lg:font-[family-name:var(--font-hero)] lg:text-[clamp(3.5rem,6.4vw,6.75rem)] lg:[text-wrap:wrap] lg:font-normal lg:leading-[0.95] lg:tracking-[-0.02em] lg:text-paper lg:[text-shadow:0_2px_24px_rgb(0_0_0/0.55)]">
               The Future of Finance{' '}
               <span className="lg:block">
-                <span className="lg:bg-gradient-to-r lg:from-gold-bright lg:via-gold lg:to-gold-deep lg:bg-clip-text lg:text-transparent">Meets</span> AI
+                <span className="lg:bg-gradient-to-r lg:from-gold-bright lg:via-gold lg:to-gold-deep lg:bg-clip-text lg:pr-[0.08em] lg:italic lg:text-transparent">Meets</span> AI
               </span>
             </p>
             <p className="mt-3 max-w-xl text-lg font-light leading-relaxed text-paper/85 sm:text-xl [text-shadow:0_1px_10px_rgb(0_0_0/0.6)] lg:mt-6">

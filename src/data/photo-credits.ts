@@ -6,7 +6,7 @@
  * a note that they were changed (all are cropped to 16:9 and resized).
  */
 export type PhotoCredit = {
-  /** File under public/assets/events. */
+  /** File under public/assets/events, or a full path from the site root (starting with /). */
   file: string;
   place: string;
   author: string;
@@ -38,6 +38,7 @@ export const photoCredits: PhotoCredit[] = [
   { file: 'rome.jpg', place: 'Rome', author: 'Cristina Gottardi', ...UNSPLASH, sourceUrl: 'https://unsplash.com/photos/coliseum-rome-italy-VhlLC2eNSuo' },
   { file: 'san-francisco.jpg', place: 'San Francisco', author: 'Denys Nevozhai', ...UNSPLASH, sourceUrl: 'https://unsplash.com/photos/golden-gate-bridge-san-francisco-ts-CYh3wUE4' },
   { file: 'san-jose.jpg', place: 'San Jose', author: 'Adam Schultz', ...commons('CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/'), sourceUrl: 'https://commons.wikimedia.org/wiki/File:SAN_JOSE_CALIFORNIA_BAYAREA01.jpg' },
+  { file: '/images/cities/singapore-cbd.webp', place: 'Singapore (TOKEN2049 week)', author: 'Dennis Schmidt', ...UNSPLASH, sourceUrl: 'https://unsplash.com/photos/a-view-of-a-city-at-night-from-the-top-of-a-building-_vwVHqGkHUg' },
   { file: 'seoul.jpg', place: 'Seoul', author: 'Yohan Cho', ...UNSPLASH, sourceUrl: 'https://unsplash.com/photos/lighted-city-skyline-at-night-Mwvhyd22Lyw' },
   { file: 'vancouver.jpg', place: 'Vancouver', author: 'Murray Foubister', ...commons('CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'), sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vancouver_skyline_(49108878382).jpg' },
 ];

@@ -250,7 +250,7 @@ export const upcoming2027: Upcoming2027[] = [
     tagline: 'Back where the series began.',
     positioning:
       'Asia’s financial centre and home of the first edition. The second Singapore room builds on 2026: the same seniority, sharper questions.',
-    image: { src: '/images/cities/singapore.webp', alt: 'Marina Bay at night, Gardens by the Bay and Marina Bay Sands across the water' },
+    image: { src: '/images/cities/singapore-cbd.webp', alt: 'Singapore’s financial district at sunset, seen from above Marina Bay' },
     // The evening before TOKEN2049 Singapore (6 to 7 October), picked provisionally (Tal, 26 Nov 2026).
     // The date is still being checked (20 Dec 2026): change SINGAPORE_DAY above.
     ...hours(SINGAPORE_DAY, '16:00', '20:00', '+08:00'),

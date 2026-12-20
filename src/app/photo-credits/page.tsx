@@ -28,7 +28,7 @@ export default function PhotoCreditsPage() {
             {photoCredits.map((c) => (
               <li key={c.file} className="flex gap-4 rounded-xl border border-line bg-ink-card p-3">
                 <div className="relative aspect-[16/9] w-28 shrink-0 overflow-hidden rounded-lg border border-line">
-                  <Img src={`/assets/events/${c.file}`} alt="" fill sizes="112px" className="object-cover" />
+                  <Img src={c.file.startsWith('/') ? c.file : `/assets/events/${c.file}`} alt="" fill sizes="112px" className="object-cover" />
                 </div>
                 <div className="min-w-0 text-[13.5px] leading-snug">
                   <p className="font-medium text-paper">{c.place}</p>

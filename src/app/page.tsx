@@ -33,10 +33,10 @@ const FEATURED_SPEAKERS = [
 ];
 
 /**
- * Home page, in the order of Tal's review (26 Nov 2026): hero with the next event and the featured
- * story, partner logos, the 2027 editions, past editions, speakers, the Network, what partners
- * receive, the eToro story, who we are and Live. The Index, media and closing band left the page:
- * the Index is in the menu, media and press under About.
+ * Home page, in the order of Tal's review (20 Dec 2026): hero with the next event and the featured
+ * story, partner logos, the 2027 editions, the Network, Live, past editions, speakers, then what
+ * partners receive, the eToro story and who we are (in their earlier order). The Index, media and
+ * closing band left the page on 26 Nov 2026: the Index is in the menu, media and press under About.
  */
 export default function HomePage() {
   const next = getEdition(nextEvent.id);
@@ -47,13 +47,13 @@ export default function HomePage() {
       <HomeHero />
       <HomeLogoStrip />
       <NextEditions />
+      <HomeNetwork />
+      <HomeLive />
       <PastEditions events={pastEvents} />
       <HomeSpeakers slugs={FEATURED_SPEAKERS} />
-      <HomeNetwork />
       <PartnerBenefits />
       <EtoroStory />
       <WhoWeAre />
-      <HomeLive />
 
       <JsonLd
         data={[

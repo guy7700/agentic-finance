@@ -10,7 +10,7 @@
 /events/2025/web2-to-web3-abu-dhabi
 /events/2027
 /events/2027/hong-kong
-/events/2027/cannes
+/events/2027/singapore-sibos
 /events/2027/af-dubai
 /events/2027/miami
 /events/2027/paris

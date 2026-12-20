@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<'/events/2027/[slug
   const d = eventDate(page);
   return pageMetadata({
     title: `${page.name}, ${d.medium}`,
-    description: `${page.name}${page.name.includes(':') ? ',' : ':'} ${d.long}, ${d.time}, ${contextLine(page)}. ${page.attendees ? `Up to ${page.attendees} curated attendees. ` : ''}Invitation only.`,
+    description: `${page.name}${page.name.includes(':') ? ',' : ':'} ${d.long}, ${d.timeInline}, ${contextLine(page)}. ${page.attendees ? `Up to ${page.attendees} curated attendees. ` : ''}Invitation only.`,
     path: page.path,
     noindex: !page.published,
   });

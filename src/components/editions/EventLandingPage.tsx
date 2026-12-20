@@ -63,7 +63,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
   const week = isHk ? hkWeekEvents.filter((e) => e.date) : [];
   const keyFacts = [
     { value: d.short, label: d.weekday },
-    { value: d.start, label: `To ${d.end} ${event.tz}` },
+    d.hasHours ? { value: d.start, label: `To ${d.end} ${event.tz}` } : { value: d.time, label: contextLine(event, true) },
     event.attendees ? { value: String(event.attendees), label: 'Curated attendees, at most' } : { value: 'Invite', label: 'Only. No tickets' },
   ];
 

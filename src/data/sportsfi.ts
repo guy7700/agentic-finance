@@ -168,7 +168,7 @@ export function sportsPlan(e: Upcoming2027) {
 export function sportsFaqs(e: Upcoming2027): LandingFaq[] {
   const own: Record<string, string> = {
     who: 'Senior decision-makers in sports and finance: leagues, clubs and federations, prediction market and betting platforms, funds, regulators, sports lawyers and insurers, and the builders of tokenization and agentic AI.',
-    where: `${eventDate(e).long}, ${eventDate(e).time}, in ${e.city}. It is the day after the Miami Grand Prix and the day before Consensus Miami, which runs ${contextDates(e)}. The venue is shared with registered guests.`,
+    where: `${eventDate(e).long}, ${eventDate(e).timeInline}, in ${e.city}. It is the day after the Miami Grand Prix and the day before Consensus Miami, which runs ${contextDates(e)}.`,
   };
   const faqs = landingFaqs(e).map((f) => ({ ...f, a: own[f.id] ?? f.a }));
   faqs.splice(

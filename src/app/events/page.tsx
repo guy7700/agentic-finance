@@ -15,10 +15,13 @@ import { contextLine, eventDate, nextEdition2027, upcoming2027 } from '@/data/up
 import { pageMetadata } from '@/lib/seo';
 
 const next = nextEdition2027();
+/** "Dubai, Miami, Paris and Singapore": the cities after the next event, each once, in date order. */
+const laterCities = [...new Set(upcoming2027.slice(upcoming2027.indexOf(next) + 1).map((e) => e.city))];
+const thenLine = laterCities.length > 1 ? `${laterCities.slice(0, -1).join(', ')} and ${laterCities.at(-1)}` : laterCities.join('');
 
 export const metadata: Metadata = pageMetadata({
   title: 'Our events: Agentic Finance worldwide',
-  description: `Face-to-face gatherings around the world, alongside the industry's major weeks. Next: ${next.name}, ${eventDate(next).medium}. Then Cannes, Dubai, Miami, Paris and Singapore in 2027.`,
+  description: `Face-to-face gatherings around the world, alongside the industry's major weeks. Next: ${next.name}, ${eventDate(next).medium}.${thenLine ? ` Then ${thenLine} in 2027.` : ''}`,
   path: '/events',
 });
 

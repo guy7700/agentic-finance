@@ -6,10 +6,14 @@ import type { ImageAsset } from './types';
  * registration links and pages are written. The home page, /events, /events/2027,
  * the menu, the event pages, the share cards and the sitemap all read from here.
  *
- * Schedule (Tal's review, 26 Nov 2026): Hong Kong, Cannes, Dubai, Miami, Paris,
- * Singapore (Cannes is an Agentic Finance edition, not The Odds). Each edition is an afternoon summit (16:00 to 19:00) followed by a
- * Founders and Funders Dinner (19:00 to 20:00), on the evening before or the first
- * day of the main conference it runs during.
+ * Schedule (Tal's review, 26 Nov 2026; changed by Tal on 20 Dec 2026): Hong Kong, Dubai, Miami,
+ * Paris, Singapore during Sibos week, Singapore during TOKEN2049 week. Each edition is an afternoon
+ * summit (16:00 to 19:00) followed by a Founders and Funders Dinner (19:00 to 20:00), on the
+ * evening before or the first day of the main conference it runs during. Miami is a daytime
+ * event (Tal, 20 Dec 2026).
+ *
+ * Where the hours are not decided, the record gives only the day and `partOfDay` (see `day()`):
+ * pages then say "Evening" or "Daytime" and never show invented times.
  *
  * `dateStatus` keeps estimates honest: only 'confirmed' is shown as a plain date.
  * 'planned' (a date Tal approved for planning) and 'provisional' (the evening before
@@ -54,6 +58,11 @@ export type Upcoming2027 = {
   endsAt: string;
   tz: string;
   timeZone: string;
+  /**
+   * Set while the hours are not decided: the part of the day we run. `startsAt` and `endsAt` then
+   * span the whole local day (see `day()`), and pages show "Evening" or "Daytime" in place of times.
+   */
+  partOfDay?: 'evening' | 'daytime';
   dateStatus: 'confirmed' | 'planned' | 'provisional';
   /** "Up to N curated attendees", only where agreed. */
   attendees?: number;
@@ -69,6 +78,27 @@ export type Upcoming2027 = {
 };
 
 const SUBTITLE = 'Where finance leaders meet the technology of tomorrow.';
+
+/**
+ * A day whose hours are not decided yet: `startsAt` and `endsAt` span the local day, so the event
+ * counts as upcoming until the day is over there. Spread it into a record with `partOfDay`.
+ */
+function day(date: string, utcOffset: string) {
+  return { startsAt: `${date}T00:00:00${utcOffset}`, endsAt: `${date}T23:59:00${utcOffset}` };
+}
+
+/** A day with its hours, in local time: hours('2027-10-05', '16:00', '20:00', '+08:00'). */
+function hours(date: string, start: string, end: string, utcOffset: string) {
+  return { startsAt: `${date}T${start}:00${utcOffset}`, endsAt: `${date}T${end}:00${utcOffset}` };
+}
+
+/**
+ * The days still being checked, one line each. Sibos Singapore is tentative (Tal, 20 Dec 2026);
+ * Singapore during TOKEN2049 week is provisional; Miami's hours are not decided.
+ */
+const MIAMI_DAY = '2027-05-03';
+const SIBOS_SINGAPORE_DAY = '2027-09-20';
+const SINGAPORE_DAY = '2027-10-05';
 
 export const upcoming2027: Upcoming2027[] = [
   {
@@ -96,30 +126,6 @@ export const upcoming2027: Upcoming2027[] = [
     attendees: 400,
     // "Agentic Finance Hong Kong" on the More & More Events calendar (checked 26 Nov 2026).
     luma: { eventId: 'evt-DTBF4KNDrFSuCux', url: 'https://luma.com/afhk27' },
-    published: true,
-  },
-  {
-    slug: 'afcannes',
-    path: '/events/2027/cannes',
-    editionSlug: 'cannes-2027',
-    brand: 'agentic-finance',
-    name: 'Agentic Finance Cannes',
-    city: 'Cannes',
-    country: 'France',
-    context: 'EthCC',
-    contextEventId: 'ethcc',
-    contextUrl: 'https://ethcc.io',
-    subtitle: SUBTITLE,
-    tagline: 'Europe’s builders, in one room with its institutions.',
-    positioning:
-      'EthCC, Europe’s largest Ethereum conference, comes to Cannes in April. The room where the teams building on-chain infrastructure meet the institutions that will put agents to work on it.',
-    image: { src: '/assets/events/cannes.jpg', alt: 'Yachts in the harbour at Cannes, with the Mediterranean coast behind' },
-    heroYouTube: { id: 'Q7TzZqKzbrA', title: 'EthCC[9] Aftermovie (Ethereum France)' },
-    startsAt: '2027-04-13T16:00:00+02:00',
-    endsAt: '2027-04-13T20:00:00+02:00',
-    tz: 'CEST',
-    timeZone: 'Europe/Paris',
-    dateStatus: 'planned',
     published: true,
   },
   {
@@ -168,8 +174,9 @@ export const upcoming2027: Upcoming2027[] = [
       'The Miami Grand Prix ends on Sunday 2 May. Consensus Miami opens on Tuesday 4 May. The people who run sport and the people who run markets are in the same city, and we take the day in between.',
     image: { src: '/assets/events/miami.jpg', alt: 'The Miami waterfront skyline at sunset' },
     heroYouTube: { id: 'mEU1btCYBbo', title: 'Consensus 2026 Miami, Day 1 recap (CoinDesk)' },
-    startsAt: '2027-05-03T16:00:00-04:00',
-    endsAt: '2027-05-03T20:00:00-04:00',
+    // A daytime event; the hours are not decided (Tal, 20 Dec 2026).
+    ...day(MIAMI_DAY, '-04:00'),
+    partOfDay: 'daytime',
     tz: 'EDT',
     timeZone: 'America/New_York',
     dateStatus: 'planned',
@@ -201,6 +208,33 @@ export const upcoming2027: Upcoming2027[] = [
     published: true,
   },
   {
+    slug: 'afsibos',
+    path: '/events/2027/singapore-sibos',
+    editionSlug: 'singapore-sibos-2027',
+    brand: 'agentic-finance',
+    // An Agentic Finance event held during Sibos week, produced independently by More & More: not
+    // part of Sibos and not connected to Swift or the Sibos organisers (Tal, 20 Dec 2026). The name
+    // stays our own; pages tell the two Singapore events apart by their week (`eventLabel`).
+    name: 'Agentic Finance Singapore',
+    city: 'Singapore',
+    country: 'Singapore',
+    context: 'Sibos week',
+    conference: 'Sibos',
+    contextEventId: 'sibos-sg',
+    subtitle: SUBTITLE,
+    tagline: 'The week the world’s banks come to Singapore.',
+    positioning:
+      'Sibos week brings banks, market infrastructures and payment networks to Singapore. We host an independent Agentic Finance evening that week, for the people deciding how AI agents will move money through them.',
+    image: { src: '/images/cities/singapore.webp', alt: 'Marina Bay at night, Gardens by the Bay and Marina Bay Sands across the water', position: '30% 50%' },
+    // An evening; the date is tentative and the hours are not decided (Tal, 20 Dec 2026).
+    ...day(SIBOS_SINGAPORE_DAY, '+08:00'),
+    partOfDay: 'evening',
+    tz: 'SGT',
+    timeZone: 'Asia/Singapore',
+    dateStatus: 'provisional',
+    published: true,
+  },
+  {
     slug: 'afsingapore',
     path: '/events/2027/singapore',
     editionSlug: 'singapore-2027',
@@ -218,8 +252,8 @@ export const upcoming2027: Upcoming2027[] = [
       'Asia’s financial centre and home of the first edition. The second Singapore room builds on 2026: the same seniority, sharper questions.',
     image: { src: '/images/cities/singapore.webp', alt: 'Marina Bay at night, Gardens by the Bay and Marina Bay Sands across the water' },
     // The evening before TOKEN2049 Singapore (6 to 7 October), picked provisionally (Tal, 26 Nov 2026).
-    startsAt: '2027-10-05T16:00:00+08:00',
-    endsAt: '2027-10-05T20:00:00+08:00',
+    // The date is still being checked (20 Dec 2026): change SINGAPORE_DAY above.
+    ...hours(SINGAPORE_DAY, '16:00', '20:00', '+08:00'),
     tz: 'SGT',
     timeZone: 'Asia/Singapore',
     dateStatus: 'provisional',
@@ -261,33 +295,68 @@ function parts(p: Upcoming2027, iso: string) {
   };
 }
 
-/** Everything a page needs to show an edition's day: "Monday 1 February 2027", "16:00 to 20:00 HKT", "1 Feb". */
+const PART_OF_DAY = { evening: 'Evening', daytime: 'Daytime' } as const;
+
+/**
+ * Everything a page needs to show an edition's day: "Monday 1 February 2027", "16:00 to 20:00 HKT",
+ * "1 Feb". Without decided hours, `time` is "Evening" or "Daytime" and `start` and `end` are empty.
+ */
 export function eventDate(p: Upcoming2027) {
   const s = parts(p, p.startsAt);
   const e = parts(p, p.endsAt);
+  const part = p.partOfDay ? PART_OF_DAY[p.partOfDay] : undefined;
   return {
     long: `${s.weekday} ${s.day} ${s.month} ${s.year}`,
     medium: `${s.day} ${s.month} ${s.year}`,
     short: `${s.day} ${s.monthShort}`,
     monthYear: `${s.month} ${s.year}`,
     weekday: s.weekday,
-    start: s.time,
-    end: e.time,
-    time: `${s.time} to ${e.time} ${p.tz}`,
+    start: part ? '' : s.time,
+    end: part ? '' : e.time,
+    time: part ?? `${s.time} to ${e.time} ${p.tz}`,
+    /** The same within a sentence: "16:00 to 20:00 HKT", or "in the evening". */
+    timeInline: part ? (p.partOfDay === 'evening' ? 'in the evening' : 'during the day') : `${s.time} to ${e.time} ${p.tz}`,
+    /** False while only the part of the day is known. */
+    hasHours: !part,
     /** True when the day may still move: shown with a "Provisional" note. */
     provisional: p.dateStatus !== 'confirmed',
   };
 }
 
-/** The programme of the day, from its times: the summit, then the Founders and Funders Dinner. */
+/**
+ * Start and end for structured data (schema.org Event): the full date and time, or only the day
+ * while the hours are not decided, so search engines are never given invented times.
+ */
+export function eventSchemaDates(p: Upcoming2027): { startDate: string; endDate: string } {
+  if (!p.partOfDay) return { startDate: p.startsAt, endDate: p.endsAt };
+  return { startDate: p.startsAt.slice(0, 10), endDate: p.endsAt.slice(0, 10) };
+}
+
+/**
+ * The programme of the day, from its times: the summit, then the Founders and Funders Dinner.
+ * Without decided hours it names the part of the day; a daytime event has no dinner.
+ */
 export function eventPlan(p: Upcoming2027) {
-  const { start, end } = eventDate(p);
+  const { start, end, time, hasHours } = eventDate(p);
   const dinner = '19:00';
-  return [
-    { when: `${start} to ${dinner}`, title: 'The Summit', body: 'Keynotes, panels and curated discussions on AI agents in finance, with private rooms for business meetings.' },
-    { when: `${dinner} to ${end}`, title: 'Founders and Funders Dinner', body: 'Founders, investors and institutions at one table, to carry the afternoon’s conversations forward.' },
-    { when: 'Throughout', title: 'The room', body: 'Hand-selected guests, curated introductions, light food and beverages.' },
-  ];
+  const summit = { title: 'The Summit', body: 'Keynotes, panels and curated discussions on AI agents in finance, with private rooms for business meetings.' };
+  const supper = { title: 'Founders and Funders Dinner', body: 'Founders, investors and institutions at one table, to carry the afternoon’s conversations forward.' };
+  const room = { when: 'Throughout', title: 'The room', body: 'Hand-selected guests, curated introductions, light food and beverages.' };
+  if (!hasHours) {
+    return p.partOfDay === 'daytime'
+      ? [{ when: time, ...summit }, room]
+      : [{ when: time, ...summit }, { when: 'After the summit', ...supper, body: 'Founders, investors and institutions at one table, to carry the conversations forward.' }, room];
+  }
+  return [{ when: `${start} to ${dinner}`, ...summit }, { when: `${dinner} to ${end}`, ...supper }, room];
+}
+
+/**
+ * The event's name for lists and pickers, with its week when another event shares the city:
+ * "Agentic Finance Singapore 2027, during Sibos week". `suffix` follows the name (" 2027").
+ */
+export function eventLabel(p: Upcoming2027, suffix = ''): string {
+  const shared = upcoming2027.some((x) => x !== p && x.city === p.city);
+  return shared ? `${p.name}${suffix}, ${contextLine(p)}` : `${p.name}${suffix}`;
 }
 
 /** "during TOKEN2049 Dubai week", or "on the eve of Signal Week". `cap` starts it with a capital. */

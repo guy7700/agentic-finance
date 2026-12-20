@@ -1,5 +1,5 @@
 import type { LandingFaq } from '@/data/event-landing';
-import { contextLine, type Upcoming2027 } from '@/data/upcoming-2027';
+import { contextLine, eventSchemaDates, type Upcoming2027 } from '@/data/upcoming-2027';
 import { absoluteUrl } from '@/lib/paths';
 import { JsonLd } from '../ui/JsonLd';
 
@@ -18,8 +18,7 @@ export function EventJsonLd({ event, faqs }: { event: Upcoming2027; faqs: Landin
           '@type': 'Event',
           name: event.name,
           description: `${event.subtitle} ${contextLine(event, true)}, ${event.city}.`,
-          startDate: event.startsAt,
-          endDate: event.endsAt,
+          ...eventSchemaDates(event),
           eventStatus: 'https://schema.org/EventScheduled',
           eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
           location: { '@type': 'Place', name: event.city, address: { '@type': 'PostalAddress', addressLocality: event.city, addressCountry: event.country } },

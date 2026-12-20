@@ -117,12 +117,14 @@ export function landingFaqs(e: Upcoming2027): LandingFaq[] {
     {
       id: 'where',
       q: 'Where and when?',
-      a: `${d.long}, ${d.time}, in ${e.city}, ${anchor}. The venue is shared with registered guests.`,
+      a: `${d.long}, ${d.timeInline}, in ${e.city}, ${anchor}. The venue is shared with registered guests.`,
     },
     {
       id: 'format',
       q: 'What happens on the day?',
-      a: `The Summit runs from ${d.start} to 19:00: keynotes, panels and curated discussions, with private rooms for meetings. The Founders and Funders Dinner follows until ${d.end}.`,
+      a: d.hasHours
+        ? `The Summit runs from ${d.start} to 19:00: keynotes, panels and curated discussions, with private rooms for meetings. The Founders and Funders Dinner follows until ${d.end}.`
+        : `The Summit: keynotes, panels and curated discussions, with private rooms for meetings.${e.partOfDay === 'daytime' ? '' : ' The Founders and Funders Dinner follows.'}`,
     },
     {
       id: 'anchor',

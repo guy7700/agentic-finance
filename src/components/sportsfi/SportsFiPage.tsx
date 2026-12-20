@@ -87,7 +87,7 @@ export async function SportsFiPage({ event }: { event: Upcoming2027 }) {
                   Miami: <span className="text-gold">SportsFi</span>
                 </span>
               </h1>
-              <p className="lede max-w-xl">{event.subtitle} One afternoon in Miami, the day before Consensus opens.</p>
+              <p className="lede max-w-xl">{event.subtitle} A daytime event in Miami, the day before Consensus opens.</p>
               <div className="flex flex-wrap gap-3.5">
                 <ApplyButton event={event} />
                 <ButtonLink href={partnerHref} variant="outline" size="lg">
@@ -139,7 +139,7 @@ export async function SportsFiPage({ event }: { event: Upcoming2027 }) {
           <Container className="pb-[330px] pt-20 lg:py-36">
             <Eyebrow>The concept</Eyebrow>
             <h2 id="about-title" className="display mt-5 max-w-2xl text-[clamp(2.1rem,1.5rem+2.4vw,3.4rem)]">
-              One afternoon. Every layer of <span className="text-gold">sports finance.</span>
+              One day. Every layer of <span className="text-gold">sports finance.</span>
             </h2>
             <p className="lede mt-6 max-w-xl text-paper">
               Sport is turning into a financial asset class. Fans trade outcomes, clubs tokenize rights, leagues price media deals like capital markets, and AI agents

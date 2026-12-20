@@ -18,7 +18,7 @@ Parse them from the arguments. Ask only for what is missing.
 | Event name | `Hong Kong 2027` | Yes |
 | Talk title or topic | `Agents that hold money` | No, take it from the mailbox if it is there |
 
-Map the event name to an edition slug. 2027 editions are in `src/data/upcoming-2027.ts` (`editionSlug`: `hong-kong-2027`, `cannes-2027`, `dubai-2027`, `miami-2027`, `paris-2027`, `singapore-2027`); older ones in `src/data/editions.ts`. If the name matches none, or more than one, ask.
+Map the event name to an edition slug. 2027 editions are in `src/data/upcoming-2027.ts` (`editionSlug`: `hong-kong-2027`, `dubai-2027`, `miami-2027`, `paris-2027`, `singapore-sibos-2027`, `singapore-2027`); older ones in `src/data/editions.ts`. If the name matches none, or more than one, ask.
 
 ## How the site stores a speaker
 

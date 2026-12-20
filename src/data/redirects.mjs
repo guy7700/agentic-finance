@@ -63,9 +63,11 @@ export const redirects = [
   { from: '/upcoming/2027/afhk', to: '/events/2027/hong-kong' },
   { from: '/upcoming/2027/afdubai', to: '/events/2027/af-dubai' },
   { from: '/upcoming/2027/afsignal', to: '/events/2027/paris' },
-  // Cannes is an Agentic Finance edition, and The Odds Dubai lives on The Odds' own site (Tal, 26 Nov 2026).
-  { from: '/upcoming/2027/ethcctheodds', to: '/events/2027/cannes' },
-  { from: '/events/2027/the-odds-cannes', to: '/events/2027/cannes' },
+  // The Odds Dubai lives on The Odds' own site (Tal, 26 Nov 2026). The Cannes edition was dropped
+  // (Tal, 20 Dec 2026): its addresses land on the Events page.
+  { from: '/upcoming/2027/ethcctheodds', to: '/events' },
+  { from: '/events/2027/the-odds-cannes', to: '/events' },
+  { from: '/events/2027/cannes', to: '/events' },
   { from: '/upcoming/2027/dbwtheodds', to: '/events/2027' },
   { from: '/events/2027/the-odds-dubai', to: '/events/2027' },
   { from: '/upcoming/2027/afsingapore', to: '/events/2027/singapore' },

@@ -1,6 +1,6 @@
 import { externalLinks } from '@/config/site';
 import type { Edition } from './types';
-import { contextLine, eventDate, nextEdition2027, upcoming2027, type Upcoming2027 } from './upcoming-2027';
+import { contextLine, eventDate, eventSchemaDates, nextEdition2027, upcoming2027, type Upcoming2027 } from './upcoming-2027';
 
 /** A 2027 edition as an Edition record: the next one is 'upcoming', the rest 'planned'. */
 function editionFrom2027(p: Upcoming2027): Edition {
@@ -15,8 +15,7 @@ function editionFrom2027(p: Upcoming2027): Edition {
     year: 2027,
     status: p === nextEdition2027() ? 'upcoming' : 'planned',
     dateLabel: d.medium,
-    startDate: p.startsAt,
-    endDate: p.endsAt,
+    ...eventSchemaDates(p),
     context: p.context,
     contextLine: contextLine(p),
     tagline: p.tagline,

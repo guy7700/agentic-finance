@@ -17,7 +17,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Where are we heading in 2027?',
-  description: `Agentic Finance in 2027: ${upcoming2027.map((e) => e.city).join(', ')}, each during a major industry week, and the conferences we are watching around the world.`,
+  description: `Agentic Finance in 2027: ${[...new Set(upcoming2027.map((e) => e.city))].join(', ')}, each during a major industry week, and the conferences we are watching around the world.`,
   path: '/events/2027',
 });
 

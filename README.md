@@ -29,7 +29,7 @@ Navigation follows the six-group hierarchy in the navigation spec (`Agentic Fina
 | | `/events/2026/singapore` | Archive: recap, agenda, speakers, partners, gallery |
 | | `/events/2026/singapore/agenda` | Run of show, both stages (legacy `#af-1530` anchors kept) |
 | | `/events/2027` | 2027 international series |
-| | `/events/2027/{hong-kong,af-dubai,paris,the-odds-cannes,the-odds-dubai,singapore}` | 2027 event pages (kept out of search until `published`) |
+| | `/events/2027/{hong-kong,af-dubai,miami,paris,singapore-sibos,singapore}` | 2027 event pages (kept out of search until `published`) |
 | | `/events/2027/meetings` | "Where will you be in 2027?" questionnaire (personal links, Meta pixel) |
 | **About** | `/about` | One page: who we are, More & More, event series, program (six questions, 15 topics), formats, who gets in, team, FAQ |
 | | `/about/press` | Press coverage and brand kit |

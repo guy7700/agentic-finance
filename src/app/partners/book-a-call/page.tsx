@@ -100,7 +100,7 @@ export default function BookPartnershipCallPage() {
               <h2 className="display-tight mt-3 text-[clamp(1.6rem,1.3rem+1vw,2.2rem)]">Tell us what you want to achieve.</h2>
               <p className="mt-2 text-muted">Name, email and company. The rest is optional.</p>
               <div className="mt-7">
-                <PartnershipInquiryForm events={upcoming2027.map((e) => e.city)} />
+                <PartnershipInquiryForm events={[...new Set(upcoming2027.map((e) => e.city))]} />
               </div>
             </div>
             <div id="book" className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[calc(var(--header-h)+24px)]">

@@ -5,7 +5,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Container, Section } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
 import { booking, contacts } from '@/config/site';
-import { nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
+import { eventLabel, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 /** Nominate a speaker (Tal approved it; 26 Nov 2026: the event first, a shorter subtitle). */
 export default function NominatePage() {
   const e = nextEdition2027();
-  const events = [...upcoming2027.map((x) => `${x.name} 2027`), 'Any upcoming event'];
+  const events = [...upcoming2027.map((x) => eventLabel(x, ' 2027')), 'Any upcoming event'];
   return (
     <>
       <PageHero
@@ -31,7 +31,7 @@ export default function NominatePage() {
       <Section className="!pt-12">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:gap-14">
-            <NominationForm events={events} defaultEvent={`${e.name} 2027`} />
+            <NominationForm events={events} defaultEvent={eventLabel(e, ' 2027')} />
             <aside className="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
               <div className="rounded-2xl border border-gold/40 bg-gold/[0.05] p-6">
                 <p className="eyebrow">Prefer to talk?</p>

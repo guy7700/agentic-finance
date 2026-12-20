@@ -123,7 +123,7 @@ export const seriesBrands: SeriesBrand[] = [
     summary:
       'An invitation-only summit series for the institutions, capital allocators, regulators and builders deciding how AI agents enter trading, payments, custody and capital management.',
     relationship: 'The flagship series. Singapore 2026 was the first edition; Hong Kong opens 2027, during Consensus Hong Kong.',
-    facts: ['Singapore · 8 October 2026 · 650+ attendees', 'Hong Kong · 1 February 2027 · up to 400 curated attendees', '2027 · Hong Kong, Cannes, Dubai, Miami, Paris, Singapore'],
+    facts: ['Singapore · 8 October 2026 · 650+ attendees', 'Hong Kong · 1 February 2027 · up to 400 curated attendees', '2027 · Hong Kong, Dubai, Miami, Paris, Singapore'],
     image: { src: '/images/singapore-2026/agentic-capital-panel.webp', alt: 'The five-strong Agentic Capital panel on the Singapore stage' },
     href: '/events',
     linkLabel: 'See every edition',
@@ -215,7 +215,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Which cities are planned for 2027?',
-        a: 'Hong Kong, Cannes, Dubai, Miami, Paris and Singapore, each during a major industry week. Each event page carries its date.',
+        a: 'Hong Kong, Dubai, Miami, Paris, and Singapore twice (Sibos week and TOKEN2049 week), each during a major industry week. Each event page carries its date.',
         links: [{ label: 'The 2027 series', href: '/events/2027' }],
       },
       {

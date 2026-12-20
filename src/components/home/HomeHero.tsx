@@ -79,7 +79,7 @@ export function HomeHero() {
               <ul className="mt-4 flex flex-col gap-2 text-[15px] text-paper/90">
                 <li className="flex items-center gap-2.5">
                   <Icon name="calendar" size={16} className="shrink-0 text-gold" />
-                  {d.long} · {d.start} to {d.end} {next.tz}
+                  {d.long} · {d.time}
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon name="pin" size={16} className="shrink-0 text-gold" />

@@ -26,7 +26,7 @@ export type NetworkField =
 
 const opts = (values: string[]): Option[] => values.map((v) => ({ value: v, label: v }));
 const CATEGORIES = ['Trading', 'Payments', 'Compliance and security', 'Data and research', 'Wallets and infrastructure', 'Prediction markets', 'Other'];
-const CITIES = ['Hong Kong', 'Cannes', 'Dubai', 'Miami', 'Paris', 'Singapore'];
+const CITIES = ['Hong Kong', 'Dubai', 'Miami', 'Paris', 'Singapore'];
 const REGIONS = ['Asia Pacific', 'Middle East', 'Europe', 'North America', 'LatAm', 'Africa'];
 
 /**

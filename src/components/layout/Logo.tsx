@@ -4,10 +4,8 @@ import { cn } from '@/lib/cn';
 import { Img } from '../ui/Img';
 
 // The header marks: gold only where each brand uses it (the Agentic Finance head, the More & More M);
-// width to height comes from each file's viewBox. The Agentic Finance lockup (Tal, 20 Dec 2026) is the
-// original mark recomposed side by side: the head beside AGENTIC over a larger, tracked FINANCE, so
-// the name stays legible at header size. The stacked file stays in /brand for other uses.
-const AGENTIC_GOLD = { src: '/brand/agentic-finance-lockup.svg', width: 471.348, height: 96.741 };
+// width to height comes from each file's viewBox.
+const AGENTIC_GOLD = { src: '/brand/agentic-finance-logo-gold.svg', width: 323.938, height: 174.34 };
 const MORE_AND_MORE_GOLD = { src: '/brand/more-and-more-logo-gold-m.svg', width: 273.22, height: 61.88 };
 
 function BrandImg({ file, className }: { file: { src: string; width: number; height: number }; className?: string }) {
@@ -22,14 +20,14 @@ export function Logo({ compact, className, onNavigate }: { compact?: boolean; cl
       className={cn('inline-flex shrink-0 items-center rounded-sm transition-opacity hover:opacity-85', className)}
       aria-label="Agentic Finance, home"
     >
-      <BrandImg file={AGENTIC_GOLD} className={compact ? 'h-7' : 'h-9'} />
+      <BrandImg file={AGENTIC_GOLD} className={compact ? 'h-9' : 'h-11'} />
     </Link>
   );
 }
 
 // More & More, the producer, sits first and smaller; Agentic Finance, the event, is the larger mark.
 const producerSize = 'h-3 min-[360px]:h-3.5 sm:h-4 xl:h-3.5 2xl:h-[18px]';
-const eventSize = 'h-6 min-[360px]:h-7 sm:h-8 2xl:h-9';
+const eventSize = 'h-8 min-[360px]:h-9 sm:h-10 xl:h-9 2xl:h-11';
 const linkClass = 'shrink-0 rounded-sm transition-opacity hover:opacity-80';
 
 /** Header lockup: More & More (smaller) on the left, then Agentic Finance (larger), in one gold. */

@@ -91,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               { '@type': 'ContactPoint', contactType: 'partnerships', email: contacts.partnerships },
               { '@type': 'ContactPoint', contactType: 'general enquiries', email: contacts.general },
             ],
-            sameAs: social.filter((x) => x.short === 'LinkedIn' || x.short === 'X').map((x) => x.href),
+            sameAs: social.filter((x) => x.short === 'LinkedIn' || x.short === 'X' || x.short === 'Instagram').map((x) => x.href),
             // More & More (the producer) with its own profiles.
             parentOrganization: {
               '@type': 'Organization',

@@ -7,8 +7,9 @@
  * Each form gets its own tab and its own Chat header, so a partner and a speaker
  * are never confused.
  *
- * For each submission: a row, a confirmation email from Guy with Tal in CC and a
- * link to book a call with Tal, and a Google Chat alert. The email and the alert
+ * For each submission: a row, a confirmation email from Guy with Tal in CC, and a
+ * Google Chat alert. Partners get a link to book a call with Tal. Speakers do not
+ * (22 December 2026): the team emails a meeting link only if there is a match. The email and the alert
  * name the event the person picked (EVENTS and eventFor below). Until 16 December
  * 2026 they always said "Agentic Finance Abu Dhabi, 4 December".
  *
@@ -65,19 +66,29 @@ var SERIES_NAME = 'Agentic Finance';
 //   day    goes in the emails only once the date is confirmed; leave it '' until then.
 //   until  the last day (yyyy-mm-dd) the emails may name the event. After it they
 //          fall back to "Agentic Finance", so no email promises a past event.
+//   luma   the event's own Luma registration, once it has one.
 //   week   only for a city with two events (Singapore): a word the speaker form's
 //          label holds ("Agentic Finance Singapore 2027, during Sibos week"). A pick
 //          that names the city but no week (the partner form sends "Singapore")
 //          matches every upcoming event in that city.
 var EVENTS = [
-  { city: 'Hong Kong', day: 'Monday, 1 February 2027', when: 'during Consensus Hong Kong', page: '/events/2027/hong-kong/', until: '2027-02-01' },
-  { city: 'Dubai', day: 'Tuesday, 20 April 2027', when: 'during TOKEN2049 Dubai week', page: '/events/2027/af-dubai/', until: '2027-04-20' },
+  { city: 'Hong Kong', day: 'Monday, 1 February 2027', when: 'during Consensus Hong Kong', page: '/events/2027/hong-kong/', luma: 'https://luma.com/afhk27', until: '2027-02-01' },
+  { city: 'Dubai', day: 'Tuesday, 20 April 2027', when: 'during TOKEN2049 Dubai week', page: '/events/2027/af-dubai/', luma: 'https://luma.com/afdubai27', until: '2027-04-20' },
   { city: 'Miami', day: '', when: 'during Consensus Miami week', page: '/events/2027/miami/', until: '2027-05-03' },
   { city: 'Paris', day: '', when: 'during Signal Week', page: '/events/2027/paris/', until: '2027-07-06' },
   { city: 'Singapore', week: 'Sibos', day: '', when: 'during Sibos week', page: '/events/2027/singapore-sibos/', until: '2027-09-20' },
   { city: 'Singapore', week: 'TOKEN2049', day: '', when: 'during TOKEN2049 Singapore week', page: '/events/2027/singapore/', until: '2027-10-05' }
 ];
 var SITE = 'https://agentic-finance.live';
+
+// Links in the speaker email. Keep in step with src/config/site.ts.
+var LUMA_CALENDAR = 'https://luma.com/moreandmore';
+var SOCIAL = [
+  ['LinkedIn', 'https://www.linkedin.com/company/the-agentic-finance-summit/'],
+  ['X', 'https://x.com/afinancesummit'],
+  ['Telegram', 'https://t.me/theoddspredict'],
+  ['Instagram', 'https://www.instagram.com/agenticfinancesummit/']
+];
 
 /**
  * The event(s) a submission is about, ready to use in a sentence. Reads what the
@@ -107,7 +118,8 @@ function eventFor(data, today) {
       name: SERIES_NAME + ' ' + e.city,
       on: e.day ? ' on ' + e.day : '',
       during: e.when ? ', ' + e.when : '',
-      page: SITE + e.page
+      page: SITE + e.page,
+      luma: e.luma || ''
     };
   }
   var cities = found.map(function (x) { return x.city; })
@@ -117,15 +129,15 @@ function eventFor(data, today) {
     name: SERIES_NAME + (last ? ' ' + (cities.length ? cities.join(', ') + ' and ' : '') + last : ''),
     on: '',
     during: '',
-    page: SITE + '/events/'
+    page: SITE + '/events/',
+    luma: ''
   };
 }
 
 // The confirmation emails (Tal's ask, 27 October 2026). They go out from the
 // account that deploys this script - Guy's, guy@mnm.live - under his name and
-// signature, with Tal in CC, and offer a 30-minute call on Tal's "Meet the
-// Founder" booking page (the site's "Book a partnership call") or a time of
-// the guest's choosing by reply. No reply-to: replies come back to Guy, and to
+// signature, with Tal in CC. Only the partner email offers a call on Tal's "Meet the
+// Founder" booking page (the site's "Book a partnership call"). No reply-to: replies come back to Guy, and to
 // Tal as well on reply-all.
 var SENDER_NAME = 'Guy Kaufman';
 var CC_EMAIL = 'tal@mnm.live';
@@ -138,10 +150,6 @@ var TEST_TO = 'guy@mnm.live';
 
 // Optional extra email alert on top of Chat. Leave blank for Chat only.
 var NOTIFY_EMAIL = '';
-
-// Left blank on purpose: there is no current deck to link. Set this to a deck's URL
-// and the partner email will link it.
-var DECK_URL = '';
 
 // Column order per form. Any field not listed is still captured in the
 // trailing "Other" column, so adding a field on the site never loses data.
@@ -395,53 +403,46 @@ function appendRow(schema, data) {
 }
 
 /**
- * The words of each auto-reply. Tal's brief (27 October 2026): you requested a
- * partnership, book a time that suits you, or send us two times that work.
- * Keep it that short. He also wants phone numbers where possible.
+ * The words of the speaker auto-reply (22 December 2026). It offers no call: nominators
+ * expected one with Tal, which is not possible for everyone. `lead` and
+ * `after` are lists of paragraphs, each a list of parts: a string, { b: bold text }, or
+ * { a: link text, href: address } (links are bold). `callout` is the highlighted
+ * line and `button` the one button: the event's Luma page, or its page on the site
+ * while it has no Luma registration.
  *
- * Each email gets its own subject (the company or the speaker). With one shared
- * subject, Gmail stacked every reply into a single thread in Guy's and Tal's
- * mailboxes and hid the repeated part (booking button, signature) behind "...".
+ * Each email gets its own subject (the speaker). With one shared subject, Gmail
+ * stacked every reply into a single thread in Guy's and Tal's mailboxes.
  */
-function confirmationContent(formType, data) {
+function speakerContent(data) {
   var ev = eventFor(data);
-  var after = [
-    'If none of the slots work, reply with two times that suit you and we will make one of them work.',
-    'A phone or WhatsApp number would also help us coordinate.'
-  ];
+  var self = String(data.nominatingSelf) === 'Yes';
+  var speaker = String(data.speakerName || '').trim();
+  var nomination = !self && speaker ? 'your nomination of ' + speaker : 'your speaker nomination';
 
-  if (formType === 'Speaker nomination') {
-    var self = String(data.nominatingSelf) === 'Yes';
-    var speaker = String(data.speakerName || '').trim();
-    var thanks = self
-      ? 'Thank you for putting yourself forward for the ' + ev.name + ' stage' + ev.on + '.'
-      : speaker
-        ? 'Thank you for nominating ' + speaker + ' for the ' + ev.name + ' stage' + ev.on + '.'
-        : 'Thank you for your speaker nomination for ' + ev.name + ev.on + '.';
-    return {
-      subject: speaker
-        ? speaker + ' for the ' + ev.name + ' stage'
-        : 'Your speaker nomination for ' + ev.name,
-      lead: [
-        thanks,
-        'We read every nomination personally. The next step is a short call with Tal Mor, our founder. Pick a time that suits you here:'
-      ],
-      cta: 'Book a call with Tal',
-      after: after
-    };
-  }
+  var general = ev.page === SITE + '/events/';
+  var button = ev.luma
+    ? { text: 'Apply to attend on Luma', href: ev.luma }
+    : { text: general ? 'See our 2027 events' : 'See ' + ev.name, href: ev.page };
+  var more = ev.luma
+    ? ['Event details are on ', { a: 'the ' + ev.name + ' page', href: ev.page }, '.']
+    : ['Registration for our events opens on ', { a: 'our Luma calendar', href: LUMA_CALENDAR }, '.'];
+  var follow = ['Follow us: '];
+  SOCIAL.forEach(function (s, i) {
+    if (i) follow.push(' | ');
+    follow.push({ a: s[0], href: s[1] });
+  });
 
-  var company = String(data.companyName || data.company || '').trim();
   return {
-    subject: company
-      ? company + ' x ' + ev.name
-      : 'Your partnership request for ' + ev.name,
+    subject: speaker
+      ? speaker + ' for the ' + ev.name + ' stage'
+      : 'Your speaker nomination for ' + ev.name,
     lead: [
-      'Thank you for your partnership request for ' + ev.name + ev.on + '.',
-      'The next step is a short call with Tal Mor, our founder. Pick a time that suits you here:'
+      ['Thank you for ' + nomination + ' for ' + ev.name + ev.on + '. ',
+        { b: 'We have received it and will consider it' }, ' as we build the programme.']
     ],
-    cta: 'Book a call with Tal',
-    after: after
+    callout: 'If there is a match with our speaker panels or programme, we will email you a meeting link.',
+    button: button,
+    after: [more, follow]
   };
 }
 
@@ -449,8 +450,8 @@ function confirmationContent(formType, data) {
  * Sends the auto-reply and returns one line for the Chat alert saying what
  * happened. `opts.to` and `opts.cc` are only for testConfirmationEmails().
  *
- * Written like an email Guy would type himself: plain paragraphs, one modest
- * button, no banner or boxed footer. Templated, button-heavy mail is what
+ * Styled like the sponsorship email, with one highlighted line and one button. No
+ * images, banner or boxed footer. Templated, button-heavy mail is what
  * Gmail files as bulk (Tal's copy of a test landed in spam on 28 October).
  */
 function sendConfirmation(schema, data, formType, opts) {
@@ -474,33 +475,41 @@ function sendConfirmation(schema, data, formType, opts) {
   var first = raw ? String(raw).trim().split(/\s+/)[0] : '';
   var greeting = first ? 'Hi ' + first + ',' : 'Hi,';
 
-  var c = confirmationContent(formType, data);
-  var eventPage = eventFor(data).page;
-  var isPartner = formType === 'Partner application' || formType === 'Partner inquiry';
-  var withDeck = isPartner && Boolean(DECK_URL);
-  var deckLine = 'The partnership deck is here:';
+  // Any other form has no confirmation wording of its own.
+  if (formType !== 'Speaker nomination') return 'not sent: no confirmation email for this form';
 
-  var p = function (inner) { return '<p style="margin:0 0 12px">' + inner + '</p>'; };
+  var c = speakerContent(data);
+  var p = function (inner) { return '<p style="margin:0 0 16px">' + inner + '</p>'; };
+  var toHtml = function (parts) {
+    return p(parts.map(function (x) {
+      if (x.href) return '<a href="' + x.href + '" style="color:#0A1428;font-weight:bold">' + escapeHtml(x.a) + '</a>';
+      return x.b ? '<strong>' + escapeHtml(x.b) + '</strong>' : escapeHtml(x);
+    }).join(''));
+  };
+  var toText = function (parts) {
+    return parts.map(function (x) { return x.href ? x.a + ' (' + x.href + ')' : x.b || x; }).join('');
+  };
+  var table = '<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px"><tr>';
+
   var html =
-    '<div dir="ltr" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222222">' +
+    '<div dir="ltr" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#222222;max-width:560px">' +
     p(escapeHtml(greeting)) +
-    c.lead.map(function (t) { return p(escapeHtml(t)); }).join('') +
-    p('<a href="' + BOOKING_URL + '" style="display:inline-block;padding:9px 18px;background:#0A1428;' +
-      'color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold">' + escapeHtml(c.cta) + '</a>') +
-    (withDeck ? p(escapeHtml(deckLine) + ' <a href="' + DECK_URL + '">download the deck</a>') : '') +
-    c.after.map(function (t) { return p(escapeHtml(t)); }).join('') +
+    c.lead.map(toHtml).join('') +
+    table + '<td bgcolor="#F8F4EA" style="border-left:4px solid #C9A961;padding:14px 18px;font-family:Arial,Helvetica,sans-serif;' +
+    'font-size:16px;line-height:1.5;font-weight:bold;color:#0A1428">' + escapeHtml(c.callout) + '</td></tr></table>' +
+    table + '<td bgcolor="#0A1428" style="border-radius:6px">' +
+    '<a href="' + c.button.href + '" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;' +
+    'font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px">' + escapeHtml(c.button.text) + '</a>' +
+    '</td></tr></table>' +
+    c.after.map(toHtml).join('') +
     '<p style="margin:16px 0 0">Best,<br>' + escapeHtml(SIGNATURE[0]) + '<br>' +
     '<span style="color:#666666">' + SIGNATURE.slice(1).map(escapeHtml).join('<br>') + '<br>' +
-    '<a href="' + eventPage + '" style="color:#666666">' +
-    escapeHtml(eventPage.replace(/^https?:\/\/|\/$/g, '')) + '</a></span></p>' +
+    '<a href="' + SITE + '" style="color:#666666">' + SITE.replace('https://', '') + '</a></span></p>' +
     '</div>';
 
-  var text =
-    greeting + '\n\n' +
-    c.lead.join('\n\n') + '\n' + BOOKING_URL + '\n\n' +
-    (withDeck ? deckLine + ' ' + DECK_URL + '\n\n' : '') +
-    c.after.join('\n\n') + '\n\n' +
-    'Best,\n' + SIGNATURE.join('\n') + '\n' + eventPage;
+  var text = [greeting].concat(
+    c.lead.map(toText), c.callout, c.button.text + ': ' + c.button.href, c.after.map(toText),
+    'Best,\n' + SIGNATURE.join('\n') + '\n' + SITE).join('\n\n');
 
   var cc = opts.cc !== undefined ? opts.cc : CC_EMAIL;
   var mail = { to: to, subject: c.subject, name: SENDER_NAME, body: text, htmlBody: html };

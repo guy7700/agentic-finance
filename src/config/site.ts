@@ -61,14 +61,14 @@ export const contacts = {
 
 /**
  * Social icons in the footer, on Contact and on book-a-call. LinkedIn and X are Agentic Finance's own
- * (Tal, 29 Nov 2026; links from Guy). Telegram is The Odds' channel, Instagram and the website are
+ * (Tal, 29 Nov 2026; links from Guy), and so is Instagram (Guy, 22 Dec 2026). Telegram is The Odds' channel, the website is
  * More & More's.
  */
 export const social = [
   { label: 'Agentic Finance on LinkedIn', short: 'LinkedIn', href: 'https://www.linkedin.com/company/the-agentic-finance-summit/' },
   { label: 'Agentic Finance on X', short: 'X', href: 'https://x.com/afinancesummit' },
   { label: 'The Odds by More & More on Telegram', short: 'Telegram', href: 'https://t.me/theoddspredict' },
-  { label: 'More & More on Instagram', short: 'Instagram', href: 'https://www.instagram.com/moreandmorebd' },
+  { label: 'Agentic Finance on Instagram', short: 'Instagram', href: 'https://www.instagram.com/agenticfinancesummit/' },
   { label: 'More & More website, mnm.live', short: 'Website', href: 'https://mnm.live/' },
 ] as const;
 
@@ -144,7 +144,7 @@ export const navigation: NavGroup[] = [
     href: '/speakers',
     items: [
       { label: 'All speakers', description: 'Every event', href: '/speakers' },
-      { label: 'Nominate a speaker', description: 'Form or an introductory call', href: '/speakers/nominate', cta: true },
+      { label: 'Nominate a speaker', description: 'Put a name forward, or your own', href: '/speakers/nominate', cta: true },
     ],
   },
   {

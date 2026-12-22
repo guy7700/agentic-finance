@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import { NominationForm } from '@/components/forms/NominationForm';
-import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Container, Section } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
-import { booking, contacts } from '@/config/site';
+import { contacts } from '@/config/site';
 import { eventLabel, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { pageMetadata } from '@/lib/seo';
 
@@ -33,16 +32,6 @@ export default function NominatePage() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:gap-14">
             <NominationForm events={events} defaultEvent={eventLabel(e, ' 2027')} />
             <aside className="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:self-start">
-              <div className="rounded-2xl border border-gold/40 bg-gold/[0.05] p-6">
-                <p className="eyebrow">Prefer to talk?</p>
-                <p className="mt-3 text-lg font-semibold">An introductory call</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  For speakers who would rather walk the programme team through their perspective directly.
-                </p>
-                <ButtonLink href={booking.speaker.url} variant="outline" className="mt-5 w-full">
-                  Book a call
-                </ButtonLink>
-              </div>
               <div className="rounded-2xl border border-line p-6">
                 <p className="text-lg font-semibold">How nominations work</p>
                 <ul className="mt-4 flex flex-col gap-3 text-sm text-muted">

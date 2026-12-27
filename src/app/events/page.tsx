@@ -50,7 +50,7 @@ export default function EventsPage() {
             </li>
             <li className="flex items-center gap-2.5">
               <Icon name="pin" size={16} className="text-gold" />
-              {next.venue ? `${next.venue.name}. ${next.venue.room ?? ''}` : next.city}
+              {next.venue ? [next.venue.name, next.venue.room].filter(Boolean).join(' · ') : next.city}
             </li>
             <li className="flex items-center gap-2.5">
               <Icon name="users" size={16} className="text-gold" />

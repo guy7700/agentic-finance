@@ -10,6 +10,7 @@ import {
   landingUseCaseLogos,
   landingWallLogos,
   partnerInclusions,
+  partnerInclusionsNew,
 } from '@/data/event-landing';
 import { getOrganization, useCases } from '@/data/partners';
 import { contextDates, contextLine, eventDate, eventPlan, upcoming2027, type Upcoming2027 } from '@/data/upcoming-2027';
@@ -251,7 +252,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
             <h2 className="display mt-5 text-[length:var(--text-display-md)]">How we help you achieve your goals</h2>
             <p className="display-tight mt-4 text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] font-light text-paper/90">What can your partnership look like?</p>
           </div>
-          <PartnershipShowcase items={partnerInclusions} />
+          <PartnershipShowcase items={isHk ? partnerInclusionsNew : partnerInclusions} />
           <div className="reveal mt-12 flex flex-col gap-5 rounded-2xl border border-gold/40 bg-gold/[0.05] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <p className="display-tight text-2xl sm:text-3xl">Want your company in the room in {event.city}?</p>
             <ButtonLink href={partnerHref}>Book a partnership call</ButtonLink>

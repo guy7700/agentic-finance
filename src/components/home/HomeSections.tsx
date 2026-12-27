@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { primaryActions } from '@/config/site';
 import { trackRecord } from '@/data/about';
-import { partnerInclusions } from '@/data/event-landing';
+import { partnerInclusionsNew } from '@/data/event-landing';
 import type { PastEvent } from '@/data/events';
 import { networkOverview, networkPages } from '@/data/network';
 import { editionOrganizations, featuredOnStage, getOrganization } from '@/data/partners';
@@ -321,7 +321,7 @@ export function PartnerBenefits() {
             {primaryActions.partner.label}
           </ButtonLink>
         </div>
-        <PartnershipShowcase items={partnerInclusions} />
+        <PartnershipShowcase items={partnerInclusionsNew} />
       </Container>
     </Section>
   );

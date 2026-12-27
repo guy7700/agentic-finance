@@ -86,6 +86,26 @@ export const partnerInclusions: { title: string; body: string; proof: string; im
   },
 ];
 
+/**
+ * The same list with Tal's photos of 22 Dec 2026, on the Hong Kong page and the home page. The other
+ * 2027 pages keep `partnerInclusions`. Access is still the earlier photo: we have none yet of two
+ * people meeting in a branded meeting room.
+ */
+const newPhotos: Record<string, ImageAsset> = {
+  Brand: sg('agentic-finance-backdrop', 'Two people in Agentic Finance shirts at the event backdrop in Singapore, with the partners’ logos behind them'),
+  Content: {
+    src: '/images/more-and-more/the-odds-paris-etoro-stage.webp',
+    alt: 'Two speakers in conversation with microphones at The Odds in Paris, eToro and Zengo branding behind them',
+    position: '38% 30%',
+  },
+  PR: {
+    src: '/images/press/unchained-singapore-2026.webp',
+    alt: 'Our press release on Unchained: “More & More to Host Agentic Finance Summit With etoro, Pantera Capital + Chainlink, During TOKEN2049 Singapore”',
+    position: '50% 100%',
+  },
+};
+export const partnerInclusionsNew = partnerInclusions.map((p) => ({ ...p, image: newPhotos[p.title] ?? p.image }));
+
 /** "About the event": what the afternoon is, as short facts. */
 export const landingFormat = ['Keynotes', 'Panels', 'Curated discussions', 'Business meetings in private rooms', 'Founders and Funders Dinner', 'Light food and beverages'];
 /** The same list for an event: one summit has networking and no dinner. */

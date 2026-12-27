@@ -11,6 +11,7 @@ import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
 import { Container } from '../ui/Layout';
 import { PostPhoto } from '../blog/PostPhoto';
+import { SourceLine } from '../news/SourceLine';
 import { FreshOnly } from './FreshOnly';
 
 // The headline face on wide screens (Guy, 20 Dec 2026): Instrument Serif, a tall editorial serif, with
@@ -118,12 +119,11 @@ export function HomeHero() {
         {/* The featured story, from the Agentic Finance Wire: an editorial feature, not a blog card */}
         {fresh ? (
           <FreshOnly publishedAt={new Date(postTime(fresh)).toISOString()} maxAgeMs={HERO_NEWS_FRESH_MS}>
-            <Link
-              href={`/live/news/${fresh.slug}`}
+            <article
               aria-labelledby="hero-story"
-              className="group mt-10 grid overflow-hidden rounded-2xl border border-line-strong bg-ink-deep/80 backdrop-blur-md transition-colors duration-300 hover:border-gold/60 sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]"
+              className="group relative mt-10 grid overflow-hidden rounded-2xl border border-line-strong bg-ink-deep/80 backdrop-blur-md transition-colors duration-300 hover:border-gold/60 sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]"
             >
-              {/* Tal, 29 Nov 2026: a picture here. The publisher's image (credited) when there is one, else one of our event photos. */}
+              {/* Tal, 29 Nov 2026: a picture here. The publisher's image (credited) when there is one, else the News Desk artwork. */}
               <span className="relative block min-h-40 overflow-hidden sm:min-h-0">
                 <PostPhoto
                   img={heroImg!}
@@ -136,13 +136,18 @@ export function HomeHero() {
                   <time dateTime={fresh.date}>{formatPostDate(fresh)}</time>
                 </span>
               </span>
-              <span className="block p-5 sm:p-6">
-                <span id="hero-story" className="display-tight block text-[clamp(1.25rem,1.05rem+0.8vw,1.75rem)] transition-colors group-hover:text-gold">
+              <div className="p-5 sm:p-6">
+                <Link
+                  id="hero-story"
+                  href={`/live/news/${fresh.slug}`}
+                  className="display-tight block text-[clamp(1.25rem,1.05rem+0.8vw,1.75rem)] transition-colors after:absolute after:inset-0 group-hover:text-gold"
+                >
                   {fresh.title}
-                </span>
+                </Link>
+                <SourceLine post={fresh} className="mt-2" />
                 <span className="mt-2 line-clamp-2 block text-[15px] leading-relaxed text-muted">{fresh.whyItMatters}</span>
-              </span>
-            </Link>
+              </div>
+            </article>
           </FreshOnly>
         ) : null}
       </Container>

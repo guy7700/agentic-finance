@@ -47,11 +47,11 @@ export default function NewsDeskPage() {
             <h2 className={`${h2} mt-12`}>How they are written</h2>
             <p className={body}>
               Every article is a summary in our own words; sentences are never copied from the source. Each one gives the key takeaways, what
-              happened and why it matters, and names the publisher in the byline with a link to the original report.
+              happened and why it matters, and names the original publisher at the top, with a link to its report.
             </p>
             <p className={body}>
-              Pictures are the publisher&apos;s own image for the story, credited to them and loaded from their site, or one of our own event photos,
-              captioned with its event.
+              Pictures are the publisher&apos;s own image for the story, credited to them and loaded from their site, or our News Desk
+              artwork when the publisher has no picture we can show.
             </p>
 
             <h2 className={`${h2} mt-12`}>Questions and corrections</h2>

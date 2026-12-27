@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PostCard } from '@/components/blog/PostCard';
+import { PostPhoto } from '@/components/blog/PostPhoto';
 import { LiveNav } from '@/components/live/LiveNav';
 import { NewsletterForm } from '@/components/live/NewsletterForm';
 import { UntilOver } from '@/components/live/LiveDate';
 import { VirtualEventCard } from '@/components/live/VirtualEventCard';
+import { SourceLine } from '@/components/news/SourceLine';
+import { StoryRow } from '@/components/news/StoryRow';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Container, Section, SectionHeader } from '@/components/ui/Layout';
 import { PageHero } from '@/components/ui/PageHero';
 import { liveSchedule, upcomingLive } from '@/data/live';
-import { formatPostDate, getPosts } from '@/lib/daily';
+import { formatPostDate, getPosts, postImage } from '@/lib/daily';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -42,14 +45,18 @@ export default function LivePage() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             {lead ? (
               <article className="edge-gold relative flex flex-col rounded-2xl border border-line-strong bg-ink-card p-7 sm:p-10">
+                <div className="relative mb-7 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-ink">
+                  <PostPhoto img={postImage(lead)} preload credit="bottom-right" sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                </div>
                 <p className="mono-label text-gold">
-                  Lead story · <time dateTime={lead.date}>{formatPostDate(lead)}</time> · {lead.sourceName}
+                  Lead story · <time dateTime={lead.date}>{formatPostDate(lead)}</time>
                 </p>
                 <h2 className="display-tight mt-5 text-[clamp(1.8rem,1.3rem+1.8vw,2.8rem)]">
                   <Link href={`/live/news/${lead.slug}`} className="hover:text-gold">
                     {lead.title}
                   </Link>
                 </h2>
+                <SourceLine post={lead} className="mt-4 !text-[15px]" />
                 <p className="lede mt-5">{lead.summary}</p>
                 <p className="mt-5 border-l-2 border-gold pl-4 text-paper/85">
                   <span className="mono-label mr-2 text-gold">Why it matters</span>
@@ -69,12 +76,14 @@ export default function LivePage() {
                 <ul className="mt-3 flex flex-col divide-y divide-line">
                   {latest.slice(0, 5).map((p) => (
                     <li key={p.slug} className="py-3">
-                      <p className="mono-label">
-                        <time dateTime={p.date}>{formatPostDate(p)}</time> · {p.sourceName.split(' (')[0]}
-                      </p>
-                      <Link href={`/live/news/${p.slug}`} className="mt-1 block font-semibold leading-snug hover:text-gold">
-                        {p.title}
-                      </Link>
+                      <StoryRow
+                        post={p}
+                        meta={
+                          <p className="mono-label mb-1">
+                            <time dateTime={p.date}>{formatPostDate(p)}</time>
+                          </p>
+                        }
+                      />
                     </li>
                   ))}
                 </ul>

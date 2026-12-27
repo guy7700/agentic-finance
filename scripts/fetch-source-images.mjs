@@ -5,8 +5,8 @@
 // the publisher's og:image:alt when they give one; `alt` and `caption` can be written by hand to say
 // what the picture shows, and a later --all run keeps them while the picture stays the same.
 // A post already in that file is not looked up again; set its entry to null by hand to keep our own
-// photo on it.
-// Runs before every build and never fails it: a post whose source can't be reached keeps our photo.
+// artwork on it.
+// Runs before every build and never fails it: a post whose source can't be reached keeps the News Desk artwork.
 //
 //   node scripts/fetch-source-images.mjs          look up posts not yet in the file
 //   node scripts/fetch-source-images.mjs --all    look every post up again

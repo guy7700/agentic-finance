@@ -19,7 +19,7 @@ For example `src/content/daily/2026-10-26-agentic-payments-pilot.json`. The date
 | `date` | yes | Publication date, `YYYY-MM-DD`. A future date waits for that day's build. |
 | `summary` | yes | 2 to 4 sentences in our own words. Never copy text from the article. Up to 900 characters. |
 | `whyItMatters` | yes | One sentence on why it matters for finance. Up to 300 characters. |
-| `sourceName` | yes | The publication, e.g. `CNBC`. |
+| `sourceName` | yes | The outlet that first published the story, as readers know it, e.g. `CNBC`. When the link is a republished copy, name the original first and the site second: `CoinLive (via Longbridge)`. Never our own name (the build stops). With no source on record, do not publish the story, and never guess one. |
 | `sourceUrl` | yes | The original article, `https://` only. |
 | `time` | no | Time of publication, `HH:MM` in UTC. Shown in the byline and used in the structured data. Leave it out when not known: the page then shows the date alone. |
 | `category` | yes for new posts | One of `payments-commerce`, `regulation-policy`, `banking`, `identity-trust`, `markets-trading` (labels in `src/data/news-taxonomy.ts`). Older posts without it are filed by their tags. |
@@ -31,15 +31,17 @@ For example `src/content/daily/2026-10-26-agentic-payments-pilot.json`. The date
 | `metaDescription` | yes for new posts | 140 to 155 characters: what happened, then why it matters. |
 | `draft` | no | `true` keeps the entry off the live site (it still shows on a local preview). Defaults to `false`. |
 | `rank` | no | Order within a day: `1` is the day's lead story, shown in the home page hero. |
-| `image` | no | Only an image we own or license: `{ "src": "/images/blog/<file>.webp", "alt": "...", "credit": "..." }`. Put the file in `public/images/blog/` first. |
+| `image` | no | Only an image we own or license that is about the story, never one of our event photos (the build accepts only `/images/blog/` and `/images/news/`): `{ "src": "/images/blog/<file>.webp", "alt": "...", "credit": "..." }`. Put the file in `public/images/blog/` first. |
 
-**The picture.** With no `image`, the card shows the source article's own share image, loaded from the publisher's site with a small "Image: <outlet>" credit (Guy, 2 Dec 2026). `scripts/fetch-source-images.mjs` finds it on the next build and records it in `src/content/source-images.json`; it skips logos and outlets that turn the lookup away. If there is none, or it stops loading, the card shows one of our own event photos. To keep our photo on a post, set its entry in `source-images.json` to `null`.
+**The picture.** With no `image`, the card shows the source article's own share image, loaded from the publisher's site with a small "Image: <outlet>" credit (Guy, 2 Dec 2026). `scripts/fetch-source-images.mjs` finds it on the next build and records it in `src/content/source-images.json`; it skips logos and outlets that turn the lookup away. If there is none, or it stops loading, the card shows the News Desk artwork, `public/images/news/news-desk.webp` (Tal, 22 Dec 2026: never an event photo). To keep the artwork on a post, set its entry in `source-images.json` to `null`.
+
+**The source.** Every card and the top of every article say "Source: <publisher>", linked to the original (Tal, 22 Dec 2026). One component does it, `src/components/news/SourceLine.tsx`: use it wherever a story is listed. Every listing also shows the story's picture; if space is tight, drop the subtitle.
 
 **Alt text and caption.** Each entry in `source-images.json` can carry an `alt` (what the picture shows, no keyword lists) and a `caption` (shown under the picture on the article page, with the credit on the right). The lookup fills `alt` from the publisher's `og:image:alt` when they give one; otherwise write both by hand after looking at the picture. A later `--all` lookup keeps them while the picture stays the same.
 
 ## The article page
 
-Tomer's template (2 Dec 2026): category label, headline (the page's only H1), `dek`, byline ("By Agentic Finance News Desk", linked to `/live/news/about/`, with date, time in UTC, reading time and the source), share buttons, the picture with its caption and credit, then the H2 sections `#key-takeaways`, `#what-happened` (the `summary`), `#why-it-matters`, `#whats-next` (only with `whatsNext`), the source box `#source` and the newsletter box `#newsletter`. The sidebar has "In this article", the latest articles, the tags, the next event and Follow us. Under it, "More from the news desk" shows four articles of the same category (topped up with the newest of the others).
+Tomer's template (2 Dec 2026): category label, headline (the page's only H1), `dek`, "Source: <publisher>" linked to the original, then "Summary by Agentic Finance News Desk" (linked to `/live/news/about/`) with date, time in UTC and reading time, share buttons, the picture with its caption and credit, then the H2 sections `#key-takeaways`, `#what-happened` (the `summary`), `#why-it-matters`, `#whats-next` (only with `whatsNext`), the source box `#source` and the newsletter box `#newsletter`. The sidebar has "In this article", the latest articles, the tags, the next event and Follow us. Under it, "More from the news desk" shows four articles of the same category (topped up with the newest of the others).
 
 Search: the title tag is `seoTitle | Agentic Finance`; the page carries Open Graph article tags (published time, section, one `article:tag` per tag), `max-image-preview:large`, and one JSON-LD graph with a `NewsArticle` and its `BreadcrumbList` (Agentic Finance › News › category › headline). `/news-sitemap.xml` lists the last 2 days' articles and is rebuilt on every deploy. Category pages: `/live/news/category/<slug>/`.
 

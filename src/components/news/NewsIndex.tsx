@@ -8,6 +8,8 @@ import { Icon } from '../ui/Icon';
 import { JsonLd } from '../ui/JsonLd';
 import { Container } from '../ui/Layout';
 import { DeskCard } from './DeskCard';
+import { SourceLine } from './SourceLine';
+import { StoryRow } from './StoryRow';
 import { site } from '@/config/site';
 import { liveChannels, liveDate, liveSchedule, upcomingLive } from '@/data/live';
 import { CATEGORIES, tagLabel, type NewsCategory } from '@/data/news-taxonomy';
@@ -33,8 +35,8 @@ import { absoluteUrl } from '@/lib/paths';
  * breadcrumb, hero (one H1 that does not change daily), topic bar, top stories (lead H2, two
  * secondary H3, a "Latest" list), newsletter, "More from the news desk" (H3 cards), one section per
  * category (index only), X Spaces, editor's picks and trending tags, then older stories and the
- * monthly archive. Every headline and picture links to our article page; the source link lives
- * there, not on the cards. JSON-LD: CollectionPage, ItemList (the stories in display order) and
+ * monthly archive. Every headline and picture links to our article page; "Source: …"
+ * on every card links to the original (Tal, 22 Dec 2026). JSON-LD: CollectionPage, ItemList (the stories in display order) and
  * BreadcrumbList.
  */
 
@@ -105,8 +107,9 @@ function LeadStory({ post }: { post: DailyPost }) {
         </Link>
       </h2>
       {post.dek ?? post.summary ? <p className="mt-3 line-clamp-3 text-[17px] leading-relaxed text-muted">{post.dek ?? post.summary}</p> : null}
-      <p className={cn(meta, 'mt-3')}>
-        <time dateTime={post.date}>{formatPostDateShort(post)}</time> · {post.sourceName} · {readMinutes(post)} min read
+      <SourceLine post={post} className="mt-3 !text-[15px]" />
+      <p className={cn(meta, 'mt-1')}>
+        <time dateTime={post.date}>{formatPostDateShort(post)}</time> · {readMinutes(post)} min read
       </p>
     </article>
   );
@@ -124,8 +127,9 @@ function SecondaryStory({ post }: { post: DailyPost }) {
           {post.title}
         </Link>
       </h3>
-      <p className={cn(meta, 'mt-2')}>
-        <time dateTime={post.date}>{formatPostDateShort(post)}</time> · {post.sourceName}
+      <SourceLine post={post} className="mt-2" />
+      <p className={cn(meta, 'mt-1')}>
+        <time dateTime={post.date}>{formatPostDateShort(post)}</time>
       </p>
     </article>
   );
@@ -141,12 +145,14 @@ function LatestBox({ posts, footer }: { posts: DailyPost[]; footer?: { label: st
       <ol className="mt-1">
         {posts.map((p) => (
           <li key={p.slug} className="border-b border-line py-3.5">
-            <p className="text-[12px] text-muted">
-              <time dateTime={p.date}>{dayMonth.format(new Date(postTime(p)))}</time> · {shortLabel(postCategory(p))}
-            </p>
-            <Link href={articleHref(p)} className="mt-1 block text-[15px] leading-snug text-paper/90 transition-colors hover:text-gold">
-              {p.title}
-            </Link>
+            <StoryRow
+              post={p}
+              meta={
+                <p className="mb-1 text-[12px] text-muted">
+                  <time dateTime={p.date}>{dayMonth.format(new Date(postTime(p)))}</time> · {shortLabel(postCategory(p))}
+                </p>
+              }
+            />
           </li>
         ))}
       </ol>
@@ -172,8 +178,9 @@ function CompactCard({ post }: { post: DailyPost }) {
             {post.title}
           </Link>
         </h3>
-        <p className={cn(meta, 'mt-1.5')}>
-          <time dateTime={post.date}>{formatPostDateShort(post)}</time> · {post.sourceName}
+        <SourceLine post={post} className="mt-1.5" />
+        <p className={cn(meta, 'mt-0.5')}>
+          <time dateTime={post.date}>{formatPostDateShort(post)}</time>
         </p>
       </div>
     </article>
@@ -384,13 +391,15 @@ export function NewsIndex({ path, crumbs, eyebrow, title, intro, description, po
                 </h2>
                 <ol className="mt-6 flex flex-col gap-5">
                   {picks.map((p, i) => (
-                    <li key={p.slug} className="flex items-baseline gap-4">
-                      <span aria-hidden className="w-6 shrink-0 text-[28px] font-light leading-none text-gold">
-                        {i + 1}
-                      </span>
-                      <Link href={articleHref(p)} className="text-[16px] leading-snug text-paper/90 transition-colors hover:text-gold">
-                        {p.title}
-                      </Link>
+                    <li key={p.slug}>
+                      <StoryRow
+                        post={p}
+                        lead={
+                          <span aria-hidden className="w-6 shrink-0 text-[28px] font-light leading-none text-gold">
+                            {i + 1}
+                          </span>
+                        }
+                      />
                     </li>
                   ))}
                 </ol>

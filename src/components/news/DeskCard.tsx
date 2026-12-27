@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { SourceLine } from './SourceLine';
 import { PostPhoto } from '../blog/PostPhoto';
 import { formatPostDateShort, postCategory, postImage, readMinutes, type DailyPost } from '@/lib/daily';
 
 /**
- * A card in "More from the news desk" (Tomer's template): picture, category, headline (h3), then
- * date, source and reading time. The picture's alt text is the article's headline, a publisher's picture
+ * A card in "More from the news desk" (Tomer's template): picture, category, headline (h3), its
+ * source (linked to the original), then date and reading time. The picture's alt text is the article's headline, a publisher's picture
  * carries its credit, and the category links to its page (SEO briefs).
  */
 export function DeskCard({ post }: { post: DailyPost }) {
@@ -32,8 +33,9 @@ export function DeskCard({ post }: { post: DailyPost }) {
           {post.title}
         </Link>
       </h3>
-      <p className="mt-2 text-[13px] text-muted">
-        <time dateTime={post.date}>{formatPostDateShort(post)}</time> · {post.sourceName} · {readMinutes(post)} min read
+      <SourceLine post={post} className="mt-2" />
+      <p className="mt-1 text-[13px] text-muted">
+        <time dateTime={post.date}>{formatPostDateShort(post)}</time> · {readMinutes(post)} min read
       </p>
     </article>
   );

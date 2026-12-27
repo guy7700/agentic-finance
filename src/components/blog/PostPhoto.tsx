@@ -16,7 +16,7 @@ const corner: Record<CreditCorner, string> = {
 /**
  * A post's picture, filling its box. The publisher's own image (loaded from their site, with a small
  * "Image: <outlet>" credit on it) when there is one; if it fails to load, or they remove it, our
- * fallback photo takes its place.
+ * News Desk artwork takes its place.
  */
 export function PostPhoto({
   img,

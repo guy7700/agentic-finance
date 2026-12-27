@@ -7,7 +7,7 @@ import { Img } from '../ui/Img';
 /**
  * The article's main picture, 16:9, with its caption on the left and its credit on the right
  * (Tomer's template). The publisher's own image when there is one; if it fails to load, our
- * fallback photo takes its place and the caption and credit switch with it.
+ * News Desk artwork takes its place and the caption and credit switch with it.
  */
 export function ArticleFigure({ img }: { img: PostImage }) {
   const [failed, setFailed] = useState(false);

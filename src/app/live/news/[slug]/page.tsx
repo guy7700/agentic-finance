@@ -7,6 +7,8 @@ import { ArticleFigure } from '@/components/news/ArticleFigure';
 import { ArticleToc, type TocItem } from '@/components/news/ArticleToc';
 import { DeskCard } from '@/components/news/DeskCard';
 import { ShareButtons } from '@/components/news/ShareButtons';
+import { SourceLine } from '@/components/news/SourceLine';
+import { StoryRow } from '@/components/news/StoryRow';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon, type IconName } from '@/components/ui/Icon';
@@ -129,25 +131,21 @@ export default async function PostPage({ params }: PageProps<'/live/news/[slug]'
                   {p.dek ? <p className="mt-5 text-pretty text-lg leading-relaxed text-muted">{p.dek}</p> : null}
 
                   <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-y border-line py-4">
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong bg-ink-raised text-xs font-semibold text-gold-bright">
-                        AF
-                      </span>
-                      <div className="text-[13px] leading-relaxed">
-                        <p className="text-paper/90">
-                          By{' '}
-                          <Link href="/live/news/about" className="font-semibold text-gold-bright underline decoration-gold/40 underline-offset-[3px] transition-colors hover:text-paper">
-                            Agentic Finance News Desk
-                          </Link>
-                        </p>
-                        <p className="text-muted">
-                          <time dateTime={published}>
-                            {formatPostDateShort(p)}
-                            {p.time ? `, ${p.time} UTC` : ''}
-                          </time>{' '}
-                          · {minutes} min read · Source: {sourceLink(p.sourceName, 'text-gold-bright underline decoration-gold/40 underline-offset-[3px] transition-colors hover:text-paper')}
-                        </p>
-                      </div>
+                    {/* The original publisher first, then our summary's byline (Tal, 22 Dec 2026). */}
+                    <div className="leading-relaxed">
+                      <SourceLine post={p} className="!text-[17px]" />
+                      <p className="mt-1 text-[13px] text-muted">
+                        Summary by{' '}
+                        <Link href="/live/news/about" className="underline decoration-line-strong underline-offset-[3px] transition-colors hover:text-paper">
+                          Agentic Finance News Desk
+                        </Link>{' '}
+                        ·{' '}
+                        <time dateTime={published}>
+                          {formatPostDateShort(p)}
+                          {p.time ? `, ${p.time} UTC` : ''}
+                        </time>{' '}
+                        · {minutes} min read
+                      </p>
                     </div>
                     <ShareButtons url={url} title={p.title} />
                   </div>
@@ -225,13 +223,15 @@ export default async function PostPage({ params }: PageProps<'/live/news/[slug]'
                   <p className={sidebarTitle}>Latest articles</p>
                   <ol className="mt-4 flex flex-col gap-4">
                     {latest.map((l, i) => (
-                      <li key={l.slug} className="flex gap-4">
-                        <span aria-hidden className="w-4 shrink-0 text-2xl font-light leading-none text-gold">
-                          {i + 1}
-                        </span>
-                        <Link href={`/live/news/${l.slug}`} className="text-[15px] leading-snug text-paper/90 transition-colors hover:text-gold">
-                          {l.title}
-                        </Link>
+                      <li key={l.slug}>
+                        <StoryRow
+                          post={l}
+                          lead={
+                            <span aria-hidden className="w-4 shrink-0 text-2xl font-light leading-none text-gold">
+                              {i + 1}
+                            </span>
+                          }
+                        />
                       </li>
                     ))}
                   </ol>
@@ -342,7 +342,7 @@ export default async function PostPage({ params }: PageProps<'/live/news/[slug]'
               mainEntityOfPage: url,
               articleSection: category.label,
               keywords: p.tags.map(tagLabel),
-              isBasedOn: p.sourceUrl,
+              isBasedOn: { '@type': 'CreativeWork', url: p.sourceUrl, publisher: { '@type': 'Organization', name: p.sourceName } },
             },
             {
               '@type': 'BreadcrumbList',

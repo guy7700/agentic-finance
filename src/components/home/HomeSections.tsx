@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { primaryActions } from '@/config/site';
 import { trackRecord } from '@/data/about';
 import { partnerInclusionsNew } from '@/data/event-landing';
+import { PostPhoto } from '../blog/PostPhoto';
+import { SourceLine } from '../news/SourceLine';
+import { StoryRow } from '../news/StoryRow';
 import type { PastEvent } from '@/data/events';
 import { networkOverview, networkPages } from '@/data/network';
 import { editionOrganizations, featuredOnStage, getOrganization } from '@/data/partners';
 import { contextLine, eventDate, nextEdition2027, upcoming2027 } from '@/data/upcoming-2027';
 import { companyHref } from '@/lib/companies';
-import { formatPostDate, getPosts } from '@/lib/daily';
+import { formatPostDate, getPosts, postImage } from '@/lib/daily';
 import { getSpeaker } from '@/lib/content';
 import { pressForEvent } from '@/lib/press';
 import { toSpeakerCard } from '@/lib/speaker-cards';
@@ -476,22 +479,23 @@ export function HomeLive() {
         <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           {lead ? (
             <article className="flex flex-col rounded-2xl border border-line bg-ink-card p-6 sm:p-8">
+              <div className="relative mb-6 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-ink">
+                <PostPhoto img={postImage(lead)} credit="bottom-right" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              </div>
               <p className="mono-label text-gold">
-                Latest news · <time dateTime={lead.date}>{formatPostDate(lead)}</time> · {lead.sourceName}
+                Latest news · <time dateTime={lead.date}>{formatPostDate(lead)}</time>
               </p>
               <h3 className="display-tight mt-4 text-[clamp(1.5rem,1.2rem+1.1vw,2.2rem)]">
                 <Link href={`/live/news/${lead.slug}`} className="hover:text-gold">
                   {lead.title}
                 </Link>
               </h3>
+              <SourceLine post={lead} className="mt-3 !text-[15px]" />
               <p className="mt-4 leading-relaxed text-muted">{lead.summary}</p>
               <ul className="mt-6 flex flex-col divide-y divide-line border-t border-line">
                 {rest.slice(0, 3).map((p) => (
-                  <li key={p.slug} className="flex items-baseline justify-between gap-4 py-3">
-                    <Link href={`/live/news/${p.slug}`} className="font-medium leading-snug hover:text-gold">
-                      {p.title}
-                    </Link>
-                    <span className="mono-label shrink-0">{p.sourceName.split(' (')[0]}</span>
+                  <li key={p.slug} className="py-3.5">
+                    <StoryRow post={p} />
                   </li>
                 ))}
               </ul>

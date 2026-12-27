@@ -88,6 +88,10 @@ export const partnerInclusions: { title: string; body: string; proof: string; im
 
 /** "About the event": what the afternoon is, as short facts. */
 export const landingFormat = ['Keynotes', 'Panels', 'Curated discussions', 'Business meetings in private rooms', 'Founders and Funders Dinner', 'Light food and beverages'];
+/** The same list for an event: one summit has networking and no dinner. */
+export function landingFormatFor(e: Upcoming2027): string[] {
+  return e.oneSummit ? ['Keynotes', 'Panels', 'Networking', ...landingFormat.slice(2).filter((x) => !x.includes('Dinner'))] : landingFormat;
+}
 export const landingAudience = [
   'Banks and financial institutions',
   'Sovereign, family-office and institutional capital',
@@ -117,12 +121,16 @@ export function landingFaqs(e: Upcoming2027): LandingFaq[] {
     {
       id: 'where',
       q: 'Where and when?',
-      a: `${d.long}, ${d.timeInline}, in ${e.city}, ${anchor}. The venue is shared with registered guests.`,
+      a: `${d.long}, ${d.timeInline}, in ${e.city}, ${anchor}. ${
+        e.venue ? `The venue is the ${e.venue.name}.${e.venue.room ? ` ${e.venue.room}.` : ''}` : 'The venue is shared with registered guests.'
+      }`,
     },
     {
       id: 'format',
       q: 'What happens on the day?',
-      a: d.hasHours
+      a: e.oneSummit
+        ? `One summit, from ${d.timeInline}: keynotes, panels and networking, with private rooms for meetings.`
+        : d.hasHours
         ? `The Summit runs from ${d.start} to 19:00: keynotes, panels and curated discussions, with private rooms for meetings. The Founders and Funders Dinner follows until ${d.end}.`
         : `The Summit: keynotes, panels and curated discussions, with private rooms for meetings.${e.partOfDay === 'daytime' ? '' : ' The Founders and Funders Dinner follows.'}`,
     },

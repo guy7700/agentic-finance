@@ -10,7 +10,7 @@ import type { ImageAsset } from './types';
  * Paris, Singapore during Sibos week, Singapore during TOKEN2049 week. Each edition is an afternoon
  * summit (16:00 to 19:00) followed by a Founders and Funders Dinner (19:00 to 20:00), on the
  * evening before or the first day of the main conference it runs during. Miami is a daytime
- * event (Tal, 20 Dec 2026).
+ * event (Tal, 20 Dec 2026). Hong Kong is one summit with no dinner (Tal, 22 Dec 2026): see `oneSummit`.
  *
  * Where the hours are not decided, the record gives only the day and `partOfDay` (see `day()`):
  * pages then say "Evening" or "Daytime" and never show invented times.
@@ -63,6 +63,10 @@ export type Upcoming2027 = {
    * span the whole local day (see `day()`), and pages show "Evening" or "Daytime" in place of times.
    */
   partOfDay?: 'evening' | 'daytime';
+  /** The confirmed venue. Without it, pages name only the city. `room` is shown under the name. */
+  venue?: { name: string; room?: string };
+  /** One summit with keynotes, panels and networking: no dinner, and no times inside the day. */
+  oneSummit?: boolean;
   dateStatus: 'confirmed' | 'planned' | 'provisional';
   /** "Up to N curated attendees", only where agreed. */
   attendees?: number;
@@ -116,13 +120,16 @@ export const upcoming2027: Upcoming2027[] = [
     tagline: 'Asia’s capital markets, and the agents entering them.',
     positioning:
       'A gateway between global institutions and Asian capital, with an active digital-asset policy agenda. A natural room for the trading, custody and market-infrastructure decisions agents will force.',
-    image: { src: '/images/hong-kong/hk-peak-dawn.webp', alt: 'Hong Kong from Victoria Peak at dawn, the harbour lit under a pink and purple sky', position: '50% 55%' },
+    // Tal, 22 Dec 2026: the venue is the main picture. Credited on /photo-credits.
+    image: { src: '/images/hong-kong/hkcec-harbour.webp', alt: 'The Hong Kong Convention and Exhibition Centre on the waterfront, seen across Victoria Harbour', position: '72% 55%' },
     cardImage: { src: '/images/hong-kong/hk-junk-harbour.webp', alt: 'A red-sailed junk on Victoria Harbour at night, with the Hong Kong skyline behind', position: '58% 60%' },
     startsAt: '2027-02-01T16:00:00+08:00',
     // 16:00 to 18:00 (Tal, 22 Dec 2026; it was 16:00 to 20:00).
     endsAt: '2027-02-01T18:00:00+08:00',
     tz: 'HKT',
     timeZone: 'Asia/Hong_Kong',
+    venue: { name: 'Hong Kong Convention and Exhibition Centre', room: 'Room to be announced' },
+    oneSummit: true,
     dateStatus: 'confirmed',
     attendees: 400,
     // "Agentic Finance Hong Kong" on the More & More Events calendar (checked 26 Nov 2026).
@@ -336,8 +343,16 @@ export function eventSchemaDates(p: Upcoming2027): { startDate: string; endDate:
 /**
  * The programme of the day, from its times: the summit, then the Founders and Funders Dinner.
  * Without decided hours it names the part of the day; a daytime event has no dinner.
+ * An event with `oneSummit` gets its three parts, without times.
  */
-export function eventPlan(p: Upcoming2027) {
+export function eventPlan(p: Upcoming2027): { when?: string; title: string; body: string }[] {
+  if (p.oneSummit) {
+    return [
+      { title: 'Keynotes', body: 'The leaders of the companies and institutions shaping the market, on one stage.' },
+      { title: 'Panels', body: 'Bankers, founders, investors and regulators, on the questions the industry has to answer.' },
+      { title: 'Networking', body: 'Hand-selected guests, curated introductions, light food and beverages.' },
+    ];
+  }
   const { start, end, time, hasHours } = eventDate(p);
   const dinner = '19:00';
   const summit = { title: 'The Summit', body: 'Keynotes, panels and curated discussions on AI agents in finance, with private rooms for business meetings.' };

@@ -1,9 +1,9 @@
 import { primaryActions } from '@/config/site';
-import { consensusHk, hkConsensusStats, hkHeroVideo, hkPhotos, hkWeekEvents } from '@/data/af-hk';
+import { consensusHk, hkConsensusStats, hkPhotos, hkWeekEvents } from '@/data/af-hk';
 import {
   landingAudience,
   landingFaqs,
-  landingFormat,
+  landingFormatFor,
   landingQuestions,
   landingSpeakerSlugs,
   landingStripLogos,
@@ -49,7 +49,7 @@ function logos(ids: string[]): LogoItem[] {
  * changes of 26 Nov: the attendance near the title, a shorter subtitle, the date and place
  * up front, two logo rows under the hero, and "How we help you achieve your goals" from the
  * Abu Dhabi page. Every fact comes from the event's own record; Hong Kong adds its Consensus
- * week and film.
+ * week.
  */
 export function EventLandingPage({ event }: { event: Upcoming2027 }) {
   const isHk = event.slug === 'afhk';
@@ -84,9 +84,8 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
               </div>
             </>
           ) : (
-            <Img src={event.image.src} alt="" fill preload sizes="100vw" position={event.image.position} className="object-cover opacity-55" />
+            <Img src={event.image.src} alt="" fill preload sizes="100vw" position={event.image.position} className={`object-cover ${isHk ? 'opacity-80' : 'opacity-55'}`} />
           )}
-          {isHk ? <YouTubeBackground id={hkHeroVideo.id} title={hkHeroVideo.title} className="absolute inset-0 opacity-50" /> : null}
           <div className="scrim-hero absolute inset-0" />
         </div>
         <Container className="flex min-h-[min(92svh,860px)] flex-col justify-center pb-14 pt-[calc(var(--header-h)+40px)]">
@@ -120,8 +119,8 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                 <Icon name="pin" size={20} className="shrink-0 text-gold" />
                 <div>
                   <dt className="sr-only">Location</dt>
-                  <dd className="text-lg font-semibold leading-tight">{event.city}</dd>
-                  <dd className="text-sm text-paper/75">{contextLine(event, true)}</dd>
+                  <dd className="text-lg font-semibold leading-tight">{event.venue?.name ?? event.city}</dd>
+                  <dd className="text-sm text-paper/75">{event.venue?.room ?? contextLine(event, true)}</dd>
                 </div>
               </div>
             </dl>
@@ -171,7 +170,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
               <ol className="reveal mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
                 {plan.map((p) => (
                   <li key={p.title} className="flex flex-col gap-2 bg-ink p-6">
-                    <span className="mono-label text-gold">{p.when}</span>
+                    {p.when ? <span className="mono-label text-gold">{p.when}</span> : null}
                     <span className="text-lg font-semibold">{p.title}</span>
                     <span className="text-[15px] leading-relaxed text-muted">{p.body}</span>
                   </li>
@@ -194,7 +193,7 @@ export function EventLandingPage({ event }: { event: Upcoming2027 }) {
                 <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                   <p className="mono-label text-gold">On the day</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
-                    {landingFormat.map((x) => (
+                    {landingFormatFor(event).map((x) => (
                       <li key={x} className="rounded-full border border-paper/20 bg-ink/60 px-3 py-1.5 text-[13px] text-paper/90 backdrop-blur-md">
                         {x}
                       </li>

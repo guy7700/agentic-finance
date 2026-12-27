@@ -98,7 +98,7 @@ export function HomeHero() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon name="pin" size={16} className="shrink-0 text-gold" />
-                  {next.city}, {contextLine(next)}
+                  {next.venue?.name ?? next.city}, {contextLine(next)}
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Icon name="users" size={16} className="shrink-0 text-gold" />

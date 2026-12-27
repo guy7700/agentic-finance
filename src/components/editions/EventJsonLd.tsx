@@ -21,7 +21,7 @@ export function EventJsonLd({ event, faqs }: { event: Upcoming2027; faqs: Landin
           ...eventSchemaDates(event),
           eventStatus: 'https://schema.org/EventScheduled',
           eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          location: { '@type': 'Place', name: event.city, address: { '@type': 'PostalAddress', addressLocality: event.city, addressCountry: event.country } },
+          location: { '@type': 'Place', name: event.venue?.name ?? event.city, address: { '@type': 'PostalAddress', addressLocality: event.city, addressCountry: event.country } },
           image: [absoluteUrl(event.image.src)],
           url: absoluteUrl(event.path),
           organizer: { '@type': 'Organization', name: 'More & More', url: 'https://mnm.live' },

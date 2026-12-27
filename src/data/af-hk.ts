@@ -1,7 +1,7 @@
 import type { ImageAsset } from './types';
 
 /**
- * What only the Hong Kong page has: its photos, the Consensus film and the Consensus week.
+ * What only the Hong Kong page has: its photos and the Consensus week.
  * Its day, time, attendance and Luma registration are in upcoming-2027.ts; the sections every
  * 2027 event page shares are in event-landing.ts.
  */
@@ -14,9 +14,6 @@ export const hkPhotos = {
   junkHarbour: hk('hk-junk-harbour', 'A red-sailed junk on Victoria Harbour at night, with the Central skyline behind', '58% 60%'),
   goldenHour: hk('hk-golden-hour', 'Victoria Harbour and the Central skyline at golden hour, Kowloon beyond', '50% 55%'),
 };
-
-/** The film behind the hero: CoinDesk's Consensus Hong Kong highlights. */
-export const hkHeroVideo = { id: 'GaGcJ1ALFxQ', title: 'Consensus Hong Kong highlights' };
 
 export const consensusHk = {
   name: 'Consensus Hong Kong',

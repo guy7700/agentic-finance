@@ -45,6 +45,7 @@ export const nextEvent: UpcomingEvent = {
   date: nextDate.long,
   time: nextDate.time,
   city: next.city,
+  venue: next.venue?.name,
   line: `${contextLine(next, true)}.${next.attendees ? ` Up to ${next.attendees} curated attendees.` : ''}`,
   href: next.path,
   start: eventSchemaDates(next).startDate,

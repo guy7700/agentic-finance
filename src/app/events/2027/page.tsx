@@ -39,6 +39,7 @@ function ourEditions(): CalendarEvent[] {
       year: 2027,
       time: d.time,
       city: e.city,
+      venue: e.venue?.name,
       country: e.country,
       label: 'Agentic Finance',
       line: `${contextLine(e, true)}.`,

@@ -94,7 +94,7 @@ export const producerTimeline = [
   { when: 'Abu Dhabi · 2025', what: 'Web2 to Web3 Summit', note: 'Co-produced with Hub71' },
   { when: 'Paris · April 2026', what: 'The Odds · Paris Blockchain Week', note: 'Connect Lounge, the Louvre' },
   { when: 'Singapore · October 2026', what: 'Agentic Finance Summit · TOKEN2049 Week', note: 'With The Odds, co-located' },
-  { when: 'Next · Hong Kong · 1 February 2027', what: 'Agentic Finance Hong Kong · Consensus Hong Kong', note: 'Summit and Founders and Funders Dinner', next: true },
+  { when: 'Next · Hong Kong · 1 February 2027', what: 'Agentic Finance Hong Kong · Consensus Hong Kong', note: 'Keynotes, panels and networking', next: true },
 ];
 
 export type SeriesBrand = {

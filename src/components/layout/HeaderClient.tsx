@@ -141,8 +141,11 @@ export function HeaderClient({ navigation, actions, features }: HeaderClientProp
           solid ? 'border-b border-line bg-ink/92 backdrop-blur-xl' : 'border-b border-transparent bg-gradient-to-b from-ink/80 to-ink/0',
         )}
       >
-        <div className="mx-auto flex h-[var(--header-h)] w-full max-w-[1600px] items-center justify-between gap-3 px-4 min-[360px]:gap-6 sm:px-6 lg:px-10">
-          <BrandLockup onNavigate={() => setOpenId(null)} />
+        <div className="relative mx-auto flex h-[var(--header-h)] w-full max-w-[1600px] items-center justify-between gap-3 px-4 min-[360px]:gap-6 sm:px-6 lg:px-10">
+          {/* On phones the brand sits in the middle of the bar (Tal, 22 Dec 2026). */}
+          <div className="max-sm:absolute max-sm:left-1/2 max-sm:-translate-x-1/2">
+            <BrandLockup onNavigate={() => setOpenId(null)} />
+          </div>
 
           <nav aria-label="Main" className="hidden h-full xl:block">
             <ul className="flex h-full items-center gap-1">
@@ -254,7 +257,7 @@ export function HeaderClient({ navigation, actions, features }: HeaderClientProp
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="ml-auto flex items-center gap-2.5 xl:ml-0">
             {/* The one global call to action (Tal's review, 26 Nov 2026). */}
             <Link
               href={actions.partner.href}

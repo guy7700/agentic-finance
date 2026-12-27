@@ -30,7 +30,9 @@ const producerSize = 'h-3 min-[360px]:h-3.5 sm:h-4 xl:h-3.5 2xl:h-[18px]';
 const eventSize = 'h-8 min-[360px]:h-9 sm:h-10 xl:h-9 2xl:h-11';
 const linkClass = 'shrink-0 rounded-sm transition-opacity hover:opacity-80';
 
-/** Header lockup: More & More (smaller) on the left, then Agentic Finance (larger), in one gold. */
+/** Header lockup: More & More (smaller) on the left, then Agentic Finance (larger), in one gold. The
+ * Agentic Finance file has the robot's head on top, so centring the file leaves its wordmark low: it is
+ * lifted until "AGENTIC" is level with More & More and the menu (Tal, 22 Dec 2026). */
 export function BrandLockup({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex shrink-0 items-center gap-2 min-[360px]:gap-3 sm:gap-4">
@@ -39,7 +41,7 @@ export function BrandLockup({ onNavigate }: { onNavigate?: () => void }) {
         <span className="sr-only">More &amp; More (opens in a new tab)</span>
       </a>
       <span aria-hidden className="h-6 w-px shrink-0 bg-gold/30 sm:h-7" />
-      <Link href="/" onClick={onNavigate} aria-label="Agentic Finance, home" className={linkClass}>
+      <Link href="/" onClick={onNavigate} aria-label="Agentic Finance, home" className={cn(linkClass, '-translate-y-[13.9%]')}>
         <BrandImg file={AGENTIC_GOLD} className={eventSize} />
       </Link>
     </div>

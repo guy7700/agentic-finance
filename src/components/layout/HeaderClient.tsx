@@ -396,7 +396,7 @@ function MobileDrawer({ id, navigation, actions, pathname, onClose }: DrawerProp
                   </span>
                 </button>
                 <ul id={panelId} hidden={!open} className="flex flex-col py-2">
-                  {group.items.map((item) => (
+                  {(group.mobileItems ?? group.items).map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
@@ -407,7 +407,8 @@ function MobileDrawer({ id, navigation, actions, pathname, onClose }: DrawerProp
                           item.cta ? 'font-semibold text-gold' : 'text-paper hover:text-gold',
                         )}
                       >
-                        <span>{item.label}</span>
+                        <span className="min-w-0 flex-1">{item.label}</span>
+                        {group.mobileItems && item.description ? <span className="shrink-0 text-[13px] text-muted">{item.description}</span> : null}
                         <Icon name="arrow-right" size={16} className={item.cta ? 'text-gold' : 'text-subtle'} />
                       </Link>
                     </li>

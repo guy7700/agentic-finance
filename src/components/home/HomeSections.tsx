@@ -479,19 +479,23 @@ export function HomeLive() {
         <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           {lead ? (
             <article className="flex flex-col rounded-2xl border border-line bg-ink-card p-6 sm:p-8">
-              <div className="relative mb-6 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-ink">
-                <PostPhoto img={postImage(lead)} credit="bottom-right" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              {/* Picture, headline and source; no subtitle, so the picture fits (Tal, 22 Dec 2026). */}
+              <div className="grid gap-6 sm:grid-cols-2 sm:items-center">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-ink">
+                  <PostPhoto img={postImage(lead)} credit="bottom-right" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
+                </div>
+                <div>
+                  <p className="mono-label text-gold">
+                    Latest news · <time dateTime={lead.date}>{formatPostDate(lead)}</time>
+                  </p>
+                  <h3 className="display-tight mt-3 text-[clamp(1.4rem,1.15rem+0.8vw,1.85rem)]">
+                    <Link href={`/live/news/${lead.slug}`} className="hover:text-gold">
+                      {lead.title}
+                    </Link>
+                  </h3>
+                  <SourceLine post={lead} className="mt-3 !text-[15px]" />
+                </div>
               </div>
-              <p className="mono-label text-gold">
-                Latest news · <time dateTime={lead.date}>{formatPostDate(lead)}</time>
-              </p>
-              <h3 className="display-tight mt-4 text-[clamp(1.5rem,1.2rem+1.1vw,2.2rem)]">
-                <Link href={`/live/news/${lead.slug}`} className="hover:text-gold">
-                  {lead.title}
-                </Link>
-              </h3>
-              <SourceLine post={lead} className="mt-3 !text-[15px]" />
-              <p className="mt-4 leading-relaxed text-muted">{lead.summary}</p>
               <ul className="mt-6 flex flex-col divide-y divide-line border-t border-line">
                 {rest.slice(0, 3).map((p) => (
                   <li key={p.slug} className="py-3.5">

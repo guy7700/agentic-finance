@@ -90,6 +90,8 @@ export type NavGroup = {
   job: string;
   href: string;
   items: NavItem[];
+  /** The phone menu's list, when it differs: `description` is then shown beside each label. */
+  mobileItems?: NavItem[];
 };
 
 /** The next edition and the one after it, for the Events menu (Tal: "the next two events, past, and partner with us"). */
@@ -99,6 +101,10 @@ const menuDate = (p: (typeof upcoming2027)[number]) => {
   const d = eventDate(p);
   return `${d.medium} · ${contextLine(p, true)}`;
 };
+
+/** "Hong Kong", or "Singapore (Sibos week)" when two events share the city. */
+const menuCity = (p: (typeof upcoming2027)[number]) =>
+  upcoming2027.some((x) => x !== p && x.city === p.city) ? `${p.city} (${p.context.replace(`${p.city} `, '')})` : p.city;
 
 /** The top-level groups, in the order of Tal's site structure: Events, Network, Partners, Speakers, Live, Index, About. */
 export const navigation: NavGroup[] = [
@@ -111,6 +117,13 @@ export const navigation: NavGroup[] = [
       ...nextTwo.map((p) => ({ label: p.name, description: menuDate(p), href: p.path })),
       { label: 'Past events', description: 'Singapore, The Odds Paris, Web2 to Web3 Abu Dhabi', href: '/events#past' },
       { label: 'Partners', description: 'Companies at our events and their case studies', href: '/partners' },
+    ],
+    // Phones list every 2027 event with its date, and the events page first (Tal, 22 Dec 2026).
+    mobileItems: [
+      { label: 'All 2027 events', description: '', href: '/events/2027', cta: true },
+      ...upcoming2027.map((p) => ({ label: menuCity(p), description: `${eventDate(p).short} ${p.startsAt.slice(0, 4)}`, href: p.path })),
+      { label: 'Past events', description: '', href: '/events#past' },
+      { label: 'Partners', description: '', href: '/partners' },
     ],
   },
   {

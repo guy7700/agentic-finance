@@ -306,7 +306,7 @@ function parts(p: Upcoming2027, iso: string) {
 const PART_OF_DAY = { evening: 'Evening', daytime: 'Daytime' } as const;
 
 /**
- * Everything a page needs to show an edition's day: "Monday 1 February 2027", "16:00 to 20:00 HKT",
+ * Everything a page needs to show an edition's day: "Monday 1 February 2027", "16:00 to 18:00 HKT",
  * "1 Feb". Without decided hours, `time` is "Evening" or "Daytime" and `start` and `end` are empty.
  */
 export function eventDate(p: Upcoming2027) {
@@ -322,7 +322,7 @@ export function eventDate(p: Upcoming2027) {
     start: part ? '' : s.time,
     end: part ? '' : e.time,
     time: part ?? `${s.time} to ${e.time} ${p.tz}`,
-    /** The same within a sentence: "16:00 to 20:00 HKT", or "in the evening". */
+    /** The same within a sentence: "16:00 to 18:00 HKT", or "in the evening". */
     timeInline: part ? (p.partOfDay === 'evening' ? 'in the evening' : 'during the day') : `${s.time} to ${e.time} ${p.tz}`,
     /** False while only the part of the day is known. */
     hasHours: !part,

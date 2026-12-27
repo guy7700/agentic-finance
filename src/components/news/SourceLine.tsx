@@ -8,6 +8,8 @@ import { Icon } from '../ui/Icon';
  * above a card's stretched link, so it opens the original while the rest of the card opens ours.
  */
 export function SourceLine({ post, className }: { post: DailyPost; className?: string }) {
+  const cut = post.sourceName.lastIndexOf(' ') + 1;
+  const [before, last] = [post.sourceName.slice(0, cut), post.sourceName.slice(cut)];
   return (
     <p className={cn('text-[13px] text-paper/85', className)}>
       Source:{' '}
@@ -17,10 +19,12 @@ export function SourceLine({ post, className }: { post: DailyPost; className?: s
         rel="noopener"
         className="relative z-[2] font-semibold text-gold-bright underline decoration-gold/40 underline-offset-[3px] transition-colors hover:text-paper"
       >
-        {post.sourceName}
-        {/* A word joiner keeps the arrow on the name's last line. */}
-        {'\u2060'}
-        <Icon name="arrow-up-right" size={13} className="ml-0.5 inline-block align-[-1px]" />
+        {before}
+        {/* The arrow stays on the line of the name's last word. */}
+        <span className="whitespace-nowrap">
+          {last}
+          <Icon name="arrow-up-right" size={13} className="ml-0.5 inline-block align-[-1px]" />
+        </span>
         <span className="sr-only"> (original article, opens in a new tab)</span>
       </a>
     </p>

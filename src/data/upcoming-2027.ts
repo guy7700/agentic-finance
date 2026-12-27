@@ -119,7 +119,8 @@ export const upcoming2027: Upcoming2027[] = [
     image: { src: '/images/hong-kong/hk-peak-dawn.webp', alt: 'Hong Kong from Victoria Peak at dawn, the harbour lit under a pink and purple sky', position: '50% 55%' },
     cardImage: { src: '/images/hong-kong/hk-junk-harbour.webp', alt: 'A red-sailed junk on Victoria Harbour at night, with the Hong Kong skyline behind', position: '58% 60%' },
     startsAt: '2027-02-01T16:00:00+08:00',
-    endsAt: '2027-02-01T20:00:00+08:00',
+    // 16:00 to 18:00 (Tal, 22 Dec 2026; it was 16:00 to 20:00).
+    endsAt: '2027-02-01T18:00:00+08:00',
     tz: 'HKT',
     timeZone: 'Asia/Hong_Kong',
     dateStatus: 'confirmed',

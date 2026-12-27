@@ -1,0 +1,30 @@
+{
+  "title": "BBVA, Wells Fargo and HSBC set three different rules for customers' AI agents",
+  "slug": "bbva-wells-fargo-hsbc-ai-agent-access-rules",
+  "date": "2026-12-27",
+  "time": "21:43",
+  "category": "banking",
+  "dek": "BBVA puts responsibility on the customer, Wells Fargo allows agents under contract terms, and HSBC keeps them out of its US digital channels.",
+  "keyTakeaways": [
+    "BBVA is changing its terms so that customers answer for the third-party AI tools they use, from 24 February 2027.",
+    "Wells Fargo may treat what a permitted agent does as the customer's own action, and can block agents.",
+    "HSBC bars external AI agents from its US digital channels until the risks can be safely controlled."
+  ],
+  "summary": "BBVA, Wells Fargo and HSBC have set different terms for AI agents that act for their customers, The Paypers reports. BBVA is amending its contract and app terms to make customers responsible for third-party AI tools from 24 February 2027, and keeps the right to limit or suspend operations for security reasons. Wells Fargo's agreement, in force since 24 November 2026, says actions by an agent the customer has allowed may be treated as the customer's own. HSBC said on 16 December that external AI agents may not use its US digital channels for accounts or transactions.",
+  "whyItMatters": "Banks are writing their own answers on who is responsible when an agent acts, so the same AI agent can be allowed at one bank and blocked at another.",
+  "sourceName": "The Paypers",
+  "sourceUrl": "https://thepaypers.com/fintech/news/bbva-wells-fargo-and-hsbc-set-terms-for-third-party-ai-agent-access",
+  "tags": [
+    "hsbc",
+    "united-states",
+    "ai-agents",
+    "personal-ai-agents",
+    "banking",
+    "liability",
+    "consent",
+    "security"
+  ],
+  "seoTitle": "BBVA and HSBC set AI agent access rules",
+  "metaDescription": "BBVA, Wells Fargo and HSBC set different terms for customers' AI agents, from customer liability to a US ban. What each bank decided and why it matters.",
+  "rank": 1
+}

@@ -1,0 +1,27 @@
+{
+  "title": "JPMorgan plans a tool that gives wealth advisers a team of more than 25 AI agents",
+  "slug": "jpmorgan-wealth-advisers-ai-agents",
+  "date": "2026-12-27",
+  "time": "21:43",
+  "category": "banking",
+  "dek": "An orchestrator agent would pick the right model for each request, from tax strategies to suggested client outreach.",
+  "keyTakeaways": [
+    "JPMorgan plans to give its wealth advisers an internal system built on more than 25 AI agents.",
+    "An orchestrator agent will choose which model handles each request.",
+    "The report gives no launch date and does not say how the agents' drafts will be reviewed."
+  ],
+  "summary": "JPMorgan Chase is planning to equip its wealth advisers with an internal system built on more than 25 AI agents, FStech reports, citing a CNBC interview with Mo Khalifa, head of AI and innovation at the private bank. The system would help with tasks such as tax strategies and suggested client outreach, with an orchestrator agent choosing the model for each request. The report gives no launch date.",
+  "whyItMatters": "It shows a large bank planning to put many specialised agents behind its advisers, while the report leaves open how their work will be checked.",
+  "sourceName": "FStech",
+  "sourceUrl": "https://fstech.co.uk/fst/JPMC_Planning_To_Deploy_Team_Of_AI_Agents_For_Advisors.php",
+  "tags": [
+    "jp-morgan",
+    "ai-agents",
+    "banking",
+    "wealth-management",
+    "private-banking"
+  ],
+  "seoTitle": "JPMorgan plans AI agents for advisers",
+  "metaDescription": "JPMorgan plans an internal system of more than 25 AI agents for its wealth advisers, FStech reports. What it would do, and what is not yet known about it.",
+  "rank": 2
+}

@@ -1,0 +1,30 @@
+{
+  "title": "India asks who is responsible when an AI agent makes a payment it was not allowed to make",
+  "slug": "india-ai-agents-payments-liability-consultation",
+  "date": "2026-12-28",
+  "time": "11:57",
+  "category": "regulation-policy",
+  "dek": "A government consultation paper asks whether agents need a verifiable identity, permissions that can be withdrawn and human approval. Comments close on 31 January 2027.",
+  "keyTakeaways": [
+    "India's IT ministry published a draft consultation paper on AI regulation on 24 December 2026.",
+    "It asks how to share responsibility for AI agents that carry out transactions, share data or give consent.",
+    "Possible safeguards include agent identity, limited and revocable permissions, action logs, human approval and a way to suspend an agent."
+  ],
+  "summary": "India's Ministry of Electronics and Information Technology (MeitY) published a consultation paper on AI regulation on 24 December 2026 that asks who should be responsible for what AI agents do. The paper says agents that start payments, share data or give consent through India's digital public infrastructure can make accountability harder, above all when they go beyond the authority they were given or are manipulated by others. It asks whether safeguards should include agent identity, permissions that are limited and can be withdrawn, action logs, human approval for certain actions and a way to suspend an agent. The paper is a draft, not a final government decision, and comments are open until 31 January 2027.",
+  "whyItMatters": "The answers could shape who carries the responsibility in India when an agent pays outside its authority, and what proof of permission an agent would need before it acts.",
+  "sourceName": "India's Ministry of Electronics and Information Technology (MeitY)",
+  "sourceUrl": "https://static.mygov.in/innovateindia/2026/12/24/mygov-10000000002087968705.pdf",
+  "tags": [
+    "india",
+    "regulation",
+    "ai-agents",
+    "agentic-payments",
+    "liability",
+    "accountability",
+    "identity",
+    "consent"
+  ],
+  "seoTitle": "India asks who answers for AI agents",
+  "metaDescription": "India's IT ministry asks who is responsible when AI agents make payments beyond their authority. What the draft paper asks and why it matters.",
+  "rank": 1
+}

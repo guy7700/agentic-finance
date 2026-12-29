@@ -1,0 +1,30 @@
+{
+  "title": "Amazon reported in talks to let OpenAI and Meta shopping agents into its store",
+  "slug": "amazon-openai-meta-shopping-agents-talks",
+  "date": "2026-12-29",
+  "time": "09:10",
+  "category": "payments-commerce",
+  "dek": "No deal has been announced, and Amazon blocks both companies' agents today. Customer data and future commissions are the reported concerns.",
+  "keyTakeaways": [
+    "Amazon is in talks with OpenAI and Meta about connecting their AI agents to its store, the Financial Times reported.",
+    "The talks are said to be moving slowly, and no deal has been announced.",
+    "Amazon executives are reported to be wary of sharing data with Meta and of paying it a commission later."
+  ],
+  "summary": "Amazon is in talks with OpenAI and Meta about connecting their AI agents to its store, The Next Web reports, citing a Financial Times story based on people familiar with the matter. No deal has been announced, the talks are said to be moving slowly, and Amazon blocks both companies' agents today. Its executives are reported to be wary of sharing data with Meta and of paying it a commission later, and Amazon wants a fair fee for the value of its data. Days earlier Amazon opened its store to an outside agent for the first time: Instinct can recommend its products, but shoppers still pay on Amazon's own app or website.",
+  "whyItMatters": "The terms large stores set for data, fees and checkout will help decide whether shopping agents can complete a purchase themselves or only send the customer to the store to pay.",
+  "sourceName": "Financial Times (via The Next Web)",
+  "sourceUrl": "https://thenextweb.com/news/amazon-ai-agents-talks-meta-openai-shopping-ft",
+  "tags": [
+    "amazon",
+    "meta",
+    "instinct",
+    "ai-agents",
+    "shopping-agents",
+    "agentic-commerce",
+    "agentic-checkout",
+    "ecommerce"
+  ],
+  "seoTitle": "Amazon in talks on OpenAI and Meta agents",
+  "metaDescription": "Amazon is reported in talks to let OpenAI and Meta shopping agents into its store. No deal yet: customer data and commissions are the main concerns.",
+  "rank": 3
+}

@@ -42,7 +42,7 @@ export default function LivePage() {
 
       <Section className="!pt-12">
         <Container>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             {lead ? (
               <article className="edge-gold relative flex flex-col rounded-2xl border border-line-strong bg-ink-card p-7 sm:p-10">
                 <div className="relative mb-7 aspect-[16/9] overflow-hidden rounded-xl border border-line bg-ink">
@@ -64,7 +64,8 @@ export default function LivePage() {
                 </p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-8">
                   <ButtonLink href={`/live/news/${lead.slug}`}>Read our summary</ButtonLink>
-                  <ButtonLink href={lead.sourceUrl} variant="outline">
+                  {/* Wraps when the publisher's name is too long for one line on a phone. */}
+                  <ButtonLink href={lead.sourceUrl} variant="outline" className="!whitespace-normal py-2 text-center">
                     Original at {lead.sourceName.split(' (')[0]}
                   </ButtonLink>
                 </div>

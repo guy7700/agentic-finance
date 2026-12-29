@@ -6,19 +6,20 @@
  * until `LIVE_WINDOW_MS` after it starts, then moves to the past list by itself: at the daily
  * rebuild, and in the visitor's browser in between (FreshOnly).
  *
- * The two January 2027 X Spaces (Tal, 20 Dec 2026) are planned: their final dates are to be
- * confirmed, so they carry `dateStatus: 'planned'` and show "Date to be confirmed". Their titles
- * are working titles. No host, speakers or Space link exist yet, so none are shown; a Space
- * without `href` links to our X profile for the reminder. Past episodes and webinars are listed
- * only once they have happened; none are invented. The Block Space of 13 April 2026 is
- * More & More's own case study (mnm.live), with its figures as published there.
+ * The 2027 X Spaces are planned (the two in January: Tal, 20 Dec 2026; Agentic Commerce added
+ * 29 Dec 2026): their final dates are to be confirmed on X, so they carry `dateStatus: 'planned'`
+ * and show "Date to be confirmed". The January titles are working titles. No host, speakers or
+ * Space link exist yet, so none are shown; a Space without `href` links to our X profile for the
+ * reminder. Past episodes and webinars are listed only once they have happened; none are invented.
+ * The Block Space of 13 April 2026 is More & More's own case study (mnm.live), with its figures as
+ * published there.
  */
 export type LiveItem = {
   id: string;
   title: string;
   /**
-   * When it starts, in UTC: "2027-01-11T13:11:00Z". A day alone ("2026-04-13") when the time was
-   * not recorded; then no time is shown.
+   * When it starts, in UTC: "2027-01-11T13:11:00Z". A day alone ("2026-04-13") when the time is
+   * not known; then no time is shown.
    */
   startsAt: string;
   /** 'planned' until the final date is confirmed on X: shown as "Date to be confirmed". */
@@ -58,6 +59,15 @@ export const liveSchedule: { spaces: LiveItem[]; webinars: LiveItem[] } = {
       dateStatus: 'planned',
       summary:
         'Before an agent can pay, trade or open an account, someone has to know whose it is and what it may do. How Know Your Agent (KYA) checks could work, a week before Agentic Finance Hong Kong.',
+    },
+    {
+      id: 'spaces-agentic-commerce',
+      title: 'Agentic Commerce',
+      // The day only: no time was given.
+      startsAt: '2027-02-22',
+      dateStatus: 'planned',
+      summary:
+        'AI agents are starting to search, choose and pay on behalf of shoppers. What agentic commerce changes for merchants, banks and payment companies, and what has to be in place before an agent can buy.',
     },
     {
       id: 'spaces-2026-04-13-the-block',

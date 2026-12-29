@@ -1,0 +1,31 @@
+{
+  "title": "South Korea's privacy regulator sets out when AI agents should ask before they pay",
+  "slug": "south-korea-pipc-ai-agent-guide-payments",
+  "date": "2026-12-29",
+  "time": "09:10",
+  "category": "regulation-policy",
+  "dek": "The guide says payments should be confirmed first, or stay within limits the user approved in advance. It explains existing law and adds no new duties.",
+  "keyTakeaways": [
+    "South Korea's Personal Information Protection Commission published a guide on agentic AI and personal data on 28 December 2026.",
+    "It advises confirming payments before they run, or keeping them within a target, amount and number of times approved in advance.",
+    "Businesses stay responsible for protecting personal data even when an agent acts on its own."
+  ],
+  "summary": "South Korea's Personal Information Protection Commission (PIPC) published a guide on 28 December 2026 on how businesses should handle personal data when they build or use AI agents. It says actions that are hard to reverse or have a large effect, such as payments, should be confirmed before they run or stay within a range approved in advance. Repeated tasks can run automatically within an approved target, amount and number of times, and should go back for approval outside it. The guide says responsibility for personal data stays with the businesses involved, even when an agent acts on its own. It interprets the current privacy law and does not create new obligations.",
+  "whyItMatters": "It gives payment firms and agent developers in South Korea a practical reference for approval: not every payment needs a separate yes, but the limits should be agreed first.",
+  "sourceName": "South Korea's Personal Information Protection Commission (PIPC)",
+  "sourceUrl": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030020&nttId=12765",
+  "tags": [
+    "korea",
+    "regulation",
+    "ai-agents",
+    "agentic-payments",
+    "payments",
+    "privacy",
+    "consent",
+    "accountability",
+    "spend-limits"
+  ],
+  "seoTitle": "South Korea guide: AI agents and payments",
+  "metaDescription": "South Korea's privacy regulator says AI agents should confirm payments first or stay within limits approved in advance. What the new guide advises.",
+  "rank": 2
+}

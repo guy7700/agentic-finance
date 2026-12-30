@@ -1,0 +1,31 @@
+{
+  "title": "Azerbaijan's ABB lets its own AI assistants shop and pay with Mastercard Agent Pay",
+  "slug": "abb-mastercard-agent-pay-ai-shopping-azerbaijan",
+  "date": "2026-12-30",
+  "time": "15:20",
+  "category": "payments-commerce",
+  "dek": "Customers describe a product to AI-nur or AI-khan, compare offers and pay in the bank's app, starting with one retailer, Irshad.",
+  "keyTakeaways": [
+    "ABB and Mastercard introduced a shopping and payment service that runs through the bank's AI assistants, AI-nur and AI-khan.",
+    "The assistant shows matching offers side by side, the customer picks one, and the order is placed once payment is completed in the ABB app.",
+    "The service covers products from one retailer, Irshad, at launch, and ABB plans to add more over time."
+  ],
+  "summary": "ABB, a bank in Azerbaijan, and Mastercard have introduced a service that lets customers shop and pay through the bank's own AI assistants, AI-nur and AI-khan, Trend News Agency reports. A customer describes a product, the assistant shows matching offers side by side, and the order is placed once payment is completed in the ABB app. Payments use cards saved in Masterpass and run on Mastercard Agent Pay, which is built on tokenization, biometric payment passkeys and a record of what the cardholder asked for. The report describes it as the first live use anywhere of a card issuer's own AI agent with Agent Pay. At launch it covers products from one retailer, Irshad.",
+  "whyItMatters": "The shopping agent here belongs to the bank that issues the card, so the issuer keeps the customer, the payment and the approval step inside its own app.",
+  "sourceName": "Trend News Agency",
+  "sourceUrl": "https://www.trend.az/azerbaijan/4262908.html",
+  "tags": [
+    "mastercard",
+    "masterpass",
+    "azerbaijan",
+    "agentic-commerce",
+    "agentic-payments",
+    "shopping-agents",
+    "card-issuers",
+    "cards",
+    "banking"
+  ],
+  "seoTitle": "ABB and Mastercard launch AI shopping",
+  "metaDescription": "ABB in Azerbaijan and Mastercard let customers shop and pay through the bank's own AI assistants. It keeps agent payments inside the card issuer's app.",
+  "rank": 1
+}

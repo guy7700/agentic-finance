@@ -1,0 +1,31 @@
+{
+  "title": "JD.com lets shoppers approve an AI agent's purchase with their voice",
+  "slug": "jd-com-voice-payment-ai-agents-checkout",
+  "date": "2026-12-30",
+  "time": "15:20",
+  "category": "payments-commerce",
+  "dek": "The feature works on JD.com's PC client when an AI tool has filled the cart, and the shopper still confirms every payment.",
+  "keyTakeaways": [
+    "JD.com launched voice payment on its PC client on 25 December 2026 for purchases where an AI tool operates the computer.",
+    "The shopper sees the order amount and confirms by voice, and payment goes through after voiceprint and risk checks, with no password.",
+    "JD.com says it works with different AI tools, and merchants already on its checkout can switch it on without rebuilding their systems."
+  ],
+  "summary": "JD.com launched voice payment on its PC client on 25 December 2026 for purchases where an AI tool operates the computer, MyDrivers reports. Once the AI has chosen the goods and reached the checkout, the shopper sees the amount and confirms by voice, and the payment goes through after voiceprint and risk checks, without a password. The system uses changing voice prompts and live voiceprint recognition, which are meant to stop recordings and AI-made voices. The AI cannot take money on its own: the shopper confirms each payment. JD.com calls it the first of its kind in the industry and says it is not tied to one device or one AI tool.",
+  "whyItMatters": "Checkout is where a shopping agent has to hand back to a person, and JD.com is replacing the password at that step with a voice check that still leaves each payment to the shopper.",
+  "sourceName": "MyDrivers",
+  "sourceUrl": "https://news.mydrivers.com/1/1176/1176184.htm",
+  "tags": [
+    "china",
+    "agentic-checkout",
+    "agentic-payments",
+    "agentic-commerce",
+    "shopping-agents",
+    "voice-payments",
+    "identity",
+    "fraud",
+    "merchants"
+  ],
+  "seoTitle": "JD.com adds voice payment for AI agents",
+  "metaDescription": "JD.com now lets shoppers approve an AI agent's purchase by voice on its PC client. Each payment still needs the shopper's own confirmation at checkout.",
+  "rank": 2
+}

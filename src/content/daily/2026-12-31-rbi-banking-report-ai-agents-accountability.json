@@ -1,0 +1,30 @@
+{
+  "title": "India's central bank asks who is responsible when a bank's AI agent gets it wrong",
+  "slug": "rbi-banking-report-ai-agents-accountability",
+  "date": "2026-12-31",
+  "time": "06:38",
+  "category": "regulation-policy",
+  "dek": "The RBI's annual banking report also asks how to supervise systems that act at machine speed, and how to stop agents being manipulated.",
+  "keyTakeaways": [
+    "The Reserve Bank of India raises open questions about AI agents in its Report on Trend and Progress of Banking in India 2025-26.",
+    "They include who is responsible when an agent acts incorrectly, and whether customers know they are dealing with a machine.",
+    "The RBI's existing guidance, which is voluntary, asks banks to limit an agent's independence and define when a person must step in."
+  ],
+  "summary": "The Reserve Bank of India (RBI) has raised questions about who is responsible when an AI agent acts incorrectly, in its annual report on banking for 2025-26, ANI reports. The report also asks how to prevent agents from being manipulated, how to supervise systems that work at machine speed, and how to make sure customers know whether they are dealing with a person or a machine. It lists risks such as explainability, fairness, data privacy, model reliability and dependence on outside providers. The RBI's guidance on responsible AI, which is voluntary, asks banks to check whether a task suits autonomous operation, limit how much independence an agent has, and define when a person must step in. The RBI describes AI as a capability to be used responsibly, not only a risk to contain.",
+  "whyItMatters": "The report raises questions and does not set rules, but it shows banks in India where the central bank sees gaps: responsibility, manipulation, machine-speed supervision and telling customers.",
+  "sourceName": "ANI (via The Tribune)",
+  "sourceUrl": "https://www.tribuneindia.com/news/ai-accountability-banking/rbi-flags-accountability-risks-as-autonomous-ai-agents-gain-ground-in-banking",
+  "tags": [
+    "rbi",
+    "india",
+    "banking",
+    "ai-agents",
+    "accountability",
+    "regulation",
+    "compliance",
+    "security"
+  ],
+  "seoTitle": "RBI questions who answers for AI agents",
+  "metaDescription": "The Reserve Bank of India asks who is responsible when a bank's AI agent acts incorrectly. Its annual report shows banks where the regulator sees gaps.",
+  "rank": 2
+}

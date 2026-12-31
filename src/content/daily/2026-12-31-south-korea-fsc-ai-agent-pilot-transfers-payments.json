@@ -1,0 +1,32 @@
+{
+  "title": "South Korea plans to pilot AI agents that move money and pay, starting in early 2027",
+  "slug": "south-korea-fsc-ai-agent-pilot-transfers-payments",
+  "date": "2026-12-31",
+  "time": "06:38",
+  "category": "regulation-policy",
+  "dek": "The first phase covers transfers between a user's own accounts and shopping payments within limits, with the user approving the final decision.",
+  "keyTakeaways": [
+    "South Korea's Financial Services Commission presented the plan on 30 December 2026 and wants pilots to start in the first quarter of 2027.",
+    "Transfers to other people's accounts and sign-ups for low-risk products, such as time deposits and travel insurance, come in a second phase with no date yet.",
+    "A transaction runs only after checks on the agent's identity, the authority it was given and the user's final approval."
+  ],
+  "summary": "South Korea's Financial Services Commission (FSC) presented a plan on 30 December 2026 to pilot AI agents in finance, starting in the first quarter of 2027 under a regulatory sandbox. The first phase covers transfers between a user's own accounts, changes to payment schedules, and shopping payments within set limits. A second phase, not yet dated, adds transfers to other people's accounts and sign-ups for low-risk products such as time deposits and travel insurance. An agent's judgement is kept separate from execution: each transaction needs checks on the agent's identity and authority, and the user's final approval. A shared standard for agent payments, the K-Agent payment protocol, is being tested with 16 companies until February 2027. The FSC has not given amounts for the limits.",
+  "whyItMatters": "Banks, card firms and prepaid providers in South Korea get a sequence to plan for: low-risk actions first, a shared payment protocol, and a user who still approves the final step.",
+  "sourceName": "South Korea's Financial Services Commission (FSC)",
+  "sourceUrl": "https://www.fsc.go.kr/eng/pr010101/88498",
+  "tags": [
+    "korea",
+    "regulation",
+    "regulatory-sandbox",
+    "ai-agents",
+    "agentic-payments",
+    "payments",
+    "banking",
+    "consent",
+    "spend-limits",
+    "identity"
+  ],
+  "seoTitle": "South Korea to pilot AI agent payments",
+  "metaDescription": "South Korea plans to pilot AI agents for transfers and payments from early 2027. Users approve the final step, which gives banks a clear order to plan for.",
+  "rank": 1
+}
